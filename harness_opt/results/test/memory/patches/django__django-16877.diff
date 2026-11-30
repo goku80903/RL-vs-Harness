@@ -1,0 +1,23 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 5289ef34a0..e45ae3bbd5 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -498,6 +498,18 @@ def safeseq(value):
+     return [mark_safe(obj) for obj in value]
+ 
+ 
++
++@register.filter(needs_autoescape=True)
++@stringfilter
++def escapeseq(value):
++    """
++    A filter that escapes each element in a sequence.
++    Return a list with the escaped string representations.
++    """
++    return [escape(obj) for obj in value]
++
++
++
+ @register.filter(is_safe=True)
+ @stringfilter
+ def striptags(value):

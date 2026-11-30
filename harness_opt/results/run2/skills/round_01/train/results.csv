@@ -1,0 +1,79 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13386,resolved,1,1,1,0,21,13,40,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-13386.json
+django__django-11294,step_limit,0,0,2,0,50,0,124,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-11294.json
+django__django-16398,step_limit,0,0,1,0,50,0,152,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-16398.json
+django__django-11049,step_limit,0,0,1,0,50,0,196,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-11049.json
+django__django-11605,step_limit,0,0,1,0,50,0,102,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-11605.json
+django__django-14664,tests_still_fail,0,0,1,0,50,56,128,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-14664.json
+django__django-10730,resolved,1,1,1,0,14,18,29,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-10730.json
+django__django-15789,resolved,1,1,1,0,50,107,101,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-15789.json
+django__django-14056,tests_still_fail,0,0,1,0,44,17,111,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-14056.json
+django__django-13251,resolved,1,1,1,0,47,42,66,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-13251.json
+django__django-14016,tests_still_fail,0,0,2,0,39,41,127,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-14016.json
+django__django-11298,grading_error,0,0,139,0,50,31,111,"Test command produced no results (exit 1):
+gh_friendship
+    Creating table m2m_through_symmetricalfriendship
+    Creating table m2m_through_event
+    Creating table m2m_through_invitation
+    Creating table m2m_through_employee
+    Creating table m2m_through_relationship
+    Creating table m2m_through_ingredient
+    Creating table m2m_through_recipe
+    Creating table m2m_through_recipeingredient
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admi",artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-11298.json
+django__django-12700,tests_still_fail,0,0,1,0,44,37,140,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-12700.json
+django__django-16597,empty_patch,0,0,1,0,38,0,72,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-16597.json
+django__django-12951,tests_still_fail,0,0,1,0,50,16,93,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-12951.json
+django__django-13230,resolved,1,1,1,0,44,12,65,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-13230.json
+django__django-12196,tests_still_fail,0,0,2,0,50,30,180,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-12196.json
+django__django-16379,resolved,1,2,2,0,40,18,158,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-16379.json
+django__django-15347,resolved,1,1,1,0,50,13,100,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-15347.json
+django__django-16910,step_limit,0,0,2,0,50,0,125,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-16910.json
+django__django-11525,tests_still_fail,0,1,7,2,33,75,123,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-11525.json
+django__django-13995,tests_still_fail,0,0,1,0,44,49,101,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-13995.json
+django__django-16041,resolved,1,2,2,0,36,21,74,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-16041.json
+django__django-15781,step_limit,0,0,1,0,50,0,104,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-15781.json
+django__django-11707,tests_still_fail,0,0,3,0,50,40,88,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-11707.json
+django__django-13773,step_limit,0,0,1,0,50,0,127,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-13773.json
+django__django-13691,resolved,1,2,2,0,50,67,109,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-13691.json
+django__django-11916,step_limit,0,0,2,0,50,0,81,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-11916.json
+django__django-16802,step_limit,0,0,1,0,50,0,66,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-16802.json
+django__django-12803,broke_existing_tests,0,1,1,18,50,45,89,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-12803.json
+django__django-13689,step_limit,0,0,1,0,50,0,68,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-13689.json
+django__django-15324,tests_still_fail,0,0,1,0,37,14,84,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-15324.json
+django__django-17051,step_limit,0,0,5,0,50,0,59,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-17051.json
+django__django-13744,grading_error,0,0,1,0,50,1159,75,"Test patch did not apply:
+Checking patch tests/cache/tests.py...
+error: while searching for:
+from django.template.response import TemplateResponse
+from django.test import (
+    RequestFactory, SimpleTestCase, TestCase, TransactionTestCase,
+    override_settings,
+)
+from django.test.signals import setting_changed
+from django.utils import timezone, translation
+from django.utils.cache import (
+    get_cache_key, learn_cache_key, patch_cache_control, patch_vary_headers,
+)
+from django.views.decorators",artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-13744.json
+django__django-16873,step_limit,0,0,2,0,50,0,112,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-16873.json
+django__django-12734,step_limit,0,0,2,0,50,0,127,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-12734.json
+django__django-12306,resolved,1,1,1,0,23,13,35,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-12306.json
+django__django-16002,resolved,1,2,2,0,36,35,109,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-16002.json
+django__django-11810,tests_still_fail,0,0,1,0,50,15,103,,artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-11810.json
+django__django-12225,grading_error,0,0,1,0,50,40,115,"Test patch did not apply:
+Checking patch tests/admin_checks/tests.py...
+error: while searching for:
+        errors = MyAdmin(Album, AdminSite()).check()
+        expected = [
+            checks.Error(
+                ""'admin_checks.TwoAlbumFKAndAnE' has more than one ForeignKey to 'admin_checks.Album'."",
+                obj=TwoAlbumFKAndAnEInline,
+                id='admin.E202',
+            )
+
+error: patch failed: tests/admin_checks/tests.py:636
+error: tests/admin_checks/tests.py: patch does not",artifacts/harness_opt/run2/skills/round_01/train/trajectories/django__django-12225.json

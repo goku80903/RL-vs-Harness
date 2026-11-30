@@ -1,0 +1,32 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 5289ef34a0..b0a533f6be 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -14,7 +14,8 @@ from django.utils import formats
+ from django.utils.dateformat import format, time_format
+ from django.utils.deprecation import RemovedInDjango51Warning
+ from django.utils.encoding import iri_to_uri
+-from django.utils.html import avoid_wrapping, conditional_escape, escape, escapejs
++from django.utils.html import avoid_wrapping, conditional_escape, escapejs
++import html
+ from django.utils.html import json_script as _json_script
+ from django.utils.html import linebreaks, strip_tags
+ from django.utils.html import urlize as _urlize
+@@ -498,6 +499,17 @@ def safeseq(value):
+     return [mark_safe(obj) for obj in value]
+ 
+ 
++@register.filter
++def escapeseq(value):
++    """
++    A filter for sequences. Escape each element in the sequence,
++    individually, after converting them to strings. Return a list
++    with the results.
++    """
++    return [html.escape(obj) for obj in value]
++
++
++
+ @register.filter(is_safe=True)
+ @stringfilter
+ def striptags(value):

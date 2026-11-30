@@ -1,0 +1,38 @@
+diff --git a/django/contrib/admin/views/autocomplete.py b/django/contrib/admin/views/autocomplete.py
+index 3903e4c98c..712013145a 100755
+--- a/django/contrib/admin/views/autocomplete.py
++++ b/django/contrib/admin/views/autocomplete.py
+@@ -3,7 +3,6 @@ from django.core.exceptions import FieldDoesNotExist, PermissionDenied
+ from django.http import Http404, JsonResponse
+ from django.views.generic.list import BaseListView
+ 
+-
+ class AutocompleteJsonView(BaseListView):
+     """Handle AutocompleteWidget's AJAX requests for data."""
+     paginate_by = 20
+@@ -26,7 +25,7 @@ class AutocompleteJsonView(BaseListView):
+         context = self.get_context_data()
+         return JsonResponse({
+             'results': [
+-                {'id': str(getattr(obj, to_field_name)), 'text': str(obj)}
++                self.serialize_result(obj, to_field_name)
+                 for obj in context['object_list']
+             ],
+             'pagination': {'more': context['page_obj'].has_next()},
+@@ -97,6 +96,16 @@ class AutocompleteJsonView(BaseListView):
+ 
+         return term, model_admin, source_field, to_field_name
+ 
++    def serialize_result(self, obj, to_field_name):
++        """
++        Override to customize the result object for autocomplete field.
++
++        The default implementation returns a dictionary with 'id' and 'text'
++        fields. Subclasses can extend this method to add additional fields.
++        """
++        return {'id': str(getattr(obj, to_field_name)), 'text': str(obj)}
++
++
+     def has_perm(self, request, obj=None):
+         """Check if user has permission to access the related model."""
+         return self.model_admin.has_view_permission(request, obj=obj)

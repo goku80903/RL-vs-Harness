@@ -1,0 +1,41 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-14241,patch_did_not_apply,0,0,1,0,1,323,65,"Candidate patch did not apply:
+error: corrupt patch at line 64",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-14241.json
+django__django-14969,patch_did_not_apply,0,0,2,0,1,15,61,"Candidate patch did not apply:
+error: corrupt patch at line 16",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-14969.json
+django__django-13773,patch_did_not_apply,0,0,1,0,1,18,59,"Candidate patch did not apply:
+/tmp/candidate.diff:17: trailing whitespace.
+        
+error: corrupt patch at line 19",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-13773.json
+django__django-16657,empty_patch,0,0,1,0,1,0,6,,artifacts/harness_opt/run1/round_01/train/trajectories/django__django-16657.json
+django__django-16865,empty_patch,0,0,1,0,1,0,5,,artifacts/harness_opt/run1/round_01/train/trajectories/django__django-16865.json
+django__django-12748,patch_did_not_apply,0,0,2,0,1,98,61,"Candidate patch did not apply:
+error: corrupt patch at line 19",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-12748.json
+django__django-16053,patch_did_not_apply,0,0,6,0,1,188,61,"Candidate patch did not apply:
+error: patch fragment without header at line 1: @@ -1,5 +1,7 @@",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-16053.json
+django__django-15370,patch_did_not_apply,0,0,2,0,1,27,56,"Candidate patch did not apply:
+error: corrupt patch at line 6",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-15370.json
+django__django-15018,empty_patch,0,0,1,0,1,0,4,,artifacts/harness_opt/run1/round_01/train/trajectories/django__django-15018.json
+django__django-15781,patch_did_not_apply,0,0,1,0,1,17,49,"Candidate patch did not apply:
+Checking patch app/tzkt_import.py...
+error: app/tzkt_import.py: No such file or directory",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-15781.json
+django__django-13347,patch_did_not_apply,0,0,1,0,1,33,55,"Candidate patch did not apply:
+error: corrupt patch at line 34",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-13347.json
+django__django-11294,patch_did_not_apply,0,0,2,0,1,45,54,"Candidate patch did not apply:
+error: corrupt patch at line 46",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-11294.json
+django__django-16046,patch_did_not_apply,0,0,1,0,1,15,62,"Candidate patch did not apply:
+error: corrupt patch at line 16",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-16046.json
+django__django-11049,patch_did_not_apply,0,0,1,0,1,9,71,"Candidate patch did not apply:
+error: corrupt patch at line 10",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-11049.json
+django__django-11605,empty_patch,0,0,1,0,1,0,3,,artifacts/harness_opt/run1/round_01/train/trajectories/django__django-11605.json
+django__django-14447,patch_did_not_apply,0,0,2,0,1,19,75,"Candidate patch did not apply:
+error: corrupt patch at line 11",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-14447.json
+django__django-16802,patch_did_not_apply,0,0,1,0,1,17,49,"Candidate patch did not apply:
+error: corrupt patch at line 18",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-16802.json
+django__django-10730,patch_did_not_apply,0,0,1,0,1,88,5,"Candidate patch did not apply:
+Checking patch src/exception_reporter.py...
+error: src/exception_reporter.py: No such file or directory",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-10730.json
+django__django-15481,patch_did_not_apply,0,0,3,0,1,22,73,"Candidate patch did not apply:
+error: corrupt patch at line 12",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-15481.json
+django__django-14014,patch_did_not_apply,0,0,1,0,1,28,51,"Candidate patch did not apply:
+error: git diff header lacks filename information (line 4)",artifacts/harness_opt/run1/round_01/train/trajectories/django__django-14014.json

@@ -16,6 +16,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import functools
 import json
 import os
 import re
@@ -28,6 +29,7 @@ from dotenv import load_dotenv
 from openai import OpenAI
 
 import harness.agent.base as agent_base
+import harness.eval.harness as grader
 from harness.agent import CodeAgent, StepLimitError
 from harness.env import Environment
 from harness.eval import TestStatus, evaluate
@@ -39,6 +41,12 @@ load_dotenv()
 FIELDS = ["instance_id", "outcome", "resolved", "f2p_passed", "f2p_total", "p2p_broken",
           "steps", "patch_lines", "seconds", "error", "trajectory"]
 DEFAULT_COMPACTION_PROMPT = agent_base.COMPACTION_SYSTEM_PROMPT
+# Sail's default Sailbox is size "l" (8 vCPU, 64 GiB, 256 GiB disk), far more than one Django task needs.
+SANDBOX = {"vcpu_count": int(os.environ.get("SAIL_VCPU", "2")),
+           "memory_limit_gib": int(os.environ.get("SAIL_MEMORY_GIB", "8")),
+           "disk_limit_gib": int(os.environ.get("SAIL_DISK_GIB", "32"))}
+# ponytail: the grader builds its own Environment; patch its module global so grading uses the same size.
+grader.Environment = functools.partial(Environment, **SANDBOX)
 
 
 # ---- harness folders: {relative path: text} ----
@@ -94,7 +102,7 @@ def _single_call(h: dict, inst: Instance, traj: Path) -> tuple[str, int]:
 
 def _react(h: dict, inst: Instance, traj: Path) -> tuple[str, int]:
     skills = h["root"] / "skills"
-    with Environment(image=inst.image, cwd="/testbed", conda_env="testbed") as env:
+    with Environment(image=inst.image, cwd="/testbed", conda_env="testbed", **SANDBOX) as env:
         agent = CodeAgent(
             task=inst.problem_statement, environment=env, logs_save_path=str(traj),
             step_limit=h["config"].get("step_limit", 30), auto_stop_environment=False,
@@ -123,6 +131,18 @@ def _react(h: dict, inst: Instance, traj: Path) -> tuple[str, int]:
         return patch, agent.steps_taken
 
 
+def _capacity_retry(fn, *args):
+    """Run fn, waiting out Sail capacity refusals (account vCPU cap) instead of recording them as failures.
+    They happen at sandbox creation, before any work, so a retry loses nothing."""
+    for attempt in range(60):
+        try:
+            return fn(*args)
+        except Exception as exc:
+            if type(exc).__name__ != "SailboxCreationError" or "limit" not in str(exc) or attempt == 59:
+                raise
+            time.sleep(30)
+
+
 def run_episode(h: dict, inst: Instance, out_dir: Path) -> dict:
     traj = out_dir / "trajectories" / f"{inst.instance_id}.json"
     row = {"instance_id": inst.instance_id, "resolved": 0, "f2p_passed": 0, "f2p_total": len(inst.fail_to_pass),
@@ -135,7 +155,7 @@ def run_episode(h: dict, inst: Instance, out_dir: Path) -> dict:
 
     try:
         graph = _single_call if h["config"]["graph"] == "single_call" else _react
-        patch, row["steps"] = graph(h, inst, traj)
+        patch, row["steps"] = _capacity_retry(graph, h, inst, traj)
     except StepLimitError as exc:
         return done("step_limit", steps=exc.args[0] if exc.args else 0)
     except Exception as exc:
@@ -146,7 +166,7 @@ def run_episode(h: dict, inst: Instance, out_dir: Path) -> dict:
     if not patch.strip():
         return done("empty_patch")
     try:
-        rep = evaluate(inst, patch if patch.endswith("\n") else patch + "\n")
+        rep = _capacity_retry(evaluate, inst, patch if patch.endswith("\n") else patch + "\n")
     except Exception as exc:
         return done("grading_error", error=f"{type(exc).__name__}: {exc}"[:500])
     row["f2p_passed"] = sum(s is TestStatus.PASSED for s in rep.fail_to_pass.values())

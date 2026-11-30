@@ -1,0 +1,29 @@
+diff --git a/django/db/migrations/autodetector.py b/django/db/migrations/autodetector.py
+index 30616c0172..8e41616dcb 100644
+--- a/django/db/migrations/autodetector.py
++++ b/django/db/migrations/autodetector.py
+@@ -558,6 +558,24 @@ class MigrationAutodetector:
+             dependencies = [
+                 (app_label, model_name, None, False),
+             ]
++            # Depend on the deletion of any possible proxy version of us
++            # Also check if any base has a field being removed - if so, RemoveField must come before CreateModel
++            base_field_removals = []
++            for base in model_state.bases:
++                if isinstance(base, str) and "." in base:
++                    base_app_label, base_name = base.split(".", 1)
++                    # Check if any field in this base is being removed (field being moved to child)
++                    base_field_keys = [key for key in self.old_field_keys if key.startswith(base_name + ".")]
++                    for base_field in base_field_keys:
++                        if base_field in self.new_field_keys:
++                            # Field name = after the dot
++                            fields_in_child = [name[len(base_name)+1:] for name in base_field_keys]
++                            for field in fields_in_child:
++                                if (app_label, model_name, field) not in self.new_field_keys and                                    (app_label, model_name, field) in self.old_field_keys:
++                                    # This is a field that needs to be in the child but was in the base
++                                    base_field_removals.append((base_app_label, base_name, field))
++                    for base_rem in base_field_removals:
++                        dependencies.append((base_rem[0], base_rem[1], base_rem[2], False))
+             # Depend on all bases
+             for base in model_state.bases:
+                 if isinstance(base, str) and "." in base:

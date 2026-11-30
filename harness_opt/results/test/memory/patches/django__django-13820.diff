@@ -1,0 +1,23 @@
+diff --git a/django/db/migrations/loader.py b/django/db/migrations/loader.py
+index 95a5062ec9..0c79ede13c 100644
+--- a/django/db/migrations/loader.py
++++ b/django/db/migrations/loader.py
+@@ -91,8 +91,16 @@ class MigrationLoader:
+                 # Empty directories are namespaces.
+                 # getattr() needed on PY36 and older (replace w/attribute access).
+                 if getattr(module, '__file__', None) is None:
+-                    self.unmigrated_apps.add(app_config.label)
+-                    continue
++                    # Namespace packages do not use an ordinary list for their
++                    # __path__ attribute (PEP-420). Modules loaded from a database
++                    # or in frozen Python environments may have __file__ unset.
++                    # We need to check both conditions to properly exclude namespace
++                    # packages while allowing modules without __file__ for other
++                    # reasons.
++                    if not hasattr(module, '__path__') or not isinstance(module.__path__, list):
++                        self.unmigrated_apps.add(app_config.label)
++                        continue
++
+                 # Module is not a package (e.g. migrations.py).
+                 if not hasattr(module, '__path__'):
+                     self.unmigrated_apps.add(app_config.label)

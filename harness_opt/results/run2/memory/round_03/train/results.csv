@@ -1,0 +1,72 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-11185,tests_still_fail,0,0,1,3,50,70,304,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-11185.json
+django__django-16588,empty_patch,0,0,1,0,1,0,11,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-16588.json
+django__django-12908,step_limit,0,0,2,0,50,0,145,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-12908.json
+django__django-12589,step_limit,0,0,1,0,50,0,226,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-12589.json
+django__django-15819,tests_still_fail,0,0,1,18,50,52,837,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-15819.json
+django__django-14645,resolved,1,1,1,0,50,26,215,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-14645.json
+django__django-16260,step_limit,0,0,1,0,50,0,161,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-16260.json
+django__django-12912,step_limit,0,0,1,0,50,0,206,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-12912.json
+django__django-15781,step_limit,0,0,1,0,50,0,181,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-15781.json
+django__django-15370,resolved,1,2,2,0,32,23,162,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-15370.json
+django__django-14681,step_limit,0,0,1,0,50,0,197,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-14681.json
+django__django-13115,tests_still_fail,0,0,2,0,50,21,189,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13115.json
+django__django-16873,resolved,1,2,2,0,50,14,146,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-16873.json
+django__django-13466,tests_still_fail,0,0,2,3,39,31,231,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13466.json
+django__django-11279,step_limit,0,0,215,0,50,0,181,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-11279.json
+django__django-13347,resolved,1,1,1,0,50,50,277,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13347.json
+django__django-15620,step_limit,0,0,2,0,50,0,211,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-15620.json
+django__django-13490,grading_error,0,0,2,0,50,13,145,"Test command produced no results (exit 1):
+ig = self.setup_databases(aliases=databases)
+  File ""/testbed/django/test/runner.py"", line 637, in setup_databases
+    debug_sql=self.debug_sql, parallel=self.parallel, **kwargs
+  File ""/testbed/django/test/utils.py"", line 183, in setup_databases
+    serialize=connection.settings_dict['TEST'].get('SERIALIZE', True),
+  File ""/testbed/django/db/backends/base/creation.py"", line 77, in create_test_db
+    run_syncdb=True,
+  File ""/testbed/django/core/managem",artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13490.json
+django__django-13773,grading_error,0,0,1,0,50,51,305,"Test command produced no results (exit 1):
+st Django installed in '/testbed/django'
+
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 584, in <module>
+    failures = django_tests(
+  File ""./tests/runtests.py"", line 304, in django_tests
+    state = setup(verbosity, test_labels, parallel, start_at, start_after)
+  File ""./tests/runtests.py"", line 196, in setup
+    django.setup()
+  File ""/testbed/django/__init__.py"", line 24, in setup
+    apps.populate(settings.INSTALLED_APPS)
+ ",artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13773.json
+django__django-16920,step_limit,0,0,3,0,50,0,133,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-16920.json
+django__django-13689,step_limit,0,0,1,0,50,0,190,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13689.json
+django__django-15388,step_limit,0,0,1,0,50,0,199,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-15388.json
+django__django-15925,resolved,1,1,1,0,50,24,149,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-15925.json
+django__django-13251,resolved,1,1,1,0,50,42,198,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13251.json
+django__django-13386,resolved,1,1,1,0,50,17,184,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13386.json
+django__django-14291,tests_still_fail,0,0,2,4,50,25,264,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-14291.json
+django__django-16046,tests_still_fail,0,0,1,0,17,14,94,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-16046.json
+django__django-12441,broke_existing_tests,0,1,1,7,21,13,80,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-12441.json
+django__django-13325,grading_error,0,0,2,0,50,91,223,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+Importing application cache
+
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 586, in <module>
+    options.timing,
+  File ""./tests/runtests.py"", line 317, in django_tests
+    extra_tests=extra_tests,
+  File ""/testbed/django/test/runner.py"", line 714, in run_tests
+    suite = self.build_suite(test_labels, extra_tests)
+  File ""/testbed/django/test/runner.py"", line 571, in build_sui",artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13325.json
+django__django-14031,tests_still_fail,0,0,5,3,50,44,216,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-14031.json
+django__django-13822,empty_patch,0,0,4,0,21,0,61,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-13822.json
+django__django-11155,tests_still_fail,0,0,1,0,13,14,37,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-11155.json
+django__django-16735,resolved,1,1,1,0,50,35,148,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-16735.json
+django__django-14241,step_limit,0,0,1,0,50,0,153,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-14241.json
+django__django-16053,resolved,1,6,6,0,36,14,114,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-16053.json
+django__django-11605,step_limit,0,0,1,0,50,0,115,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-11605.json
+django__django-17051,step_limit,0,0,5,0,50,0,110,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-17051.json
+django__django-16041,resolved,1,2,2,0,50,21,142,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-16041.json
+django__django-15481,step_limit,0,0,3,0,50,0,113,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-15481.json
+django__django-16910,step_limit,0,0,2,0,50,0,108,,artifacts/harness_opt/run2/memory/round_03/train/trajectories/django__django-16910.json

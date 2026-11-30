@@ -1,0 +1,78 @@
+diff --git a/tests/generic_views/models.py b/tests/generic_views/models.py
+index 5733e44093..9f29744dfb 100644
+--- a/tests/generic_views/models.py
++++ b/tests/generic_views/models.py
+@@ -62,3 +62,14 @@ class Page(models.Model):
+ 
+ class BookSigning(models.Model):
+     event_date = models.DateTimeField()
++
++
++class Account(models.Model):
++    name = models.CharField(max_length=100)
++    slug = models.SlugField()
++
++    class Meta:
++        ordering = ['name']
++
++    def __str__(self):
++        return self.name
+diff --git a/tests/generic_views/test_detail.py b/tests/generic_views/test_detail.py
+index 002435dfce..c824975110 100644
+--- a/tests/generic_views/test_detail.py
++++ b/tests/generic_views/test_detail.py
+@@ -7,7 +7,7 @@ from django.views.generic.base import View
+ from django.views.generic.detail import SingleObjectTemplateResponseMixin
+ from django.views.generic.edit import ModelFormMixin
+ 
+-from .models import Artist, Author, Book, Page
++from .models import Account, Artist, Author, Book, Page
+ 
+ 
+ @override_settings(ROOT_URLCONF='generic_views.urls')
+diff --git a/tests/generic_views/urls.py b/tests/generic_views/urls.py
+index 9537240ab8..78c8e1f70e 100644
+--- a/tests/generic_views/urls.py
++++ b/tests/generic_views/urls.py
+@@ -20,6 +20,12 @@ urlpatterns = [
+         'template/content_type/',
+         TemplateView.as_view(template_name='generic_views/robots.txt', content_type='text/plain'),
+     ),
++    # OfferView (Django 3.1 SimpleLazyObject fix)
++    path(
++        'offers/<slug:offer_slug>/',
++        views.OfferView.as_view(),
++        name='offer_view',
++    ),
+     path(
+         'template/cached/<foo>/',
+         cache_page(2.0)(TemplateView.as_view(template_name='generic_views/about.html')),
+diff --git a/tests/generic_views/views.py b/tests/generic_views/views.py
+index 02717333a6..85a29ca121 100644
+--- a/tests/generic_views/views.py
++++ b/tests/generic_views/views.py
+@@ -3,11 +3,23 @@ from django.core.paginator import Paginator
+ from django.urls import reverse, reverse_lazy
+ from django.utils.decorators import method_decorator
+ from django.views import generic
++from django.views.generic import TemplateView
++from django.shortcuts import get_object_or_404
+ 
+ from .forms import AuthorForm, ContactForm
+-from .models import Artist, Author, Book, BookSigning, Page
++from .models import Artist, Author, Book, BookSigning, Page, Account
+ 
+ 
++
++
++class OfferView(TemplateView):
++    template_name = 'offers/offer.html'
++
++    def get_context_data(self, **kwargs):
++        offer_slug = kwargs.get("offer_slug", "")
++        offer = get_object_or_404(Account, slug=str(offer_slug))
++        return {"offer": offer, "offer_slug": offer_slug}
++
+ class CustomTemplateView(generic.TemplateView):
+     template_name = 'generic_views/about.html'
+ 

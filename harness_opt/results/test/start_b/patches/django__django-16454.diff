@@ -1,0 +1,33 @@
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+index abc6f79a15..1fe47f1602 100644
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -65,6 +65,28 @@ class CommandParser(ArgumentParser):
+             self.error(self.missing_args_message)
+         return super().parse_args(args, namespace)
+ 
++
++    def add_subparsers(self, *args, **kwargs):
++        """
++        Override add_subparsers() to ensure subparsers inherit missing_args_message
++        and called_from_command_line attributes for proper error messages.
++        """
++        # Extract the relevant attributes from parent parser
++        missing_args_message_arg = kwargs.pop("missing_args_message", None)
++        called_from_command_line_arg = kwargs.pop("called_from_command_line", None)
++
++        # Merge with instance attributes (kwargs can override)
++        missing_args_message = missing_args_message_arg or getattr(self, 
++                            "missing_args_message", None)
++        called_from_command_line = called_from_command_line_arg or getattr(
++            self, "called_from_command_line", None)
++
++        # Store on parent parser kwargs so subparsers can inherit them
++        kwargs.setdefault("missing_args_message", missing_args_message)
++        kwargs.setdefault("called_from_command_line", called_from_command_line)
++
++        # Call super to create subparsers with the merged settings
++        return super().add_subparsers(*args, **kwargs)
+     def error(self, message):
+         if self.called_from_command_line:
+             super().error(message)

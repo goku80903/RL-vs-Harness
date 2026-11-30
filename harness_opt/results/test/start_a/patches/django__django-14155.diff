@@ -1,0 +1,38 @@
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 9b00e24509..33d435dbb0 100755
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -45,12 +45,21 @@ class ResolverMatch:
+         self.namespaces = [x for x in namespaces if x] if namespaces else []
+         self.namespace = ':'.join(self.namespaces)
+ 
+-        if not hasattr(func, '__name__'):
++        # Unwrap functools.partial to get the underlying function for __repr__
++        # This preserves the partial's pre-provided arguments in a way that's
++        # visible in __repr__()
++        chain = func
++        while isinstance(chain, functools.partial):
++            chain = chain.func
++        if not hasattr(chain, '__name__'):
+             # A class-based view
+-            self._func_path = func.__class__.__module__ + '.' + func.__class__.__name__
++            self._func_path = chain.__class__.__module__ + '.' + chain.__class__.__name__
+         else:
+             # A function-based view
+-            self._func_path = func.__module__ + '.' + func.__name__
++            self._func_path = chain.__module__ + '.' + chain.__name__
++        # Store pre-provided arguments from partial if present
++        self._func_args = chain.args if isinstance(chain, functools.partial) else args
++        self._func_kwargs = chain.keywords if isinstance(chain, functools.partial) else kwargs
+ 
+         view_path = url_name or self._func_path
+         self.view_name = ':'.join(self.namespaces + [view_path])
+@@ -60,7 +69,7 @@ class ResolverMatch:
+ 
+     def __repr__(self):
+         return "ResolverMatch(func=%s, args=%s, kwargs=%s, url_name=%s, app_names=%s, namespaces=%s, route=%s)" % (
+-            self._func_path, self.args, self.kwargs, self.url_name,
++            self._func_path, self._func_args, self._func_kwargs, self.url_name,
+             self.app_names, self.namespaces, self.route,
+         )
+ 

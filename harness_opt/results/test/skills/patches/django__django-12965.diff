@@ -1,0 +1,15 @@
+diff --git a/django/db/models/sql/compiler.py b/django/db/models/sql/compiler.py
+index 29e33c075f..ea9b8076bb 100644
+--- a/django/db/models/sql/compiler.py
++++ b/django/db/models/sql/compiler.py
+@@ -1422,8 +1422,9 @@ class SQLDeleteCompiler(SQLCompiler):
+         """
+         Create the SQL for this query. Return the SQL string and list of
+         parameters.
++        # Use simple DELETE FROM for all().delete() to avoid LOCK TABLES issues.
+         """
+-        if self.single_alias:
++        if self.single_alias and not self.query.where:
+             return self._as_sql(self.query)
+         innerq = self.query.clone()
+         innerq.__class__ = Query

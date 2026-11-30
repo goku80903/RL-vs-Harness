@@ -1,0 +1,71 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13386,resolved,1,1,1,0,50,18,80,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-13386.json
+django__django-11294,tests_still_fail,0,0,2,0,50,15,223,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-11294.json
+django__django-16398,empty_patch,0,0,1,0,2,0,15,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-16398.json
+django__django-11049,resolved,1,1,1,0,50,25,123,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-11049.json
+django__django-11605,step_limit,0,0,1,0,50,0,92,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-11605.json
+django__django-14664,tests_still_fail,0,0,1,0,50,26,132,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-14664.json
+django__django-10730,resolved,1,1,1,0,31,17,676,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-10730.json
+django__django-15789,grading_error,0,0,1,0,50,59,105,"Test command produced no results (exit 1):
+ions.py"", line 1, in <module>
+    from django.http import Http404
+  File ""/testbed/django/http/__init__.py"", line 8, in <module>
+    from django.http.response import (
+  File ""/testbed/django/http/response.py"", line 16, in <module>
+    from django.core.serializers.json import DjangoJSONEncoder
+  File ""/testbed/django/core/serializers/__init__.py"", line 23, in <module>
+    from django.core.serializers.base import SerializerDoesNotExist
+  File ""/testbed/d",artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-15789.json
+django__django-14056,tests_still_fail,0,0,1,0,48,30,95,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-14056.json
+django__django-13251,resolved,1,1,1,0,50,94,64,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-13251.json
+django__django-14016,resolved,1,2,2,0,50,43,133,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-14016.json
+django__django-11298,tests_still_fail,0,132,139,0,50,22,1329,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-11298.json
+django__django-12700,tests_still_fail,0,0,1,0,50,40,174,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-12700.json
+django__django-16597,tests_still_fail,0,0,1,0,32,13,71,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-16597.json
+django__django-12951,step_limit,0,0,1,0,50,0,96,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-12951.json
+django__django-13230,broke_existing_tests,0,1,1,2,50,49,95,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-13230.json
+django__django-12196,tests_still_fail,0,0,2,0,17,30,63,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-12196.json
+django__django-16379,resolved,1,2,2,0,14,18,98,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-16379.json
+django__django-15347,tests_still_fail,0,0,1,0,25,22,63,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-15347.json
+django__django-16910,step_limit,0,0,2,0,50,0,183,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-16910.json
+django__django-11525,tests_still_fail,0,1,7,2,50,50,175,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-11525.json
+django__django-13995,tests_still_fail,0,0,1,14,11,13,59,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-13995.json
+django__django-16041,resolved,1,2,2,0,30,13,58,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-16041.json
+django__django-15781,step_limit,0,0,1,0,50,0,111,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-15781.json
+django__django-11707,step_limit,0,0,3,0,50,0,92,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-11707.json
+django__django-13773,step_limit,0,0,1,0,50,0,167,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-13773.json
+django__django-13691,grading_error,0,0,2,0,25,23,57,"Test command produced no results (exit 1):
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 23, in <module>
+    from django.test import TestCase, TransactionTestCase
+  File ""/testbed/django/test/__init__.py"", line 3, in <module>
+    from django.test.client import (
+  File ""/testbed/django/test/client.py"", line 15, in <module>
+    from django.core.handlers.asgi import ASGIRequest
+  File ""/testbed/django/core/handlers/asgi.py"", line 11, in <module>
+    from django.core.handler",artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-13691.json
+django__django-11916,step_limit,0,0,2,0,50,0,133,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-11916.json
+django__django-16802,tests_still_fail,0,0,1,0,50,75,141,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-16802.json
+django__django-12803,resolved,1,1,1,0,28,15,52,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-12803.json
+django__django-13689,step_limit,0,0,1,0,50,0,111,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-13689.json
+django__django-15324,tests_still_fail,0,0,1,0,50,3,135,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-15324.json
+django__django-17051,step_limit,0,0,5,0,50,0,86,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-17051.json
+django__django-13744,tests_still_fail,0,0,1,0,50,104,876,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-13744.json
+django__django-16873,resolved,1,2,2,0,50,14,131,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-16873.json
+django__django-12734,step_limit,0,0,2,0,50,0,90,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-12734.json
+django__django-12306,resolved,1,1,1,0,14,13,25,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-12306.json
+django__django-16002,tests_still_fail,0,1,2,0,50,52,115,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-16002.json
+django__django-11810,step_limit,0,0,1,0,50,0,75,,artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-11810.json
+django__django-12225,grading_error,0,0,1,0,50,42,59,"Test patch did not apply:
+Checking patch tests/admin_checks/tests.py...
+error: while searching for:
+        errors = MyAdmin(Album, AdminSite()).check()
+        expected = [
+            checks.Error(
+                ""'admin_checks.TwoAlbumFKAndAnE' has more than one ForeignKey to 'admin_checks.Album'."",
+                obj=TwoAlbumFKAndAnEInline,
+                id='admin.E202',
+            )
+
+error: patch failed: tests/admin_checks/tests.py:636
+error: tests/admin_checks/tests.py: patch does not",artifacts/harness_opt/run2/all/round_01/train/trajectories/django__django-12225.json

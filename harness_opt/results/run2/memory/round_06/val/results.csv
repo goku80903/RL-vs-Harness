@@ -1,0 +1,69 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13992,step_limit,0,0,1,0,50,0,78,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-13992.json
+django__django-16902,step_limit,0,0,1,0,50,0,149,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-16902.json
+django__django-14266,grading_error,0,0,1,0,45,59,150,"Test patch did not apply:
+Checking patch tests/messages_tests/test_cookie.py...
+error: while searching for:
+import json
+import random
+
+
+error: patch failed: tests/messages_tests/test_cookie.py:1
+error: tests/messages_tests/test_cookie.py: patch does not apply
+The candidate patch probably touched a file the test patch also edits.",artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14266.json
+django__django-11194,tests_still_fail,0,0,1,0,38,30,93,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-11194.json
+django__django-12961,step_limit,0,0,1,0,50,0,112,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-12961.json
+django__django-14805,tests_still_fail,0,0,1,0,27,39,99,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14805.json
+django__django-14584,tests_still_fail,0,0,1,0,18,13,47,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14584.json
+django__django-14043,tests_still_fail,0,0,1,3,31,67,109,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14043.json
+django__django-13354,step_limit,0,0,1,0,50,0,155,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-13354.json
+django__django-14518,grading_error,0,0,2,0,50,43,143,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 646, in <module>
+    failures = django_tests(
+  File ""./tests/runtests.py"", line 364, in django_tests
+    test_labels, state = setup_run_tests(verbosity, start_at, start_after, test_labels)
+  File ""./tests/runtests.py"", line 287, in setup_run_tests
+    test_modules, state = setup_collect_tests(start_at, start_after, test_labels=te",artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14518.json
+django__django-13714,tests_still_fail,0,0,1,0,22,15,69,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-13714.json
+django__django-15414,resolved,1,1,1,0,19,12,52,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-15414.json
+django__django-12627,tests_still_fail,0,0,1,0,20,14,64,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-12627.json
+django__django-14733,tests_still_fail,0,0,1,0,50,58,97,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14733.json
+django__django-11894,tests_still_fail,0,0,2,0,27,18,72,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-11894.json
+django__django-13233,step_limit,0,0,1,0,50,0,107,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-13233.json
+django__django-16707,step_limit,0,0,1,0,50,0,83,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-16707.json
+django__django-11583,resolved,1,2,2,0,19,27,49,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-11583.json
+django__django-15738,step_limit,0,0,2,0,50,0,80,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-15738.json
+django__django-12933,resolved,1,1,1,0,36,22,73,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-12933.json
+django__django-15052,resolved,1,1,1,0,12,13,25,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-15052.json
+django__django-15586,resolved,1,2,2,0,17,14,31,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-15586.json
+django__django-11983,tests_still_fail,0,1,2,1,31,13,98,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-11983.json
+django__django-13426,step_limit,0,0,1,0,50,0,149,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-13426.json
+django__django-11584,resolved,1,1,1,0,50,68,125,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-11584.json
+django__django-11356,tests_still_fail,0,0,1,0,30,20,69,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-11356.json
+django__django-13537,empty_patch,0,0,1,0,32,0,54,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-13537.json
+django__django-14508,tests_still_fail,0,0,7,0,50,24,165,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14508.json
+django__django-15320,tests_still_fail,0,0,1,9,50,21,128,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-15320.json
+django__django-16311,step_limit,0,0,1,0,50,0,232,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-16311.json
+django__django-13693,resolved,1,2,2,0,19,18,42,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-13693.json
+django__django-14336,tests_still_fail,0,0,1,0,28,13,47,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14336.json
+django__django-13431,step_limit,0,0,1,0,50,0,77,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-13431.json
+django__django-15678,tests_still_fail,0,0,1,0,50,32,97,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-15678.json
+django__django-15902,grading_error,0,0,1,0,50,42,105,"Test command produced no results (exit 1):
+rt ASGIRequest
+  File ""/testbed/django/core/handlers/asgi.py"", line 11, in <module>
+    from django.core.handlers import base
+  File ""/testbed/django/core/handlers/base.py"", line 11, in <module>
+    from django.urls import get_resolver, set_urlconf
+  File ""/testbed/django/urls/__init__.py"", line 1, in <module>
+    from .base import (
+  File ""/testbed/django/urls/base.py"", line 8, in <module>
+    from .exceptions import NoReverseMatch, Resolver404
+  File",artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-15902.json
+django__django-12504,step_limit,0,0,1,0,50,0,98,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-12504.json
+django__django-15213,step_limit,0,0,3,0,50,0,77,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-15213.json
+django__django-16824,empty_patch,0,0,1,0,10,0,19,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-16824.json
+django__django-14368,resolved,1,2,2,0,43,13,188,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14368.json
+django__django-14969,tests_still_fail,0,0,2,0,42,24,82,,artifacts/harness_opt/run2/memory/round_06/val/trajectories/django__django-14969.json

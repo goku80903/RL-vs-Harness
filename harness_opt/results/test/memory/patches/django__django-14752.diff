@@ -1,0 +1,31 @@
+diff --git a/django/contrib/admin/views/autocomplete.py b/django/contrib/admin/views/autocomplete.py
+index 3903e4c98c..9cb9afdfa5 100755
+--- a/django/contrib/admin/views/autocomplete.py
++++ b/django/contrib/admin/views/autocomplete.py
+@@ -26,8 +26,7 @@ class AutocompleteJsonView(BaseListView):
+         context = self.get_context_data()
+         return JsonResponse({
+             'results': [
+-                {'id': str(getattr(obj, to_field_name)), 'text': str(obj)}
+-                for obj in context['object_list']
++                self.serialize_result(obj, to_field_name) for obj in context['object_list']
+             ],
+             'pagination': {'more': context['page_obj'].has_next()},
+         })
+@@ -45,6 +44,16 @@ class AutocompleteJsonView(BaseListView):
+             qs = qs.distinct()
+         return qs
+ 
++    def serialize_result(self, obj, to_field_name):
++        """
++        Customize the result for an object. Subclasses can override this
++        method to add extra fields to the autocomplete response.
++
++        The default implementation returns a dictionary with 'id' and 'text'
++        keys.
++        """
++        return {'id': str(getattr(obj, to_field_name)), 'text': str(obj)}
++
+     def process_request(self, request):
+         """
+         Validate request integrity, extract and return request parameters.

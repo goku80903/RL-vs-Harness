@@ -1,0 +1,75 @@
+diff --git a/django/core/management/commands/dbshell.py b/django/core/management/commands/dbshell.py
+index 1cb6b52f04..5811ff3af6 100644
+--- a/django/core/management/commands/dbshell.py
++++ b/django/core/management/commands/dbshell.py
+@@ -15,11 +15,39 @@ class Command(BaseCommand):
+             '--database', default=DEFAULT_DB_ALIAS,
+             help='Nominates a database onto which to open a shell. Defaults to the "default" database.',
+         )
++        parser.add_argument(
++            '--sslmode', dest='sslmode', default='',
++            help='The SSL mode for the connection (e.g. require, verify-ca, verify-full, prefer, allow, disable, no-verify).',
++        )
++        parser.add_argument(
++            '--sslrootcert', dest='sslrootcert', default='',
++            help='Path to the certificate authority file.',
++        )
++        parser.add_argument(
++            '--sslcert', dest='sslcert', default='',
++            help='Path to the client certificate file.',
++        )
++        parser.add_argument(
++            '--sslkey', dest='sslkey', default='',
++            help='Path to the client key file.',
++        )
+ 
+     def handle(self, **options):
++        # The SSL options need to be passed to the psycopg psycopg2 backend,
++        # which uses them in the connection. However, since we're running the
++        # psql client, we just need to add the SSL options to the env vars.
++        pass
++
+         connection = connections[options['database']]
++        # Get SSL options from command line if provided
++        sslmode = options.get('sslmode', '')
++        sslrootcert = options.get('sslrootcert', '')
++        sslcert = options.get('sslcert', '')
++        sslkey = options.get('sslkey', '')
++        
+         try:
+-            connection.client.runshell()
++            connection.client.runshell(sslmode=sslmode, sslrootcert=sslrootcert, 
++                                         sslcert=sslcert, sslkey=sslkey)
+         except OSError:
+             # Note that we're assuming OSError means that the client program
+             # isn't installed. There's a possibility OSError would be raised
+diff --git a/django/db/backends/postgresql/client.py b/django/db/backends/postgresql/client.py
+index cf4df76882..0efe0d47f0 100644
+--- a/django/db/backends/postgresql/client.py
++++ b/django/db/backends/postgresql/client.py
+@@ -17,6 +17,10 @@ class DatabaseClient(BaseDatabaseClient):
+         dbname = conn_params.get('database', '')
+         user = conn_params.get('user', '')
+         passwd = conn_params.get('password', '')
++        sslmode = conn_params.get('sslmode', '')
++        sslrootcert = conn_params.get('sslrootcert', '')
++        sslcert = conn_params.get('sslcert', '')
++        sslkey = conn_params.get('sslkey', '')
+ 
+         if user:
+             args += ['-U', user]
+@@ -30,6 +34,14 @@ class DatabaseClient(BaseDatabaseClient):
+         subprocess_env = os.environ.copy()
+         if passwd:
+             subprocess_env['PGPASSWORD'] = str(passwd)
++        if sslmode:
++            subprocess_env['PGSSLMODE'] = str(sslmode)
++        if sslrootcert:
++            subprocess_env['PGSSLROOTCERT'] = str(sslrootcert)
++        if sslcert:
++            subprocess_env['PGSSLCERT'] = str(sslcert)
++        if sslkey:
++            subprocess_env['PGSSLKEY'] = str(sslkey)
+         try:
+             # Allow SIGINT to pass to psql to abort queries.
+             signal.signal(signal.SIGINT, signal.SIG_IGN)

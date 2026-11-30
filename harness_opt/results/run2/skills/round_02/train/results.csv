@@ -1,0 +1,53 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-14341,step_limit,0,0,1,0,50,0,57,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-14341.json
+django__django-11559,step_limit,0,0,1,0,50,0,53,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11559.json
+django__django-14016,tests_still_fail,0,0,2,0,50,28,87,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-14016.json
+django__django-16920,step_limit,0,0,3,0,50,0,62,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16920.json
+django__django-11797,step_limit,0,0,1,0,50,0,68,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11797.json
+django__django-15742,step_limit,0,0,1,0,50,0,96,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-15742.json
+django__django-16757,tests_still_fail,0,0,2,0,50,43,182,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16757.json
+django__django-14056,tests_still_fail,0,0,1,0,50,27,97,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-14056.json
+django__django-12700,tests_still_fail,0,0,1,0,26,20,56,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-12700.json
+django__django-13251,resolved,1,1,1,0,50,42,73,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-13251.json
+django__django-11085,resolved,1,1,1,0,50,17,198,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11085.json
+django__django-13490,step_limit,0,0,2,0,50,0,63,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-13490.json
+django__django-16910,step_limit,0,0,2,0,50,0,51,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16910.json
+django__django-12951,broke_existing_tests,0,1,1,1,31,18,75,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-12951.json
+django__django-14411,step_limit,0,0,1,0,50,0,72,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-14411.json
+django__django-12470,step_limit,0,0,1,0,50,0,53,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-12470.json
+django__django-16858,resolved,1,1,1,0,44,13,73,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16858.json
+django__django-15111,tests_still_fail,0,0,1,2,39,22,95,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-15111.json
+django__django-11294,tests_still_fail,0,1,2,0,50,13,147,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11294.json
+django__django-11692,step_limit,0,0,2,0,50,0,70,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11692.json
+django__django-12225,grading_error,0,0,1,0,44,36,69,"Test patch did not apply:
+Checking patch tests/admin_checks/tests.py...
+error: while searching for:
+        errors = MyAdmin(Album, AdminSite()).check()
+        expected = [
+            checks.Error(
+                ""'admin_checks.TwoAlbumFKAndAnE' has more than one ForeignKey to 'admin_checks.Album'."",
+                obj=TwoAlbumFKAndAnEInline,
+                id='admin.E202',
+            )
+
+error: patch failed: tests/admin_checks/tests.py:636
+error: tests/admin_checks/tests.py: patch does not",artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-12225.json
+django__django-16600,tests_still_fail,0,0,1,0,50,22,98,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16600.json
+django__django-11234,step_limit,0,0,1,0,50,0,77,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11234.json
+django__django-16143,tests_still_fail,0,0,2,1,50,59,88,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16143.json
+django__django-11428,empty_patch,0,0,2,0,27,0,89,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11428.json
+django__django-11155,resolved,1,1,1,0,22,28,26,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11155.json
+django__django-11916,step_limit,0,0,2,0,50,0,76,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11916.json
+django__django-16802,resolved,1,1,1,0,50,31,96,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16802.json
+django__django-11810,tests_still_fail,0,0,1,0,50,13,64,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11810.json
+django__django-14602,tests_still_fail,0,0,1,0,50,22,299,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-14602.json
+django__django-11605,step_limit,0,0,1,0,50,0,65,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11605.json
+django__django-14407,step_limit,0,0,1,0,50,0,53,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-14407.json
+django__django-16657,step_limit,0,0,1,0,50,0,68,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16657.json
+django__django-16750,resolved,1,1,1,0,50,12,76,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16750.json
+django__django-13773,step_limit,0,0,1,0,50,0,64,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-13773.json
+django__django-11003,step_limit,0,0,3,0,50,0,59,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11003.json
+django__django-11618,tests_still_fail,0,0,1,27,42,46,82,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-11618.json
+django__django-16002,tests_still_fail,0,0,2,0,50,26,83,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16002.json
+django__django-8630,tests_still_fail,0,105,108,0,23,63,41,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-8630.json
+django__django-16491,resolved,1,1,1,0,50,34,63,,artifacts/harness_opt/run2/skills/round_02/train/trajectories/django__django-16491.json

@@ -1,0 +1,14 @@
+diff --git a/django/forms/fields.py b/django/forms/fields.py
+index 36dad72704..71be58810a 100644
+--- a/django/forms/fields.py
++++ b/django/forms/fields.py
+@@ -275,6 +275,9 @@ class IntegerField(Field):
+             value = int(self.re_decimal.sub('', str(value)))
+         except (ValueError, TypeError):
+             raise ValidationError(self.error_messages['invalid'], code='invalid')
++                    raise ValidationError(self.error_messages['invalid'], code='invalid')
++        return value
++        if isinstance(value, dict):
+         return value
+ 
+     def widget_attrs(self, widget):

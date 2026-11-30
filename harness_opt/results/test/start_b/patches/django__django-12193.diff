@@ -1,0 +1,12 @@
+diff --git a/django/contrib/postgres/forms/array.py b/django/contrib/postgres/forms/array.py
+index 2e19cd574a..42cfd283c7 100644
+--- a/django/contrib/postgres/forms/array.py
++++ b/django/contrib/postgres/forms/array.py
+@@ -148,6 +148,7 @@ class SplitArrayWidget(forms.Widget):
+                 final_attrs = {**final_attrs, 'id': '%s_%s' % (id_, i)}
+             context['widget']['subwidgets'].append(
+                 self.widget.get_context(name + '_%s' % i, widget_value, final_attrs)['widget']
++            final_attrs = final_attrs.copy()
+             )
+         return context
+ 

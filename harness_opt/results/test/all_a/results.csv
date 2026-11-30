@@ -1,0 +1,122 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-10914,resolved,1,1,1,0,10,13,106,,artifacts/harness_opt/test/all_a/trajectories/django__django-10914.json
+django__django-11066,resolved,1,1,1,0,7,13,114,,artifacts/harness_opt/test/all_a/trajectories/django__django-11066.json
+django__django-11087,tests_still_fail,0,0,1,36,50,16,315,,artifacts/harness_opt/test/all_a/trajectories/django__django-11087.json
+django__django-11095,resolved,1,1,1,0,11,24,91,,artifacts/harness_opt/test/all_a/trajectories/django__django-11095.json
+django__django-11099,resolved,1,3,3,0,8,22,74,,artifacts/harness_opt/test/all_a/trajectories/django__django-11099.json
+django__django-11133,resolved,1,1,1,0,25,22,106,,artifacts/harness_opt/test/all_a/trajectories/django__django-11133.json
+django__django-11141,broke_existing_tests,0,1,1,1,18,16,150,,artifacts/harness_opt/test/all_a/trajectories/django__django-11141.json
+django__django-11239,tests_still_fail,0,0,1,0,18,20,178,,artifacts/harness_opt/test/all_a/trajectories/django__django-11239.json
+django__django-11292,resolved,1,1,1,0,15,15,136,,artifacts/harness_opt/test/all_a/trajectories/django__django-11292.json
+django__django-11299,resolved,1,1,1,0,20,14,115,,artifacts/harness_opt/test/all_a/trajectories/django__django-11299.json
+django__django-11333,tests_still_fail,0,0,1,0,40,12,330,,artifacts/harness_opt/test/all_a/trajectories/django__django-11333.json
+django__django-11451,broke_existing_tests,0,6,6,9,11,16,94,,artifacts/harness_opt/test/all_a/trajectories/django__django-11451.json
+django__django-11477,step_limit,0,0,3,0,50,0,171,,artifacts/harness_opt/test/all_a/trajectories/django__django-11477.json
+django__django-11603,resolved,1,2,2,0,8,20,84,,artifacts/harness_opt/test/all_a/trajectories/django__django-11603.json
+django__django-11728,step_limit,0,0,2,0,50,0,452,,artifacts/harness_opt/test/all_a/trajectories/django__django-11728.json
+django__django-11749,resolved,1,1,1,0,40,27,239,,artifacts/harness_opt/test/all_a/trajectories/django__django-11749.json
+django__django-11815,resolved,1,2,2,0,33,16,145,,artifacts/harness_opt/test/all_a/trajectories/django__django-11815.json
+django__django-11820,tests_still_fail,0,1,2,0,25,13,128,,artifacts/harness_opt/test/all_a/trajectories/django__django-11820.json
+django__django-11848,tests_still_fail,0,0,2,0,26,18,218,,artifacts/harness_opt/test/all_a/trajectories/django__django-11848.json
+django__django-11951,tests_still_fail,0,0,1,0,16,15,105,,artifacts/harness_opt/test/all_a/trajectories/django__django-11951.json
+django__django-12050,resolved,1,1,1,0,7,13,63,,artifacts/harness_opt/test/all_a/trajectories/django__django-12050.json
+django__django-12125,tests_still_fail,0,0,2,2,49,22,266,,artifacts/harness_opt/test/all_a/trajectories/django__django-12125.json
+django__django-12143,resolved,1,1,1,0,7,13,39,,artifacts/harness_opt/test/all_a/trajectories/django__django-12143.json
+django__django-12193,tests_still_fail,0,0,1,0,17,15,73,,artifacts/harness_opt/test/all_a/trajectories/django__django-12193.json
+django__django-12262,empty_patch,0,0,4,0,2,0,40,,artifacts/harness_opt/test/all_a/trajectories/django__django-12262.json
+django__django-12304,grading_error,0,0,1,0,14,26,72,"Test command produced no results (exit 1):
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 23, in <module>
+    from django.test import TestCase, TransactionTestCase
+  File ""/testbed/django/test/__init__.py"", line 3, in <module>
+    from django.test.client import Client, RequestFactory
+  File ""/testbed/django/test/client.py"", line 13, in <module>
+    from django.core.handlers.base import BaseHandler
+  File ""/testbed/django/core/handlers/base.py"", line 8, in <module>
+    from",artifacts/harness_opt/test/all_a/trajectories/django__django-12304.json
+django__django-12308,tests_still_fail,0,0,2,0,32,29,126,,artifacts/harness_opt/test/all_a/trajectories/django__django-12308.json
+django__django-12713,resolved,1,1,1,0,7,32,71,,artifacts/harness_opt/test/all_a/trajectories/django__django-12713.json
+django__django-12741,resolved,1,2,2,0,19,29,87,,artifacts/harness_opt/test/all_a/trajectories/django__django-12741.json
+django__django-12754,step_limit,0,0,1,0,50,0,204,,artifacts/harness_opt/test/all_a/trajectories/django__django-12754.json
+django__django-12858,broke_existing_tests,0,1,1,1,43,13,169,,artifacts/harness_opt/test/all_a/trajectories/django__django-12858.json
+django__django-12965,step_limit,0,0,1,0,50,0,220,,artifacts/harness_opt/test/all_a/trajectories/django__django-12965.json
+django__django-13023,tests_still_fail,0,0,2,0,13,13,54,,artifacts/harness_opt/test/all_a/trajectories/django__django-13023.json
+django__django-13028,step_limit,0,0,2,0,50,0,226,,artifacts/harness_opt/test/all_a/trajectories/django__django-13028.json
+django__django-13089,resolved,1,2,2,0,13,19,148,,artifacts/harness_opt/test/all_a/trajectories/django__django-13089.json
+django__django-13112,step_limit,0,0,1,0,50,0,194,,artifacts/harness_opt/test/all_a/trajectories/django__django-13112.json
+django__django-13158,step_limit,0,0,1,0,50,0,190,,artifacts/harness_opt/test/all_a/trajectories/django__django-13158.json
+django__django-13297,tests_still_fail,0,0,1,3,50,14,276,,artifacts/harness_opt/test/all_a/trajectories/django__django-13297.json
+django__django-13401,broke_existing_tests,0,1,1,1,28,29,154,,artifacts/harness_opt/test/all_a/trajectories/django__django-13401.json
+django__django-13410,resolved,1,2,2,0,8,24,67,,artifacts/harness_opt/test/all_a/trajectories/django__django-13410.json
+django__django-13512,tests_still_fail,0,2,3,0,36,19,115,,artifacts/harness_opt/test/all_a/trajectories/django__django-13512.json
+django__django-13516,tests_still_fail,0,0,1,0,42,28,175,,artifacts/harness_opt/test/all_a/trajectories/django__django-13516.json
+django__django-13590,broke_existing_tests,0,1,1,5,15,17,88,,artifacts/harness_opt/test/all_a/trajectories/django__django-13590.json
+django__django-13658,resolved,1,1,1,0,9,17,88,,artifacts/harness_opt/test/all_a/trajectories/django__django-13658.json
+django__django-13670,resolved,1,1,1,0,14,13,101,,artifacts/harness_opt/test/all_a/trajectories/django__django-13670.json
+django__django-13741,resolved,1,1,1,0,8,13,60,,artifacts/harness_opt/test/all_a/trajectories/django__django-13741.json
+django__django-13786,broke_existing_tests,0,1,1,1,8,13,70,,artifacts/harness_opt/test/all_a/trajectories/django__django-13786.json
+django__django-13809,resolved,1,1,1,0,36,48,254,,artifacts/harness_opt/test/all_a/trajectories/django__django-13809.json
+django__django-13820,resolved,1,1,1,0,15,16,102,,artifacts/harness_opt/test/all_a/trajectories/django__django-13820.json
+django__django-13925,grading_error,0,0,2,0,26,12,182,"Test command produced no results (exit 1):
+le django_session
+    Creating table check_framework_simplemodel
+    Running deferred SQL...
+Running migrations:
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sites.0001_initial... OK
+  Applying sites.0002_alter_domain_unique... OK
+
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Destroying t",artifacts/harness_opt/test/all_a/trajectories/django__django-13925.json
+django__django-13964,step_limit,0,0,1,0,50,0,182,,artifacts/harness_opt/test/all_a/trajectories/django__django-13964.json
+django__django-14017,tests_still_fail,0,0,2,0,12,17,121,,artifacts/harness_opt/test/all_a/trajectories/django__django-14017.json
+django__django-14053,tests_still_fail,0,0,1,0,11,14,83,,artifacts/harness_opt/test/all_a/trajectories/django__django-14053.json
+django__django-14122,step_limit,0,0,1,0,50,0,214,,artifacts/harness_opt/test/all_a/trajectories/django__django-14122.json
+django__django-14155,empty_patch,0,0,3,0,2,0,76,,artifacts/harness_opt/test/all_a/trajectories/django__django-14155.json
+django__django-14238,resolved,1,2,2,0,12,15,88,,artifacts/harness_opt/test/all_a/trajectories/django__django-14238.json
+django__django-14311,broke_existing_tests,0,1,1,3,31,15,161,,artifacts/harness_opt/test/all_a/trajectories/django__django-14311.json
+django__django-14315,tests_still_fail,0,7,11,0,19,14,121,,artifacts/harness_opt/test/all_a/trajectories/django__django-14315.json
+django__django-14373,resolved,1,1,1,0,11,13,75,,artifacts/harness_opt/test/all_a/trajectories/django__django-14373.json
+django__django-14376,tests_still_fail,0,0,3,0,8,16,60,,artifacts/harness_opt/test/all_a/trajectories/django__django-14376.json
+django__django-14534,resolved,1,2,2,0,17,13,70,,artifacts/harness_opt/test/all_a/trajectories/django__django-14534.json
+django__django-14608,resolved,1,4,4,0,14,13,112,,artifacts/harness_opt/test/all_a/trajectories/django__django-14608.json
+django__django-14672,resolved,1,168,168,0,14,13,78,,artifacts/harness_opt/test/all_a/trajectories/django__django-14672.json
+django__django-14752,resolved,1,1,1,0,7,22,66,,artifacts/harness_opt/test/all_a/trajectories/django__django-14752.json
+django__django-14792,tests_still_fail,0,0,2,0,43,16,225,,artifacts/harness_opt/test/all_a/trajectories/django__django-14792.json
+django__django-15022,tests_still_fail,0,0,3,11,21,19,124,,artifacts/harness_opt/test/all_a/trajectories/django__django-15022.json
+django__django-15098,tests_still_fail,0,0,2,1,26,13,159,,artifacts/harness_opt/test/all_a/trajectories/django__django-15098.json
+django__django-15103,resolved,1,2,2,0,24,35,104,,artifacts/harness_opt/test/all_a/trajectories/django__django-15103.json
+django__django-15161,tests_still_fail,0,0,3,0,22,13,111,,artifacts/harness_opt/test/all_a/trajectories/django__django-15161.json
+django__django-15278,resolved,1,1,1,0,45,19,167,,artifacts/harness_opt/test/all_a/trajectories/django__django-15278.json
+django__django-15280,step_limit,0,0,1,0,50,0,168,,artifacts/harness_opt/test/all_a/trajectories/django__django-15280.json
+django__django-15315,resolved,1,1,1,0,30,17,214,,artifacts/harness_opt/test/all_a/trajectories/django__django-15315.json
+django__django-15368,resolved,1,1,1,0,14,13,86,,artifacts/harness_opt/test/all_a/trajectories/django__django-15368.json
+django__django-15375,step_limit,0,0,1,0,50,0,200,,artifacts/harness_opt/test/all_a/trajectories/django__django-15375.json
+django__django-15380,resolved,1,1,1,0,12,13,200,,artifacts/harness_opt/test/all_a/trajectories/django__django-15380.json
+django__django-15499,resolved,1,1,1,0,26,24,109,,artifacts/harness_opt/test/all_a/trajectories/django__django-15499.json
+django__django-15563,step_limit,0,0,2,0,50,0,259,,artifacts/harness_opt/test/all_a/trajectories/django__django-15563.json
+django__django-15572,resolved,1,1,1,0,28,22,113,,artifacts/harness_opt/test/all_a/trajectories/django__django-15572.json
+django__django-15695,tests_still_fail,0,0,1,0,30,15,238,,artifacts/harness_opt/test/all_a/trajectories/django__django-15695.json
+django__django-15814,empty_patch,0,0,1,0,3,0,57,,artifacts/harness_opt/test/all_a/trajectories/django__django-15814.json
+django__django-15851,tests_still_fail,0,0,1,0,23,21,108,,artifacts/harness_opt/test/all_a/trajectories/django__django-15851.json
+django__django-15863,resolved,1,1,1,0,17,20,123,,artifacts/harness_opt/test/all_a/trajectories/django__django-15863.json
+django__django-15987,resolved,1,1,1,0,13,12,97,,artifacts/harness_opt/test/all_a/trajectories/django__django-15987.json
+django__django-16032,step_limit,0,0,2,0,50,0,155,,artifacts/harness_opt/test/all_a/trajectories/django__django-16032.json
+django__django-16100,resolved,1,1,1,0,22,52,149,,artifacts/harness_opt/test/all_a/trajectories/django__django-16100.json
+django__django-16116,resolved,1,1,1,0,19,32,101,,artifacts/harness_opt/test/all_a/trajectories/django__django-16116.json
+django__django-16139,tests_still_fail,0,0,1,0,10,13,84,,artifacts/harness_opt/test/all_a/trajectories/django__django-16139.json
+django__django-16255,resolved,1,1,1,0,11,13,57,,artifacts/harness_opt/test/all_a/trajectories/django__django-16255.json
+django__django-16315,tests_still_fail,0,0,1,0,50,19,185,,artifacts/harness_opt/test/all_a/trajectories/django__django-16315.json
+django__django-16429,tests_still_fail,0,0,4,5,10,12,69,,artifacts/harness_opt/test/all_a/trajectories/django__django-16429.json
+django__django-16454,step_limit,0,0,1,0,50,0,197,,artifacts/harness_opt/test/all_a/trajectories/django__django-16454.json
+django__django-16527,resolved,1,1,1,0,7,12,75,,artifacts/harness_opt/test/all_a/trajectories/django__django-16527.json
+django__django-16569,resolved,1,2,2,0,8,13,70,,artifacts/harness_opt/test/all_a/trajectories/django__django-16569.json
+django__django-16612,resolved,1,2,2,0,30,14,162,,artifacts/harness_opt/test/all_a/trajectories/django__django-16612.json
+django__django-16642,resolved,1,1,1,0,11,13,68,,artifacts/harness_opt/test/all_a/trajectories/django__django-16642.json
+django__django-16877,tests_still_fail,0,2,4,0,18,19,95,,artifacts/harness_opt/test/all_a/trajectories/django__django-16877.json
+django__django-16899,empty_patch,0,0,2,0,2,0,38,,artifacts/harness_opt/test/all_a/trajectories/django__django-16899.json
+django__django-16950,step_limit,0,0,1,0,50,0,184,,artifacts/harness_opt/test/all_a/trajectories/django__django-16950.json
+django__django-17029,resolved,1,1,1,0,11,12,84,,artifacts/harness_opt/test/all_a/trajectories/django__django-17029.json
+django__django-17084,step_limit,0,0,1,0,50,0,164,,artifacts/harness_opt/test/all_a/trajectories/django__django-17084.json

@@ -1,0 +1,40 @@
+diff --git a/django/core/management/commands/makemigrations.py b/django/core/management/commands/makemigrations.py
+index 2e97d9064b..2ba7ccd927 100644
+--- a/django/core/management/commands/makemigrations.py
++++ b/django/core/management/commands/makemigrations.py
+@@ -223,8 +223,9 @@ class Command(BaseCommand):
+                 graph=loader.graph,
+                 migration_name=self.migration_name,
+             )
+-            self.write_migration_files(changes)
+-            return
++            if self.dry_run:
++                self.write_migration_files(changes)
++                return
+ 
+         # Detect changes
+         changes = autodetector.changes(
+@@ -248,12 +249,12 @@ class Command(BaseCommand):
+                 else:
+                     self.log("No changes detected")
+         else:
++            if check_changes:
++                sys.exit(1)
+             if self.update:
+                 self.write_to_last_migration_files(changes)
+             else:
+                 self.write_migration_files(changes)
+-            if check_changes:
+-                sys.exit(1)
+ 
+     def write_to_last_migration_files(self, changes):
+         loader = MigrationLoader(connections[DEFAULT_DB_ALIAS])
+@@ -487,6 +488,8 @@ class Command(BaseCommand):
+                     else:
+                         parts.append(leaf_names)
+                 migration_name = "_".join(parts)
++            if check_changes:
++                sys.exit(1)
+                 new_migration = subclass(migration_name, app_label)
+                 writer = MigrationWriter(new_migration, self.include_header)
+ 

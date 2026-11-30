@@ -1,0 +1,32 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13992,step_limit,0,0,1,0,30,0,27,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-13992.json
+django__django-16902,step_limit,0,0,1,0,30,0,52,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-16902.json
+django__django-14266,tests_still_fail,0,0,1,0,30,13,50,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-14266.json
+django__django-11194,tests_still_fail,0,0,1,0,30,21,50,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-11194.json
+django__django-12961,step_limit,0,0,1,0,30,0,65,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-12961.json
+django__django-14805,step_limit,0,0,1,0,30,0,48,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-14805.json
+django__django-14584,step_limit,0,0,1,0,30,0,44,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-14584.json
+django__django-14043,step_limit,0,0,1,0,30,0,48,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-14043.json
+django__django-13354,step_limit,0,0,1,0,30,0,90,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-13354.json
+django__django-14518,tests_still_fail,0,0,2,0,30,23,59,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-14518.json
+django__django-13714,step_limit,0,0,1,0,30,0,47,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-13714.json
+django__django-15414,tests_still_fail,0,0,1,22,30,18,55,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-15414.json
+django__django-12627,tests_still_fail,0,0,1,0,30,13,52,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-12627.json
+django__django-14733,tests_still_fail,0,0,1,0,30,32,84,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-14733.json
+django__django-11894,step_limit,0,0,2,0,30,0,41,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-11894.json
+django__django-13233,step_limit,0,0,1,0,30,0,36,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-13233.json
+django__django-16707,step_limit,0,0,1,0,30,0,88,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-16707.json
+django__django-11583,resolved,1,2,2,0,30,22,41,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-11583.json
+django__django-15738,step_limit,0,0,2,0,30,0,74,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-15738.json
+django__django-12933,resolved,1,1,1,0,26,26,44,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-12933.json
+django__django-15052,resolved,1,1,1,0,22,13,34,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-15052.json
+django__django-15586,step_limit,0,0,2,0,30,0,30,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-15586.json
+django__django-11983,step_limit,0,0,2,0,30,0,56,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-11983.json
+django__django-13426,step_limit,0,0,1,0,30,0,49,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-13426.json
+django__django-11584,patch_did_not_apply,0,0,1,0,30,1,76,"Candidate patch did not apply:
+error: unrecognized input",artifacts/harness_opt/run1/round_01/val/trajectories/django__django-11584.json
+django__django-11356,tests_still_fail,0,0,1,0,30,22,44,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-11356.json
+django__django-13537,tests_still_fail,0,0,1,0,30,19,78,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-13537.json
+django__django-14508,step_limit,0,0,7,0,30,0,36,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-14508.json
+django__django-15320,tests_still_fail,0,0,1,0,30,13,62,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-15320.json
+django__django-16311,step_limit,0,0,1,0,30,0,44,,artifacts/harness_opt/run1/round_01/val/trajectories/django__django-16311.json

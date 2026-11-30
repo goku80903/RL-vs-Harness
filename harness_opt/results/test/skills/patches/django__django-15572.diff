@@ -1,0 +1,13 @@
+diff --git a/django/template/backends/base.py b/django/template/backends/base.py
+index 240733e6f4..62b7514f61 100644
+--- a/django/template/backends/base.py
++++ b/django/template/backends/base.py
+@@ -17,7 +17,7 @@ class BaseEngine:
+         """
+         params = params.copy()
+         self.name = params.pop("NAME")
+-        self.dirs = list(params.pop("DIRS"))
++        self.dirs = list(filter(None, params.pop("DIRS")))
+         self.app_dirs = params.pop("APP_DIRS")
+         if params:
+             raise ImproperlyConfigured(

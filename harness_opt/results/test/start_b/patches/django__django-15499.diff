@@ -1,0 +1,33 @@
+diff --git a/django/db/migrations/operations/models.py b/django/db/migrations/operations/models.py
+index 90fc31bee5..3bc47e2cff 100644
+--- a/django/db/migrations/operations/models.py
++++ b/django/db/migrations/operations/models.py
+@@ -169,6 +169,28 @@ class CreateModel(ModelOperation):
+                     bases=self.bases,
+                     managers=self.managers,
+                 ),
++            ],
++        elif (
++            isinstance(operation, AlterModelManagers)
++            and self.name_lower == operation.name_lower
++        ):
++            # Append new managers to create-model
++            new_manager_names = {m[0].lower() for m in operation.managers}
++            remaining = []
++            for name, manager in self.managers:
++                remaining.append((name, manager))
++            # Remove replaced managers and add new ones
++            remaining = [(n, m) for n, m in remaining if n.lower() not in new_manager_names]
++            # Append the new managers
++            remaining.extend(operation.managers)
++            return [
++                CreateModel(
++                    self.name,
++                    fields=self.fields,
++                    options=self.options,
++                    bases=self.bases,
++                    managers=remaining,
++                ),
+             ]
+         elif (
+             isinstance(operation, AlterTogetherOptionOperation)

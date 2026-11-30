@@ -1,0 +1,28 @@
+diff --git a/django/utils/http.py b/django/utils/http.py
+index 572cfb4347..0b87e22220 100755
+--- a/django/utils/http.py
++++ b/django/utils/http.py
+@@ -176,10 +176,21 @@ def parse_http_date(date):
+     try:
+         year = int(m.group('year'))
+         if year < 100:
++            # RFC 7231: two-digit year must be interpreted relative to current year
++            current_year = datetime.datetime.now().year
+             if year < 70:
+-                year += 2000
++                result = year + 2000
+             else:
+-                year += 1900
++                result = year + 1900
++            # If the result is more than 50 years in the future or past,
++            # interpret it as the most recent year in the past with those last two digits
++            if result > current_year + 50 or result < current_year - 50:
++                if year < 70:
++                    year = year + 1900
++                else:
++                    year = year + 2000
++            else:
++                year = result
+         month = MONTHS.index(m.group('mon').lower()) + 1
+         day = int(m.group('day'))
+         hour = int(m.group('hour'))

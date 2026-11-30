@@ -1,0 +1,22 @@
+diff --git a/django/db/models/base.py b/django/db/models/base.py
+index 3ce711f3f1..166d714b67 100644
+--- a/django/db/models/base.py
++++ b/django/db/models/base.py
+@@ -1724,7 +1724,7 @@ class Model(metaclass=ModelBase):
+ 
+         # Skip ordering on pk. This is always a valid order_by field
+         # but is an alias and therefore won't be found by opts.get_field.
+-        fields = {f for f in fields if f != 'pk'}
++        fields = {f for f in fields if f not in ('pk', '__pk')}
+ 
+         # Check for invalid or nonexistent fields in ordering.
+         invalid_fields = []
+@@ -1735,7 +1735,7 @@ class Model(metaclass=ModelBase):
+         valid_fields = set(chain.from_iterable(
+             (f.name, f.attname) if not (f.auto_created and not f.concrete) else (f.field.related_query_name(),)
+             for f in chain(opts.fields, opts.related_objects)
+-        ))
++        )) | {'pk', '__pk'}
+ 
+         invalid_fields.extend(fields - valid_fields)
+ 

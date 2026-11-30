@@ -1,0 +1,34 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-15789,resolved,1,1,1,0,50,43,95,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-15789.json
+django__django-13466,tests_still_fail,0,0,2,3,50,15,127,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-13466.json
+django__django-15781,step_limit,0,0,1,0,50,0,49,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-15781.json
+django__django-13097,tests_still_fail,0,0,5,6,50,14,121,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-13097.json
+django__django-12908,step_limit,0,0,2,0,50,0,105,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-12908.json
+django__django-16491,resolved,1,1,1,0,50,12,59,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-16491.json
+django__django-14664,step_limit,0,0,1,0,50,0,138,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-14664.json
+django__django-16379,resolved,1,2,2,0,24,18,174,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-16379.json
+django__django-15111,step_limit,0,0,1,0,50,0,153,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-15111.json
+django__django-15481,tests_still_fail,0,2,3,0,50,22,51,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-15481.json
+django__django-8630,tests_still_fail,0,105,108,0,50,55,118,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-8630.json
+django__django-16873,grading_error,0,0,2,0,42,27,117,"Test patch did not apply:
+Checking patch tests/template_tests/filter_tests/test_join.py...
+error: while searching for:
+    def test_autoescape_off(self):
+        self.assertEqual(
+            join([""<a>"", ""<img>"", ""</a>""], ""<br>"", autoescape=False),
+            ""<a>&lt;br&gt;<img>&lt;br&gt;</a>"",
+        )
+
+    def test_noniterable_arg(self):
+
+error: patch failed: tests/template_tests/filter_tests/test_join.py:69
+error: tests/template_tests/filter_tests/test_join.py: patch does not apply
+The can",artifacts/harness_opt/run1/round_03/train/trajectories/django__django-16873.json
+django__django-14267,resolved,1,4,4,0,50,21,101,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-14267.json
+django__django-11559,step_limit,0,0,1,0,50,0,105,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-11559.json
+django__django-13884,tests_still_fail,0,0,1,0,50,14,115,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-13884.json
+django__django-16657,broke_existing_tests,0,1,1,1,50,23,111,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-16657.json
+django__django-11797,step_limit,0,0,1,0,50,0,107,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-11797.json
+django__django-15413,step_limit,0,0,3,0,50,0,107,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-15413.json
+django__django-16824,step_limit,0,0,1,0,50,0,96,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-16824.json
+django__django-14014,step_limit,0,0,1,0,50,0,57,,artifacts/harness_opt/run1/round_03/train/trajectories/django__django-14014.json

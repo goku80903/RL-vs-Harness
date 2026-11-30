@@ -1,0 +1,37 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 8642e1f151..9bae70f03c 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -390,7 +390,7 @@ class BaseExpression:
+         return sql, params
+ 
+ 
+-@deconstructible
++@deconstructible(path='django.db.models.Expression')
+ class Expression(BaseExpression, Combinable):
+     """An expression that can be combined with other expressions."""
+ 
+@@ -441,6 +441,7 @@ def _resolve_combined_type(connector, lhs_type, rhs_type):
+         if issubclass(lhs_type, combinator_lhs_type) and issubclass(rhs_type, combinator_rhs_type):
+             return combined_type
+ 
++@deconstructible(path='django.db.models.CombinedExpression')
+ 
+ class CombinedExpression(SQLiteNumericMixin, Expression):
+ 
+@@ -516,6 +517,7 @@ class CombinedExpression(SQLiteNumericMixin, Expression):
+         c.rhs = rhs
+         return c
+ 
++@deconstructible(path='django.db.models.DurationExpression')
+ 
+ class DurationExpression(CombinedExpression):
+     def compile(self, side, compiler, connection):
+@@ -564,6 +566,7 @@ class DurationExpression(CombinedExpression):
+                     )
+         return sql, params
+ 
++@deconstructible(path='django.db.models.TemporalSubtraction')
+ 
+ class TemporalSubtraction(CombinedExpression):
+     output_field = fields.DurationField()

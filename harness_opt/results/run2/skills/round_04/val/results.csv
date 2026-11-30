@@ -1,0 +1,52 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13992,step_limit,0,0,1,0,50,0,102,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-13992.json
+django__django-16902,step_limit,0,0,1,0,50,0,243,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-16902.json
+django__django-14266,tests_still_fail,0,0,1,0,50,24,164,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14266.json
+django__django-11194,tests_still_fail,0,0,1,1,50,49,176,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-11194.json
+django__django-12961,step_limit,0,0,1,0,50,0,127,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-12961.json
+django__django-14805,step_limit,0,0,1,0,50,0,161,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14805.json
+django__django-14584,step_limit,0,0,1,0,50,0,95,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14584.json
+django__django-14043,tests_still_fail,0,0,1,3,49,74,153,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14043.json
+django__django-13354,step_limit,0,0,1,0,50,0,132,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-13354.json
+django__django-14518,tests_still_fail,0,0,2,4,42,76,174,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14518.json
+django__django-13714,tests_still_fail,0,0,1,0,50,10,140,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-13714.json
+django__django-15414,step_limit,0,0,1,0,50,0,117,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-15414.json
+django__django-12627,tests_still_fail,0,0,1,0,50,17,124,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-12627.json
+django__django-14733,grading_error,0,0,1,0,50,53,123,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+Importing application forms_tests
+
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 668, in <module>
+    failures = django_tests(
+  File ""./tests/runtests.py"", line 386, in django_tests
+    failures = test_runner.run_tests(test_labels)
+  File ""/testbed/django/test/runner.py"", line 898, in run_tests
+    suite = self.build_suite(test_labels, extra_tests)
+  File ""/testbed/django/tes",artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14733.json
+django__django-11894,tests_still_fail,0,1,2,0,50,27,125,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-11894.json
+django__django-13233,step_limit,0,0,1,0,50,0,411,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-13233.json
+django__django-16707,resolved,1,1,1,0,50,16,152,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-16707.json
+django__django-11583,resolved,1,2,2,0,27,22,78,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-11583.json
+django__django-15738,step_limit,0,0,2,0,50,0,129,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-15738.json
+django__django-12933,resolved,1,1,1,0,21,22,51,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-12933.json
+django__django-15052,resolved,1,1,1,0,17,13,34,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-15052.json
+django__django-15586,tests_still_fail,0,0,2,0,50,13,173,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-15586.json
+django__django-11983,step_limit,0,0,2,0,50,0,315,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-11983.json
+django__django-13426,step_limit,0,0,1,0,50,0,139,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-13426.json
+django__django-11584,tests_still_fail,0,0,1,0,13,21,55,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-11584.json
+django__django-11356,tests_still_fail,0,0,1,0,50,30,112,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-11356.json
+django__django-13537,tests_still_fail,0,0,1,1,50,63,714,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-13537.json
+django__django-14508,step_limit,0,0,7,0,50,0,197,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14508.json
+django__django-15320,tests_still_fail,0,0,1,0,50,12,168,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-15320.json
+django__django-16311,tests_still_fail,0,0,1,0,37,35,129,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-16311.json
+django__django-13693,resolved,1,2,2,0,27,18,124,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-13693.json
+django__django-14336,tests_still_fail,0,0,1,0,14,13,47,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14336.json
+django__django-13431,step_limit,0,0,1,0,50,0,132,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-13431.json
+django__django-15678,tests_still_fail,0,0,1,0,50,34,156,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-15678.json
+django__django-15902,step_limit,0,0,1,0,50,0,138,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-15902.json
+django__django-12504,step_limit,0,0,1,0,50,0,75,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-12504.json
+django__django-15213,tests_still_fail,0,0,3,0,50,18,174,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-15213.json
+django__django-16824,resolved,1,1,1,0,24,13,63,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-16824.json
+django__django-14368,resolved,1,2,2,0,21,13,102,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14368.json
+django__django-14969,tests_still_fail,0,0,2,0,32,22,118,,artifacts/harness_opt/run2/skills/round_04/val/trajectories/django__django-14969.json

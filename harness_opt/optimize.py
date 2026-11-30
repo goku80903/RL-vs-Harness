@@ -34,6 +34,28 @@ from run_eval import FIELDS, load_harness, load_instances, resolve_rate, run_bat
 
 HERE = Path(__file__).parent
 PROMPTS = HERE / "prompts"
+HARNESS_FILES = {"harness.json", "system.md", "task.md", "compaction.md"}
+# What each --edit group lets the optimizer change: whole files and harness.json keys.
+EDIT_GROUPS = {
+    "prompt": {"files": {"system.md", "task.md"}, "keys": set()},
+    "memory": {"files": {"compaction.md"}, "keys": {"compact_threshold_tokens"}},
+    "skills": {"files": set(), "keys": set()},  # skills/<name>/SKILL.md, see apply_edits
+    "control": {"files": set(), "keys": {"graph", "step_limit"}},
+}
+LOCKED = {"skills/submit-task/SKILL.md"}  # the submission procedure is fixed in every run
+
+
+def describe_editable(groups: list[str]) -> str:
+    files = sorted(set().union(*(EDIT_GROUPS[g]["files"] for g in groups)))
+    keys = sorted(set().union(*(EDIT_GROUPS[g]["keys"] for g in groups)))
+    lines = [f"Edit groups enabled in this run: {', '.join(groups)}."]
+    lines.append(f"- Files you may rewrite: {', '.join(files) or 'none'}")
+    lines.append(f"- harness.json keys you may change: {', '.join(keys) or 'none (do not touch harness.json)'}")
+    lines.append("- Skills: you may add, rewrite or delete skills/<name>/SKILL.md" if "skills" in groups
+                 else "- Skills: you may not add, change or delete skills")
+    lines.append(f"- Always fixed, never edit: {', '.join(sorted(LOCKED))}")
+    lines.append("Edits outside these are rejected, so spend your changes on what is enabled.")
+    return "\n".join(lines)
 
 
 def failure_examples(rows: list[dict], k: int, rng: random.Random) -> list[dict]:
@@ -81,20 +103,34 @@ def render_example(row: dict, problem: str) -> str:
 
 
 def render_harness(files: dict[str, str]) -> str:
-    return "\n\n".join(f"### {rel}\n```\n{text}\n```" for rel, text in files.items())
+    return "\n\n".join(f"### {rel}{' (fixed, do not edit)' if rel in LOCKED else ''}\n```\n{text}\n```"
+                       for rel, text in files.items())
 
 
-def apply_edits(files: dict[str, str], edits: dict) -> dict[str, str]:
-    """New harness files after the optimizer's edits; validated by a save/load round trip."""
+def apply_edits(files: dict[str, str], edits: dict, groups: list[str] = list(EDIT_GROUPS)) -> dict[str, str]:
+    """New harness files after the optimizer's edits, limited to the enabled edit groups;
+    validated by a save/load round trip."""
+    allowed_files = set().union(*(EDIT_GROUPS[g]["files"] for g in groups))
+    allowed_keys = set().union(*(EDIT_GROUPS[g]["keys"] for g in groups))
     new = dict(files)
     for rel, text in edits.items():
-        if ".." in Path(rel).parts or Path(rel).is_absolute():
-            raise ValueError(f"path outside the harness: {rel}")
+        if rel not in HARNESS_FILES and not re.fullmatch(r"skills/[\w-]+/SKILL\.md", rel):
+            raise ValueError(f"unknown harness path {rel!r}: use one of {sorted(HARNESS_FILES)} "
+                             "or skills/<name>/SKILL.md")
+        if rel in LOCKED:
+            raise ValueError(f"{rel} is fixed and cannot be edited or deleted")
+        if rel.startswith("skills/") and "skills" not in groups:
+            raise ValueError(f"skills are not editable in this run ({rel})")
+        if rel in {"system.md", "task.md", "compaction.md"} and rel not in allowed_files:
+            raise ValueError(f"{rel} is not editable in this run")
         if text is None:
             new.pop(rel, None)
         else:
             new[rel] = text
     cfg = json.loads(new["harness.json"])
+    old = json.loads(files["harness.json"])
+    if changed := {k for k in old.keys() | cfg.keys() if old.get(k) != cfg.get(k)} - allowed_keys:
+        raise ValueError(f"harness.json keys not editable in this run: {sorted(changed)}")
     if cfg.get("graph") not in ("single_call", "react"):
         raise ValueError('harness.json "graph" must be "single_call" or "react"')
     cfg["step_limit"] = min(int(cfg.get("step_limit", 30)), 50)
@@ -107,7 +143,8 @@ def apply_edits(files: dict[str, str], edits: dict) -> dict[str, str]:
         return load_harness(Path(d))
 
 
-def ask_optimizer(client: OpenAI, model: str, files: dict[str, str], user: str, out: Path) -> tuple[dict, dict]:
+def ask_optimizer(client: OpenAI, model: str, files: dict[str, str], user: str, out: Path,
+                  groups: list[str]) -> tuple[dict, dict]:
     messages = [{"role": "system", "content": (PROMPTS / "optimizer_system.md").read_text()},
                 {"role": "user", "content": user}]
     for attempt in range(3):
@@ -116,7 +153,7 @@ def ask_optimizer(client: OpenAI, model: str, files: dict[str, str], user: str, 
         (out / f"optimizer_response_{attempt}.txt").write_text(text)
         try:
             reply = json.loads(re.search(r"\{.*\}", text, re.S).group(0))
-            return reply, (files if reply.get("stop") else apply_edits(files, reply.get("files") or {}))
+            return reply, (files if reply.get("stop") else apply_edits(files, reply.get("files") or {}, groups))
         except Exception as exc:
             messages += [{"role": "assistant", "content": text},
                          {"role": "user", "content": f"Invalid reply ({exc}). Reply with only the JSON object."}]
@@ -125,7 +162,9 @@ def ask_optimizer(client: OpenAI, model: str, files: dict[str, str], user: str, 
 
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--start", type=Path, default=HERE / "configs" / "blank")
+    p.add_argument("--start", type=Path, default=HERE / "configs" / "a1_react")
+    p.add_argument("--edit", default="prompt,memory,skills,control",
+                   help=f"comma-separated edit groups the optimizer may use: {', '.join(EDIT_GROUPS)}")
     p.add_argument("--rounds", type=int, default=20)
     p.add_argument("--n-train", type=int, default=20)
     p.add_argument("--n-val", type=int, default=30)
@@ -133,7 +172,12 @@ def main() -> None:
     p.add_argument("--workers", type=int, default=8)
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--resume", action="store_true",
+                   help="continue a stopped run in --out from its last finished round (same val set)")
     args = p.parse_args()
+    groups = [g.strip() for g in args.edit.split(",") if g.strip()]
+    if bad := set(groups) - EDIT_GROUPS.keys():
+        p.error(f"unknown --edit groups {sorted(bad)}")
 
     rng = random.Random(args.seed)
     train_all = load_instances("train")
@@ -143,18 +187,31 @@ def main() -> None:
     problems = {i.instance_id: i.problem_statement for i in train_all}
     args.out.mkdir(parents=True, exist_ok=True)
     (args.out / "val_ids.json").write_text(json.dumps(sorted(val_ids), indent=2))
+    (args.out / "run_args.json").write_text(json.dumps({**vars(args), "start": str(args.start), "out": str(args.out),
+                                                        "edit_groups": groups}, indent=2))
 
     client = OpenAI(base_url=os.environ.get("OPTIMIZER_BASE_URL", "https://api.fireworks.ai/inference/v1"),
                     api_key=os.environ.get("OPTIMIZER_API_KEY") or os.environ["FIREWORKS_API_KEY"])
     model = os.environ["OPTIMIZER_MODEL"]
     user_tmpl = (PROMPTS / "optimizer_user.md").read_text()
 
-    best = load_harness(args.start)
-    save_harness(best, args.out / "harnesses" / "round_00")
-    best_val = resolve_rate(run_batch(best, val, args.out / "round_00" / "val", args.workers))
-    history = [{"round": 0, "val": best_val, "accepted": True, "harness": "harnesses/round_00",
-                "changes": f"starting harness {args.start}"}]
-    print(f"round 0 val {best_val:.1%}", flush=True)
+    if args.resume and (args.out / "history.json").exists():
+        history = json.loads((args.out / "history.json").read_text())
+        best = load_harness(args.out / "best_harness")
+        best_val = [h for h in history if h["accepted"]][-1]["val"]
+        first = history[-1]["round"] + 1
+        for d in (args.out / f"round_{first:02d}", args.out / "harnesses" / f"round_{first:02d}"):
+            shutil.rmtree(d, ignore_errors=True)  # the round that was interrupted
+        rng.seed(f"{args.seed}-resume-{first}")  # fresh train batches; val stays the same
+        print(f"resuming at round {first}, best val {best_val:.1%}", flush=True)
+    else:
+        first = 1
+        best = load_harness(args.start)
+        save_harness(best, args.out / "harnesses" / "round_00")
+        best_val = resolve_rate(run_batch(best, val, args.out / "round_00" / "val", args.workers))
+        history = [{"round": 0, "val": best_val, "accepted": True, "harness": "harnesses/round_00",
+                    "changes": f"starting harness {args.start}"}]
+        print(f"round 0 val {best_val:.1%}", flush=True)
 
     def save_state() -> None:
         shutil.rmtree(args.out / "best_harness", ignore_errors=True)
@@ -162,7 +219,7 @@ def main() -> None:
         (args.out / "history.json").write_text(json.dumps(history, indent=2))
 
     save_state()
-    for k in range(1, args.rounds + 1):
+    for k in range(first, args.rounds + 1):
         rd = args.out / f"round_{k:02d}"
         train_rows = run_batch(best, rng.sample(pool, args.n_train), rd / "train", args.workers)
         buf = io.StringIO()
@@ -173,6 +230,7 @@ def main() -> None:
         user = user_tmpl
         for key, value in {
             "val_rate": f"{best_val:.1%}",
+            "editable": describe_editable(groups),
             "harness_files": render_harness(best),
             "history": "\n".join(f"- round {h['round']}: val {h['val']:.1%} "
                                  f"{'accepted' if h['accepted'] else 'REJECTED'}: {h['changes'][:400]}" for h in history),
@@ -183,7 +241,7 @@ def main() -> None:
         }.items():
             user = user.replace("{" + key + "}", value)
         (rd / "optimizer_prompt.md").write_text(user)
-        reply, cand = ask_optimizer(client, model, best, user, rd)
+        reply, cand = ask_optimizer(client, model, best, user, rd, groups)
         if reply.get("stop"):
             print(f"round {k}: optimizer stopped: {str(reply.get('analysis', ''))[:300]}", flush=True)
             break

@@ -1,0 +1,37 @@
+diff --git a/django/forms/formsets.py b/django/forms/formsets.py
+index a89c35599f..388ed81599 100755
+--- a/django/forms/formsets.py
++++ b/django/forms/formsets.py
+@@ -1,4 +1,4 @@
+-from django.core.exceptions import ValidationError
++from django.core.exceptions import NON_FIELD_ERRORS, ValidationError
+ from django.forms import Form
+ from django.forms.fields import BooleanField, IntegerField
+ from django.forms.utils import ErrorList
+@@ -75,7 +75,7 @@ class BaseFormSet:
+         self.form_kwargs = form_kwargs or {}
+         self.error_class = error_class
+         self._errors = None
+-        self._non_form_errors = None
++        self._non_form_errors = self.error_class(error_class="nonform")
+ 
+         messages = {}
+         for cls in reversed(type(self).__mro__):
+@@ -333,7 +333,7 @@ class BaseFormSet:
+         self._non_form_errors.
+         """
+         self._errors = []
+-        self._non_form_errors = self.error_class()
++        self._non_form_errors = self.error_class(error_class="nonform")
+         empty_forms_count = 0
+ 
+         if not self.is_bound:  # Stop further processing.
+@@ -380,7 +380,7 @@ class BaseFormSet:
+             # Give self.clean() a chance to do cross-form validation.
+             self.clean()
+         except ValidationError as e:
+-            self._non_form_errors = self.error_class(e.error_list)
++            self._non_form_errors = self.error_class(error_class="nonform")(e.error_list)
+ 
+     def clean(self):
+         """

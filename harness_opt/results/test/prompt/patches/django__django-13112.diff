@@ -1,0 +1,18 @@
+diff --git a/django/apps/registry.py b/django/apps/registry.py
+index 408964a146..bbbdb04bd3 100644
+--- a/django/apps/registry.py
++++ b/django/apps/registry.py
+@@ -152,11 +152,11 @@ class Apps:
+         """
+         self.check_apps_ready()
+         try:
+-            return self.app_configs[app_label]
++            return self.app_configs[app_label.lower()]
+         except KeyError:
+             message = "No installed app with label '%s'." % app_label
+             for app_config in self.get_app_configs():
+-                if app_config.name == app_label:
++                if app_config.label.lower() == app_label.lower():
+                     message += " Did you mean '%s'?" % app_config.label
+                     break
+             raise LookupError(message)

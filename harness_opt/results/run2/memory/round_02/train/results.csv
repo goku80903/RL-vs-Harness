@@ -1,0 +1,66 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-16735,step_limit,0,0,1,0,50,0,80,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-16735.json
+django__django-13553,step_limit,0,0,1,0,50,0,104,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-13553.json
+django__django-15370,resolved,1,2,2,0,21,22,31,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-15370.json
+django__django-15789,resolved,1,1,1,0,50,115,77,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-15789.json
+django__django-14341,resolved,1,1,1,0,14,13,94,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-14341.json
+django__django-11559,step_limit,0,0,1,0,50,0,45,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11559.json
+django__django-14016,resolved,1,2,2,0,50,57,76,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-14016.json
+django__django-11797,empty_patch,0,0,1,0,14,0,24,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11797.json
+django__django-15742,resolved,1,1,1,0,50,13,77,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-15742.json
+django__django-16757,step_limit,0,0,2,0,50,0,70,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-16757.json
+django__django-14056,tests_still_fail,0,0,1,0,50,30,68,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-14056.json
+django__django-12700,step_limit,0,0,1,0,50,0,134,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-12700.json
+django__django-13251,step_limit,0,0,1,0,50,0,85,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-13251.json
+django__django-11085,step_limit,0,0,1,0,50,0,137,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11085.json
+django__django-13490,tests_still_fail,0,0,2,6,43,13,74,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-13490.json
+django__django-16858,tests_still_fail,0,0,1,0,36,13,61,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-16858.json
+django__django-12951,broke_existing_tests,0,1,1,1,30,21,73,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-12951.json
+django__django-14411,step_limit,0,0,1,0,50,0,69,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-14411.json
+django__django-12470,step_limit,0,0,1,0,50,0,59,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-12470.json
+django__django-16750,empty_patch,0,0,1,0,8,0,11,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-16750.json
+django__django-15111,step_limit,0,0,1,0,50,0,103,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-15111.json
+django__django-11294,grading_error,0,0,2,0,50,26,127,"Test patch did not apply:
+Checking patch tests/template_tests/filter_tests/test_pluralize.py...
+error: while searching for:
+        self.assertEqual(pluralize(0, 'y,ies,error'), '')
+
+    def test_no_len_type(self):
+        self.assertEqual(pluralize(object(), 'y,es'), 'y')
+        self.assertEqual(pluralize(object(), 'es'), '')
+
+    def test_value_error(self):
+        self.assertEqual(pluralize('', 'y,es'), 'y')
+
+error: patch failed: tests/template_tests/filter_tests/test_pluralize.py:58
+error: ",artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11294.json
+django__django-11692,step_limit,0,0,2,0,50,0,83,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11692.json
+django__django-12225,grading_error,0,0,1,0,50,56,109,"Test patch did not apply:
+Checking patch tests/admin_checks/tests.py...
+error: while searching for:
+        errors = MyAdmin(Album, AdminSite()).check()
+        expected = [
+            checks.Error(
+                ""'admin_checks.TwoAlbumFKAndAnE' has more than one ForeignKey to 'admin_checks.Album'."",
+                obj=TwoAlbumFKAndAnEInline,
+                id='admin.E202',
+            )
+
+error: patch failed: tests/admin_checks/tests.py:636
+error: tests/admin_checks/tests.py: patch does not",artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-12225.json
+django__django-16517,empty_patch,0,0,2,0,1,0,5,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-16517.json
+django__django-11234,step_limit,0,0,1,0,50,0,170,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11234.json
+django__django-11428,resolved,1,2,2,0,31,13,97,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11428.json
+django__django-11155,resolved,1,1,1,0,22,28,44,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11155.json
+django__django-11916,step_limit,0,0,2,0,50,0,104,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11916.json
+django__django-8630,step_limit,0,0,108,0,50,0,86,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-8630.json
+django__django-11810,tests_still_fail,0,0,1,0,50,13,101,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11810.json
+django__django-14602,empty_patch,0,0,1,0,46,0,196,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-14602.json
+django__django-11605,step_limit,0,0,1,0,50,0,109,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11605.json
+django__django-12613,empty_patch,0,0,2,0,3,0,13,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-12613.json
+django__django-14997,step_limit,0,0,3,0,50,0,187,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-14997.json
+django__django-11279,step_limit,0,0,215,0,50,0,118,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11279.json
+django__django-16600,step_limit,0,0,1,0,50,0,72,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-16600.json
+django__django-13773,step_limit,0,0,1,0,50,0,139,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-13773.json
+django__django-11003,step_limit,0,0,3,0,50,0,106,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11003.json
+django__django-11618,tests_still_fail,0,0,1,27,37,32,98,,artifacts/harness_opt/run2/memory/round_02/train/trajectories/django__django-11618.json

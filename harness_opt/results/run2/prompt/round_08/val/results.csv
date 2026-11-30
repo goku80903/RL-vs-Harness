@@ -1,0 +1,79 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13992,step_limit,0,0,1,0,50,0,107,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-13992.json
+django__django-16902,step_limit,0,0,1,0,50,0,117,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-16902.json
+django__django-14266,resolved,1,1,1,0,22,21,86,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14266.json
+django__django-11194,resolved,1,1,1,0,47,21,130,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-11194.json
+django__django-12961,step_limit,0,0,1,0,50,0,106,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-12961.json
+django__django-14805,tests_still_fail,0,0,1,0,43,20,120,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14805.json
+django__django-14584,tests_still_fail,0,0,1,1,46,21,151,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14584.json
+django__django-14043,tests_still_fail,0,0,1,0,50,76,124,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14043.json
+django__django-13354,step_limit,0,0,1,0,50,0,109,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-13354.json
+django__django-14518,tests_still_fail,0,0,2,0,23,48,107,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14518.json
+django__django-13714,step_limit,0,0,1,0,50,0,122,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-13714.json
+django__django-15414,empty_patch,0,0,1,0,2,0,16,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-15414.json
+django__django-12627,tests_still_fail,0,0,1,0,34,16,86,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-12627.json
+django__django-14733,grading_error,0,0,1,0,50,32,84,"Test command produced no results (exit 1):
+dule>
+    from django.test.client import (
+  File ""/testbed/django/test/client.py"", line 15, in <module>
+    from django.core.handlers.asgi import ASGIRequest
+  File ""/testbed/django/core/handlers/asgi.py"", line 11, in <module>
+    from django.core.handlers import base
+  File ""/testbed/django/core/handlers/base.py"", line 11, in <module>
+    from django.urls import get_resolver, set_urlconf
+  File ""/testbed/django/urls/__init__.py"", line 1, in <module>
+ ",artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14733.json
+django__django-11894,tests_still_fail,0,0,2,0,50,15,173,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-11894.json
+django__django-13233,step_limit,0,0,1,0,50,0,107,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-13233.json
+django__django-16707,resolved,1,1,1,0,50,13,128,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-16707.json
+django__django-11583,resolved,1,2,2,0,23,22,49,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-11583.json
+django__django-15738,step_limit,0,0,2,0,50,0,95,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-15738.json
+django__django-12933,resolved,1,1,1,0,15,21,29,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-12933.json
+django__django-15052,resolved,1,1,1,0,9,13,13,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-15052.json
+django__django-15586,resolved,1,2,2,0,24,13,41,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-15586.json
+django__django-11983,step_limit,0,0,2,0,50,0,141,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-11983.json
+django__django-13426,tests_still_fail,0,0,1,0,50,13,98,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-13426.json
+django__django-11584,tests_still_fail,0,0,1,0,39,19,106,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-11584.json
+django__django-11356,tests_still_fail,0,0,1,0,48,19,66,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-11356.json
+django__django-13537,tests_still_fail,0,0,1,0,49,21,65,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-13537.json
+django__django-14508,tests_still_fail,0,0,7,0,50,16,103,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14508.json
+django__django-15320,tests_still_fail,0,0,1,0,50,12,79,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-15320.json
+django__django-16311,grading_error,0,0,1,0,50,33,103,"Test command produced no results (exit 1):
+ango.http.response import (
+  File ""/testbed/django/http/response.py"", line 16, in <module>
+    from django.core.serializers.json import DjangoJSONEncoder
+  File ""/testbed/django/core/serializers/__init__.py"", line 23, in <module>
+    from django.core.serializers.base import SerializerDoesNotExist
+  File ""/testbed/django/core/serializers/base.py"", line 9, in <module>
+    from django.db import models
+  File ""/testbed/django/db/models/__init__.py"", line 3",artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-16311.json
+django__django-13693,tests_still_fail,0,0,2,0,25,13,36,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-13693.json
+django__django-14336,tests_still_fail,0,0,1,0,18,13,24,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14336.json
+django__django-13431,step_limit,0,0,1,0,50,0,70,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-13431.json
+django__django-15678,grading_error,0,0,1,0,50,33,60,"Test command produced no results (exit 1):
+Traceback (most recent call last):
+  File ""/testbed/./tests/runtests.py"", line 24, in <module>
+    from django.apps import apps
+  File ""/testbed/django/apps/__init__.py"", line 1, in <module>
+    from .config import AppConfig
+  File ""/testbed/django/apps/config.py"", line 13, in <module>
+    class AppConfig:
+  File ""/testbed/django/apps/config.py"", line 62, in AppConfig
+    def default_auto_field(self):
+  File ""/testbed/django/utils/functional.py"", line 2",artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-15678.json
+django__django-15902,grading_error,0,0,1,0,50,27,71,"Test command produced no results (exit 1):
+ndlers import base
+  File ""/testbed/django/core/handlers/base.py"", line 11, in <module>
+    from django.urls import get_resolver, set_urlconf
+  File ""/testbed/django/urls/__init__.py"", line 1, in <module>
+    from .base import (
+  File ""/testbed/django/urls/base.py"", line 8, in <module>
+    from .exceptions import NoReverseMatch, Resolver404
+  File ""/testbed/django/urls/exceptions.py"", line 1, in <module>
+    from django.http import Http404
+  File ""/tes",artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-15902.json
+django__django-12504,step_limit,0,0,1,0,50,0,64,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-12504.json
+django__django-15213,step_limit,0,0,3,0,50,0,59,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-15213.json
+django__django-16824,resolved,1,1,1,0,24,13,31,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-16824.json
+django__django-14368,resolved,1,2,2,0,45,12,62,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14368.json
+django__django-14969,tests_still_fail,0,0,2,0,44,26,50,,artifacts/harness_opt/run2/prompt/round_08/val/trajectories/django__django-14969.json

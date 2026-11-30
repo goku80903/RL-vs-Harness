@@ -1,0 +1,5 @@
+{
+  "graph": "single_call",
+  "step_limit": 30,
+  "compact_threshold_tokens": null
+}

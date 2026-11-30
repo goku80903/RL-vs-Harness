@@ -1,0 +1,50 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 5289ef34a0..efe17138e5 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -498,6 +498,17 @@ def safeseq(value):
+     return [mark_safe(obj) for obj in value]
+ 
+ 
++
++
++@register.filter(is_safe=False)
++def escapeseq(value):
++    """
++    Escape each element in the sequence. When used with autoescape off on the
++    enclosing template, this still escapes the values. Useful in conjunction with
++    other filters that operate on sequences, such as :tfilter:`join`.
++    """
++    return [escape(obj) for obj in value]
++
+ @register.filter(is_safe=True)
+ @stringfilter
+ def striptags(value):
+diff --git a/docs/ref/templates/builtins.txt b/docs/ref/templates/builtins.txt
+index 3aa20dfc71..f9caedab39 100644
+--- a/docs/ref/templates/builtins.txt
++++ b/docs/ref/templates/builtins.txt
+@@ -2377,6 +2377,23 @@ individual elements of the sequence.
+ 
+ .. templatefilter:: slice
+ 
++
++.. templatefilter:: escapeseq
++
++``escapeseq``
++-----------
++
++_escapes each element of a sequence._ Like the :tfilter:`safeseq` filter, but escapes each 
++element rather than marking it as safe. Useful in conjunction with other filters that 
++operate on sequences, such as :tfilter:`join`. For example:
++
++.. code-block:: html+django
++
++    {{ some_list|escapeseq|join:", " }}
++
++Escaping is useful in contexts where :setting:`autoescape` is off, but you still want to 
++escape HTML in individual elements.
++
+ ``slice``
+ ---------
+ 

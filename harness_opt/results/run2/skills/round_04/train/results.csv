@@ -1,0 +1,92 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13684,grading_error,0,0,1,0,50,87,257,"Test patch did not apply:
+Checking patch tests/db_utils/tests.py...
+error: while searching for:
+
+    def test_load_backend_invalid_name(self):
+        msg = (
+            ""'foo' isn't an available database backend.\n""
+            ""Try using 'django.db.backends.XXX', where XXX is one of:\n""
+            ""    'mysql', 'oracle', 'postgresql', 'sqlite3'""
+        )
+        with self.assertRaisesMessage(ImproperlyConfigured, msg) as cm:
+
+error: patch failed: tests/db_utils/tests.py:57
+error: tests/db_u",artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-13684.json
+django__django-16041,step_limit,0,0,2,0,50,0,181,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-16041.json
+django__django-13490,step_limit,0,0,2,0,50,0,210,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-13490.json
+django__django-11559,step_limit,0,0,1,0,50,0,136,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-11559.json
+django__django-12407,tests_still_fail,0,0,2,22,50,21,102,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-12407.json
+django__django-11185,step_limit,0,0,1,0,50,0,198,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-11185.json
+django__django-14199,resolved,1,1,1,0,50,18,151,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-14199.json
+django__django-16254,empty_patch,0,0,3,0,26,0,103,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-16254.json
+django__django-15292,step_limit,0,0,1,0,50,0,188,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-15292.json
+django__django-14411,resolved,1,1,1,0,50,18,150,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-14411.json
+django__django-16657,step_limit,0,0,1,0,50,0,130,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-16657.json
+django__django-13689,step_limit,0,0,1,0,50,0,137,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-13689.json
+django__django-11270,step_limit,0,0,3,0,50,0,194,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-11270.json
+django__django-17051,grading_error,0,0,5,0,50,36,159,"Test command produced no results (exit 1):
+^^^^^^^^^^^^^^^^^^^^^^
+  File ""/testbed/django/core/management/commands/migrate.py"", line 356, in handle
+    post_migrate_state = executor.migrate(
+                         ^^^^^^^^^^^^^^^^^
+  File ""/testbed/django/db/migrations/executor.py"", line 135, in migrate
+    state = self._migrate_all_forwards(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File ""/testbed/django/db/migrations/executor.py"", line 167, in _migrate_all_forwards
+    state = self.apply_mig",artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-17051.json
+django__django-14056,step_limit,0,0,1,0,50,0,177,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-14056.json
+django__django-13295,tests_still_fail,0,0,3,0,50,13,203,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-13295.json
+django__django-12486,step_limit,0,0,1,0,50,0,207,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-12486.json
+django__django-16143,tests_still_fail,0,0,2,1,50,29,194,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-16143.json
+django__django-15742,step_limit,0,0,1,0,50,0,180,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-15742.json
+django__django-15481,tests_still_fail,0,2,3,0,50,13,142,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-15481.json
+django__django-14444,broke_existing_tests,0,4,4,5,48,45,147,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-14444.json
+django__django-11049,resolved,1,1,1,0,50,25,144,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-11049.json
+django__django-16858,step_limit,0,0,1,0,50,0,217,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-16858.json
+django__django-14602,grading_error,0,0,1,0,50,32,254,"Test patch did not apply:
+Checking patch tests/utils_tests/test_dateparse.py...
+error: while searching for:
+        self.assertEqual(parse_time('4:8:16'), time(4, 8, 16))
+        # Time zone offset is ignored.
+        self.assertEqual(parse_time('00:05:23+04:00'), time(0, 5, 23))
+        # These should be invalid, see #32904.
+        self.assertEqual(parse_time('00:05:'), time(0, 5))
+        self.assertEqual(parse_time('4:18:101'), time(4, 18, 10))
+        # Invalid inputs
+        self.assertIsN",artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-14602.json
+django__django-11692,step_limit,0,0,2,0,50,0,124,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-11692.json
+django__django-13115,grading_error,0,0,2,0,50,132,137,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 577, in <module>
+    options.start_at, options.start_after, options.pdb, options.buffer,
+  File ""./tests/runtests.py"", line 291, in django_tests
+    state = setup(verbosity, test_labels, parallel, start_at, start_after)
+  File ""./tests/runtests.py"", line 143, in setup
+    'INSTALLED_APPS': settings.INSTALLED_APPS,
+  File ""/testbed",artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-13115.json
+django__django-11294,step_limit,0,0,2,0,50,0,258,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-11294.json
+django__django-12748,grading_error,0,0,2,0,50,34,152,"Test command produced no results (exit 1):
+ for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 573, in <module>
+    options.start_at, options.start_after, options.pdb, options.buffer,
+  File ""./tests/runtests.py"", line 311, in django_tests
+    extra_tests=extra_tests,
+  File ""/testbed/django/test/runner.py"", line 695, in run_tests
+    old_config = self.setup_databases(aliases=databases)
+  File ""/testbed/",artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-12748.json
+django__django-11797,step_limit,0,0,1,0,50,0,133,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-11797.json
+django__django-15202,step_limit,0,0,2,0,50,0,145,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-15202.json
+django__django-15370,resolved,1,2,2,0,17,22,45,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-15370.json
+django__django-14291,resolved,1,2,2,0,20,13,334,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-14291.json
+django__django-16910,step_limit,0,0,2,0,50,0,118,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-16910.json
+django__django-14016,tests_still_fail,0,0,2,0,50,41,177,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-14016.json
+django__django-12503,tests_still_fail,0,0,1,48,23,13,73,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-12503.json
+django__django-16865,tests_still_fail,0,0,1,0,50,29,99,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-16865.json
+django__django-14014,resolved,1,1,1,0,50,13,113,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-14014.json
+django__django-16379,resolved,1,2,2,0,29,18,189,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-16379.json
+django__django-14241,step_limit,0,0,1,0,50,0,132,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-14241.json
+django__django-12299,step_limit,0,0,2,0,50,0,89,,artifacts/harness_opt/run2/skills/round_04/train/trajectories/django__django-12299.json

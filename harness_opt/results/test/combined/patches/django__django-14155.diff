@@ -1,0 +1,14 @@
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 9b00e24509..bbd79df15e 100755
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -37,6 +37,9 @@ class ResolverMatch:
+         self.url_name = url_name
+         self.route = route
+         self.tried = tried
++        # Unwrap functools.partial() objects
++        if isinstance(func, functools.partial):
++            func = func.func
+ 
+         # If a URLRegexResolver doesn't have a namespace or app_name, it passes
+         # in an empty value.

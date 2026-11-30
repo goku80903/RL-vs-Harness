@@ -1,0 +1,18 @@
+diff --git a/django/core/management/__init__.py b/django/core/management/__init__.py
+index 5f2e64761e..33a800b88a 100644
+--- a/django/core/management/__init__.py
++++ b/django/core/management/__init__.py
+@@ -136,6 +136,13 @@ def call_command(command_name, *args, **options):
+         '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
+         for opt in parser_actions if opt.required and opt.dest in options
+     ]
++    # Parse required MutuallyExclusiveGroup options
++    # If an option in a required MEG is passed, we must pass it to parse_args
++    for meg in parser._mutually_exclusive_groups:
++        if hasattr(meg, 'required') and meg.required:
++            for opt in meg._group_actions:
++                if opt.dest in options:
++                    parse_args.append('{}={}'.format(min(opt.option_strings), arg_options[opt.dest]))
+     defaults = parser.parse_args(args=parse_args)
+     defaults = dict(defaults._get_kwargs(), **arg_options)
+     # Raise an error if any unknown options were passed.

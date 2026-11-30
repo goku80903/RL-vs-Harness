@@ -1,0 +1,30 @@
+diff --git a/django/db/backends/mysql/client.py b/django/db/backends/mysql/client.py
+index 6aa11b2e1f..3d8c1bf1ad 100755
+--- a/django/db/backends/mysql/client.py
++++ b/django/db/backends/mysql/client.py
+@@ -56,9 +56,9 @@ class DatabaseClient(BaseDatabaseClient):
+             args += ["--ssl-key=%s" % client_key]
+         if charset:
+             args += ["--default-character-set=%s" % charset]
++        args.extend(parameters)
+         if database:
+             args += [database]
+-        args.extend(parameters)
+         return args, env
+ 
+     def runshell(self, parameters):
+diff --git a/django/db/backends/postgresql/client.py b/django/db/backends/postgresql/client.py
+index 4c9bd63546..3b5ddafaca 100755
+--- a/django/db/backends/postgresql/client.py
++++ b/django/db/backends/postgresql/client.py
+@@ -32,9 +32,9 @@ class DatabaseClient(BaseDatabaseClient):
+             args += ["-h", host]
+         if port:
+             args += ["-p", str(port)]
++        args.extend(parameters)
+         if dbname:
+             args += [dbname]
+-        args.extend(parameters)
+ 
+         env = {}
+         if passwd:

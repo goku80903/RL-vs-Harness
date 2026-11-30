@@ -1,0 +1,12 @@
+diff --git a/django/db/models/enums.py b/django/db/models/enums.py
+index f48143ddaf..3582066259 100644
+--- a/django/db/models/enums.py
++++ b/django/db/models/enums.py
+@@ -73,6 +73,7 @@ class IntegerChoices(int, Choices):
+     """Class for creating enumerated integer choices."""
+     pass
+ 
++    do_not_call_in_templates = True
+ 
+ class TextChoices(str, Choices):
+     """Class for creating enumerated string choices."""

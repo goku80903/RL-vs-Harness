@@ -1,0 +1,73 @@
+[
+  {
+    "round": 0,
+    "val": 0.2,
+    "accepted": true,
+    "harness": "harnesses/round_00",
+    "changes": "starting harness harness_opt/configs/a1_react"
+  },
+  {
+    "round": 1,
+    "val": 0.175,
+    "accepted": false,
+    "harness": "harnesses/round_01",
+    "analysis": "Dominant failure modes on the 40 training tasks: (1) step_limit with zero patch (~11/40) \u2014 the agent explores/loops indefinitely and never commits to an edit, sometimes even calling send_message with no patch.txt (empty_patch); (2) tests_still_fail (~10/40) \u2014 the patch is incomplete because the agent only fixes the first case in the issue; (3) grading_error 'Test patch did not apply' (3/40) \u2014 the agent modified/edited test files that the hidden test patch also edits, so the grader's tests can't apply; (4) broke_existing_tests \u2014 the agent's change is too broad and regresses PASS_TO_PASS. The only current skill (submit-task) covers the end of the episode but nothing enforces a tight workflow, early patch creation, test-file hygiene, or completeness. I'll add two focused skills: one budget-aware solve workflow invoked at the start of each task, and one pre-submit hygiene skill that reverts test/helper edits and builds a source-only patch.",
+    "changes": "Added skills/solve-issue/SKILL.md (reproduce -> locate -> smallest fix covering all cases -> verify against existing module tests -> submit, with explicit step budget and anti-loop rules) and skills/clean-patch/SKILL.md (revert tests/ and scratch files, diff source files only, verify headers, then submit). No existing skills changed."
+  },
+  {
+    "round": 2,
+    "val": 0.25,
+    "accepted": true,
+    "harness": "harnesses/round_02",
+    "analysis": "The dominant failure is step_limit (~20/40 tasks ended with no patch). Traces show the agent burns all 50 steps trying to figure out how to run Django's test suite (looking for settings modules, trying DJANGO_SETTINGS_MODULE, hunting for test commands) and never reaches a fix or submission. Other failures: empty_patch (agent committed changes so `git diff` was empty, and it sent a message without invoking submit-task), grading_error (test files included in the patch), broke_existing_tests and tests_still_fail (fix not verified against the surrounding module). Since only skills can be edited, I add one short, high-signal skill that (a) gives the exact, general way to run this repo's tests (the single biggest time sink), (b) prescribes a tight locate\u2192reproduce\u2192minimal-fix\u2192verify-module workflow that avoids regressions and partial fixes, and (c) forces invoking submit-task before running out of steps. Kept to one skill for clean attribution and to avoid bloating the small model's limited context.",
+    "changes": "Added skills/work-issue/SKILL.md: a concise 'start here' skill with the Django test-runner command (general, repo-level, not tied to any training instance), a 5-step workflow, a regression-check step, and a step-budget rule that mandates submitting before the limit. No existing skills changed."
+  },
+  {
+    "round": 3,
+    "val": 0.225,
+    "accepted": false,
+    "harness": "harnesses/round_03",
+    "analysis": "The dominant failure mode is `step_limit` (~16/40 tasks), and in those the patch is empty (0 patch lines) \u2014 the agent spends all 50 turns reading files (refs_expression, _gen_cols, reduce(), etc.) and never makes a single source edit. A secondary cluster is `tests_still_fail` (partial fixes that cover only the entry point named in the report, e.g. set_cookie but not set_signed_cookie / wrong tuple index). So the harness's problem is not tooling or the test command (those are correct) but that the agent over-explores and never commits to an edit. Since react captures `git diff` even if the agent never calls send_message, the loss is entirely due to zero edits, not failed submission. The fix must push the agent to locate -> edit fast, cap exploration, and generalize the change.",
+    "changes": "Rewrote skills/work-issue/SKILL.md to be a short, forceful 'start here' skill: (1) a concrete turn-budget with an explicit 'make your first edit by ~turn 12' rule and 'if near the limit, make your best-guess minimal edit and submit \u2014 never end with no patch'; (2) the exact Django test command plus explicit prohibitions (no pytest, no manual DJANGO_SETTINGS_MODULE, no manage.py/config hunting, handle 'Found 0 tests' by fixing the label or moving on); (3) a fast locate recipe (grep the exact symbol, read ~40 lines, no broad ls/find/grep -r) and a warning that hand-rolled repro scripts waste turns; (4) a 'fix all entry points and edge cases, not just the reported line' rule to address tests_still_fail; (5) a mandatory verify-and-submit section and a loop-breaker rule. Only the one skill file changed."
+  },
+  {
+    "round": 4,
+    "val": 0.175,
+    "accepted": false,
+    "harness": "harnesses/round_04",
+    "analysis": "Across the 40 training tasks the dominant failure is step_limit with an empty patch (~19/40 tasks made NO source edit at all and ran out of turns), plus 4 grading_errors caused by the agent's patch touching files under tests/ (so the grader's hidden test patch fails to apply). The traces show the agent repeatedly using pytest / manage.py / manual DJANGO_SETTINGS_MODULE setup instead of the repo's own test runner, which means it is often not invoking the work-issue skill (or loses it after compaction). The most impactful, generalizable levers are: (1) surface the correct test command and the 'never touch tests/' rule where the agent always sees them, and (2) force an early edit + submit-before-the-limit so tasks stop ending with zero patch.",
+    "changes": "Rewrote skills/work-issue/SKILL.md only. Moved the two most critical, repo-level facts (the exact test command and 'edit only django/, never tests/') into the skill description, which is always visible in the catalog and survives compaction. Tightened the body into short hard rules + a 5-step workflow, and strengthened the budget rule: make the edit as soon as the file is located, and submit before ~10 calls of the limit, never ending with no patch. No instance-specific paths, tests, or answers included."
+  },
+  {
+    "round": 5,
+    "val": 0.2,
+    "accepted": false,
+    "harness": "harnesses/round_05",
+    "analysis": "The failure data is dominated by step_limit with patch_lines=0 (about 20/40 tasks produced no patch at all). Inspecting those episodes shows a recurring mechanics problem, not just a locating problem: the model tries to edit files with fragile `sed -i`/escaped one-liners that either raise shell syntax errors (django-14602) or, worse, silently match nothing and change the file zero times while still printing a success message (the python heredoc in django-14602 printed 'Updated dateparse.py' even though the replace almost certainly did not match). It then re-reads the region, sees no change, and burns the remaining steps. A second, smaller bucket (django-12225, django-11772) is grading_error: the model's core source fix was plausible but the submitted patch also contained edits under tests/, so the hidden test patch failed to apply. Existing skills (work-issue, submit-task) cover the workflow, the test command and the patch rules, but nothing tells the model how to make an edit that reliably lands and how to prove it landed.",
+    "changes": "Added a new skill `edit-source` (catalog description triggers it 'BEFORE editing any file'). It gives a concrete, checked editing recipe: read the exact text, replace it via a Python heredoc guarded by `assert old in s` so a wrong pattern fails loudly instead of silently no-op'ing, then prove the change with `grep` for the new text. It also restates the two repo-level rules that keep showing up in failures: edit only files under django/ (never tests/), and keep the change minimal. No existing skill was modified, so the effect is attributable to this one addition."
+  },
+  {
+    "round": 6,
+    "val": 0.2,
+    "accepted": false,
+    "harness": "harnesses/round_06",
+    "analysis": "The dominant failure across the 40 training tasks is agents that exhaust the 50-step budget and produce NO patch (12+ step_limit / empty_patch cases with patch_lines=0). Secondary, clearly-fixable failures come from (a) the agent editing existing test files and then diffing them into the patch, which makes the hidden test patch fail to apply (e.g. a task where the source fix was correct but a modified test file in the patch turned it into a grading_error), and (b) patches that are syntactically broken or miss an import because the agent never re-ran anything after editing. The current work-issue skill already gives the correct test command and a sound workflow, but it buries the step-budget rule at the bottom, never forbids editing tests/, and never tells the agent to build the patch from source only. I'll tighten work-issue around those three concrete, generalizable guardrails without touching the parts that already work.",
+    "changes": "Rewrote skills/work-issue/SKILL.md only. Kept the exact Django test-runner command and the locate->fix->verify->submit workflow (the parts proven to work), but: (1) added a HARD rule never to edit anything under tests/ and to fix source instead, plus a patch instruction to build the diff from django/ only so test files can't leak in; (2) moved the step-budget rule to the top and added an early-edit target (~step 12) and an anti-loop rule (change approach if a search is unproductive twice); (3) folded the costly standalone 'reproduce' step into verify and told the agent to re-import/re-run so syntax errors and missing imports surface before submitting. No instance-specific paths or test names added; django/ and tests/ are repo-level layout only."
+  },
+  {
+    "round": 7,
+    "val": 0.225,
+    "accepted": false,
+    "harness": "harnesses/round_07",
+    "analysis": "On the 40-task run, the dominant failure is step_limit with patch_lines=0 (~18/40 tasks): the agent burns all 50 steps exploring/reading and never edits a source file, so the graded working-tree diff is empty. A secondary failure is agents polluting their small context by dumping huge outputs (`ls -la /testbed/tests/` prints ~18k chars, then compaction fires and they lose the thread), and one grading_error where the agent edited files under tests/. The current work-issue skill states the right test command but buries the two things that actually decide the score: (a) you are graded on the source diff, so you MUST edit a file under django/, and (b) keep tool output small. Rounds that only tightened the budget did not help, so I'm front-loading an action-first workflow plus explicit context-hygiene rules rather than another step-budget tweak.",
+    "changes": "Rewrote skills/work-issue/SKILL.md only. Kept the proven Django test-runner command. Reordered so the three decisive rules come first: (1) you are graded on the source diff, so make an edit under django/ \u2014 never end with zero edits; (2) edit only django/, never tests/, put repro scripts in /tmp; (3) keep tool output small (no `ls -R`/`ls -la tests/`/big `cat`/unbounded grep; use targeted grep -n and sed -n ranges) to avoid blowing the small context. Added a 5-step workflow with an explicit 'aim to edit by ~step 12' target and dropped the mandatory repro step to save budget, and kept a low-steps fallback that mandates submitting a best-guess edit."
+  },
+  {
+    "round": 8,
+    "val": 0.25,
+    "accepted": true,
+    "harness": "harnesses/round_08",
+    "analysis": "The 40-task breakdown shows the dominant failure bucket is budget/step exhaustion: 16 tasks hit step_limit with a zero-line patch, and many of the 13 tests_still_fail tasks also ran the full 50 steps. Trace evidence (e.g. 11294, 14031) shows the agent often DOES locate the target file but then burns its remaining calls writing/running fragile `python -c` repro scripts that need Django/DB setup (and sometimes fail to import), instead of editing the source and verifying with the real test runner. A secondary loss is the agent editing files under tests/ (11049, 11772 -> grading_error 'test patch did not apply') or git-committing (11514 -> empty_patch). The current work-issue skill still instructs 'write a tiny script in /tmp to reproduce', which steers a small model into that rabbit hole. Prior rejected rounds (3,4,6,7) kept that repro step and only added turn-budget prose, so the effect wasn't isolated. This round I make one targeted change to the start-here skill: replace the /tmp-repro instruction with a concrete grep-locate -> minimal-edit -> verify-with-test-runner loop, plus hard rules against editing tests/ and committing.",
+    "changes": "Rewrote skills/work-issue/SKILL.md (the proven start-here skill; kept its exact test command and prohibitions). Changes: (1) removed the 'write a repro script in /tmp' step, which was the main step sink, and replaced it with a concrete bounded-grep locate recipe (`grep -rn`, `sed -n 'A,Bp'`) and verification via the module test runner; (2) added 'grep the new text after editing to prove it applied'; (3) added explicit hard rules: edit only django/, never tests/, never git commit; (4) kept a short budget rule to submit before the limit and never end with zero edits. Kept it short and step-by-step for a small model."
+  }
+]

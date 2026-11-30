@@ -1,0 +1,45 @@
+diff --git a/django/core/management/__init__.py b/django/core/management/__init__.py
+index 5f2e64761e..8e4be03d87 100644
+--- a/django/core/management/__init__.py
++++ b/django/core/management/__init__.py
+@@ -1,3 +1,13 @@
++# Check if a dest is in a required mutually exclusive group
++def _is_dest_in_required_megroup(parser, dest):
++    """Check if dest is part of a required mutually exclusive group."""
++    for group in parser._mutually_exclusive_groups:
++        if group.required:
++            for action in group._group_actions:
++                if action.dest == dest:
++                    return True
++    return False
++
+ import functools
+ import os
+ import pkgutil
+@@ -129,18 +139,22 @@ def call_command(command_name, *args, **options):
+             else:
+                 yield opt
+ 
+-    parser_actions = list(get_actions(parser))
++    # Build a set of dests in required mutually exclusive groups
++    required_megroup_ds = set()
++    for group in parser._mutually_exclusive_groups:
++        if group.required:
++            required_megroup_ds.update(group._group_actions)
++    # Build the parse_args list.
+     # Any required arguments which are passed in via **options must be passed
+     # to parse_args().
+     parse_args += [
+         '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
+-        for opt in parser_actions if opt.required and opt.dest in options
++        for opt in parser_actions if opt.required or opt.dest in required_megroup_ds and opt.dest in options
+     ]
+     defaults = parser.parse_args(args=parse_args)
+     defaults = dict(defaults._get_kwargs(), **arg_options)
+-    # Raise an error if any unknown options were passed.
+-    stealth_options = set(command.base_stealth_options + command.stealth_options)
+     dest_parameters = {action.dest for action in parser_actions}
++    # Raise an error if any unknown options were passed.
+     valid_options = (dest_parameters | stealth_options).union(opt_mapping)
+     unknown_options = set(options) - valid_options
+     if unknown_options:

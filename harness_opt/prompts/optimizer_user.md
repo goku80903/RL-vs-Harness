@@ -1,3 +1,6 @@
+## What you may edit in this run
+{editable}
+
 ## Current harness (val resolve rate {val_rate})
 {harness_files}
 

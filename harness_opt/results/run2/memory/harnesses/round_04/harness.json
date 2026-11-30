@@ -1,0 +1,5 @@
+{
+  "graph": "react",
+  "step_limit": 50,
+  "compact_threshold_tokens": 24000
+}

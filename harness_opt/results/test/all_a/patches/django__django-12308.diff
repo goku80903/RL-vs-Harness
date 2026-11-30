@@ -1,0 +1,29 @@
+diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py
+index e4ddc8f017..cbb85fe71e 100755
+--- a/django/contrib/admin/utils.py
++++ b/django/contrib/admin/utils.py
+@@ -396,6 +396,8 @@ def display_for_field(value, field, empty_value_display):
+         return formats.number_format(value, field.decimal_places)
+     elif isinstance(field, (models.IntegerField, models.FloatField)):
+         return formats.number_format(value)
++    elif isinstance(field, models.JSONField):
++        return field.prepare_value(value) if callable(getattr(field, 'prepare_value', None)) else display_for_value(value, empty_value_display)
+     elif isinstance(field, models.FileField) and value:
+         return format_html('<a href="{}">{}</a>', value.url, value)
+     else:
+diff --git a/django/db/models/fields/json.py b/django/db/models/fields/json.py
+index edc5441799..1c7b1f0984 100755
+--- a/django/db/models/fields/json.py
++++ b/django/db/models/fields/json.py
+@@ -77,6 +77,11 @@ class JSONField(CheckFieldDefaultMixin, Field):
+         except json.JSONDecodeError:
+             return value
+ 
++    def prepare_value(self, value):
++        if isinstance(value, InvalidJSONInput):
++            return value
++        return json.dumps(value, cls=self.encoder)
++
+     def get_internal_type(self):
+         return 'JSONField'
+ 
