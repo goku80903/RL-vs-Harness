@@ -1,0 +1,73 @@
+[
+  {
+    "round": 0,
+    "val": 0.2,
+    "accepted": true,
+    "harness": "harnesses/round_00",
+    "changes": "starting harness harness_opt/configs/a1_react"
+  },
+  {
+    "round": 1,
+    "val": 0.2,
+    "accepted": true,
+    "harness": "harnesses/round_01",
+    "analysis": "The dominant failure is step_limit (11/40 tasks): the agent explores/edits endlessly and never submits a patch, scoring zero. Second, several grading_errors come from the agent editing files under tests/ (its edits collide with the grader's own test patch) or from edits that introduce syntax/indentation errors (e.g. a stray `def from_db_value` indent) that the agent never checks. The current system/task prompts give no workflow, no 'never touch tests/' rule, no syntax-verification step, and no 'submit early' pressure, which a small model needs.",
+    "changes": "Rewrote system.md into a short, numbered workflow (locate -> minimal fix -> py_compile check -> optional test -> submit) with hard rules: never edit tests/, make surgical edits (literal replace, not regex/whole-file rewrites), and submit before running low on steps. Tightened task.md to name /testbed and push early submission. Rewrote compaction.md to explicitly preserve the current edits/diff, patch.txt state, failed approaches, and the single next action. Added a run-tests skill describing how to locate and run the relevant Django test module."
+  },
+  {
+    "round": 2,
+    "val": 0.25,
+    "accepted": true,
+    "harness": "harnesses/round_02",
+    "analysis": "The dominant failure mode is `step_limit` with `patch_lines=0` (12/40 tasks, 30%). In every one of those the agent burned all 50 calls exploring/reading and never edited a source file, so an empty diff was graded. This is a process failure, not a capability failure: the model loops on grep/sed and misconfigured test commands (e.g. trying `--settings=testing`) instead of committing to a minimal edit and submitting. The current system.md says to stop 'after roughly 20 tool calls' but gives no mapping to the 50-call limit and no hard trigger to force an edit, so the small model keeps searching. Secondary failures (`broke_existing_tests`, `tests_still_fail`) are correctness issues, but many of those at least produced a patch, so raising the number of tasks that yield *some* compiling patch should lift resolve rate.",
+    "changes": "Rewrote system.md to add an explicit call budget tied to the 50-call limit (locate <=10, MUST edit by ~15, reserve last ~8 for submit, submit by ~40), a concrete reliable-edit recipe (exact-substring replace via python heredoc), an inline foolproof test command so the agent doesn't hunt for a settings module, and a rule to check other callers when altering behavior. Tightened task.md to push a minimal edit within the first ~15 calls and mandatory submission before running out of calls. Left compact_threshold_tokens and skills unchanged to keep attribution clean."
+  },
+  {
+    "round": 3,
+    "val": 0.2,
+    "accepted": false,
+    "harness": "harnesses/round_03",
+    "analysis": "Two failure buckets are mechanical, not reasoning, and dominate the losses: (1) step_limit \u2014 9/40 tasks ended at the 50-call cap with patch_lines=0, i.e. the model was still grepping and never created patch.txt; (2) patch_did_not_apply \u2014 2/40 tasks submitted a hand-written, corrupt diff (missing `diff --git`/index headers, hallucinated content). Together that is ~27% of tasks scoring zero for harness reasons. The existing budget text ('submit by ~40', 'reserve last ~8') is not forceful enough and does not tell the model to break unproductive search loops or to generate the diff strictly with git. Compaction also loses budget state, so after a summary the model forgets how many calls it has left.",
+    "changes": "Rewrote system.md with an explicit call-count checkpoint schedule (edit by 15, patch+submit by ~38, hard stop at 40), a loop-breaking rule (3 fruitless searches -> best-guess edit + submit), a concrete git-only patch recipe, and a warning never to type diffs by hand. Tightened task.md to push the same early-submit / git-only-diff message. Updated compaction.md to preserve remaining call budget and the existence/content of patch.txt so the budget survives compaction."
+  },
+  {
+    "round": 4,
+    "val": 0.225,
+    "accepted": false,
+    "harness": "harnesses/round_04",
+    "analysis": "Two clear failure clusters dominate. (1) empty_patch: in django-11797 and django-16858 the model called send_message at step 2-4 with a narration ('Found the relevant file... Let me examine...'), ending the episode with no patch. The model treats send_message as a chat/thinking channel rather than the terminal submit action. (2) step_limit: django-11692, django-11234, django-14241, django-16076, django-17051 burned all 50 calls in grep/search loops without ever editing or submitting. Also django-11772 changed hashing/encodings across several files and broke 9 P2P tests (over-broad change), and django-16517 overcorrected a shared helper. The current system.md does not explicitly forbid using send_message as narration, has no hard loop-breaking rule, and has no scope-discipline rule against rewriting public behavior.",
+    "changes": "Rewrote system.md: added a top-priority 'send_message ENDS the task' block (never narrate/ask via send_message; call it exactly once after patch.txt exists), a crisp call budget with an explicit loop-breaker (stop searching, make a best-guess edit, submit), a concrete patch.txt recipe including `cat` verification, and a 'Scope discipline' section forbidding unrelated public-behavior/hashing changes and multi-file edits. Tightened task.md to repeat the send_message-is-terminal rule and the edit-by-call-15 target."
+  },
+  {
+    "round": 5,
+    "val": 0.225,
+    "accepted": false,
+    "harness": "harnesses/round_05",
+    "analysis": "Two dominant, generalizable failure modes stand out in the 40-task run. (1) Empty/unsubmitted patches: django-16041, 11692, 15481, 12299, 10997 all scored 0 with 0 patch lines. In 16041 the agent ran `py_compile` on a file it never actually changed and then submitted a summary claiming a fix. The harness's recommended edit recipe is `s.replace(OLD, NEW, 1)`, which silently does nothing when OLD doesn't match exactly \u2014 so the agent believes it edited when it didn't, and submits an empty diff. In 11692 the agent called send_message as its very first action. (2) Step-limit blowouts: 8/40 tasks burned all 50 calls exploring and never submitted (15442, 13773, 15388, 15062, 16046, 16910, 16070, 16735). A third, smaller mode is over-broad fixes that break PASS_TO_PASS (14681, 13553, 15576) by changing behavior for the common path, not just the buggy case. Note the history: rounds 3 and 4 *added* many rules and got worse (20%, 22.5%), so the lesson is that long rewrites dilute a small model \u2014 changes must be short, concrete, and aimed at a specific observed failure.",
+    "changes": "Kept the proven round-2 structure but made three surgical edits. system.md: (a) the edit recipe now includes `assert \"OLD EXACT TEXT\" in s` so a non-matching replace fails loudly instead of silently producing an empty patch, followed by a `git diff --stat` check \u2014 if the edited file isn't listed, the edit didn't apply; (b) a scoped-fix rule warning that altering behavior other callers rely on breaks PASS_TO_PASS; (c) a loop-breaker (if a few searches don't reveal the fix, stop, make a best-guess edit, submit) and a hard rule never to call send_message before `git diff` is non-empty. task.md: added one line telling the agent to confirm via `git diff --stat` that its source file is listed before submitting. compaction.md: the summary must now state whether `git diff` is non-empty and, if the agent has been searching without editing, tell it to make a best-guess edit and submit now \u2014 planting the loop-breaker in the working memory that the model reads after compaction. No skills changed (the model invokes them unreliably), and compact_threshold_tokens left unchanged to keep the effect attributable."
+  },
+  {
+    "round": 6,
+    "val": 0.3,
+    "accepted": true,
+    "harness": "harnesses/round_06",
+    "analysis": "Dominant failure mode is `step_limit` (9/40 tasks, all with 0 patch lines): the agent explores with grep/sed for all 50 calls and never edits or submits, so nothing is graded. A secondary mode is a broken-syntax submission (12196) where the model's edit produced mismatched parens and it never caught it. The `tests_still_fail` cases are mostly genuinely hard/incorrect fixes. The clearest, most generalizable win is to (a) hard-cap exploration and force an early edit, and (b) create patch.txt immediately after the first compiling edit so a patch is graded even if the call budget runs out (the harness grades /testbed/patch.txt if it exists). Restricting the diff to `django/` also keeps tests/ and helper files out of the patch.",
+    "changes": "Rewrote system.md into three bounded phases: FIND (<=8 calls, then guess the most likely file and proceed anyway), EDIT (minimal literal-substring replace + mandatory py_compile), SAVE+SUBMIT (immediately run `git diff -- django/ > patch.txt` after the first compiling edit as a safety net, keep it current, verify, send_message). Tightened task.md to state the same three phases and the patch.txt safety net."
+  },
+  {
+    "round": 7,
+    "val": 0.275,
+    "accepted": false,
+    "harness": "harnesses/round_07",
+    "analysis": "Dominant failure is step_limit: 12/40 tasks hit 50 calls with patch_lines=0 (no edit ever made) \u2014 guaranteed zeros. Several of those episodes show the model burning calls on throwaway analysis/experiment scripts (e.g. decoding bytecode) and repeated near-identical greps that return nothing, then never editing. Secondary failures are tests_still_fail (wrong/partial fix) and a few self-inflicted syntax errors / whole-file rewrites. Round 2 (which pushed test-running hard) scored 25% while round 6 (lighter test emphasis) scored 30%, so I should keep test-running clearly optional and bounded, and instead spend the prompt on (a) forcing an edit early, (b) banning analysis scripts and repeat-greps, and (c) keeping the change small so the model doesn't rewrite whole files.",
+    "changes": "Rewrote system.md around four short steps with an explicit call budget (first edit by ~12, submit by ~35, hard stop), a top 'never run out of calls without a patch' rule, a 'keep the change small' rule, concrete grep tips (use the issue's error text/symbol; if a grep is empty try a shorter/partial keyword and never repeat near-identical greps), an explicit ban on throwaway analysis/experiment scripts, and a bounded optional CHECK step (test at most once, before call 30). Tightened task.md to the same four steps and the same early-edit / early-submit pressure. Added one bullet to compaction.md so the summary preserves which searches/greps were already tried (to stop the repeat-grep loop) in addition to the current diff."
+  },
+  {
+    "round": 8,
+    "val": 0.3,
+    "accepted": true,
+    "harness": "harnesses/round_08",
+    "analysis": "This round: 30% resolved. The dominant loss is step_limit (10/40 tasks) where the agent never produced any patch \u2014 0 patch lines, no patch.txt. A second loss is empty_patch (1 task) where the model called send_message after a single grep as if narrating progress. Together ~11/40 tasks were lost purely because the agent never saved/submitted a patch, not because the fix was hard. The current system.md already says 'submit early' but the message is buried mid-document and the model still over-explores (reproduction experiments, repeated greps) and treats send_message as a status report. Fix: move the 'send_message ends the task / never call it before patch.txt exists' rule to the very top, add a hard loop-breaker at ~6 search calls, move the submit deadline earlier (~25), and forbid throwaway experiments.",
+    "changes": "Rewrote system.md: three top-priority rules (submitted-imperfect beats never-submitted; do not over-explore; send_message ends the task and must only be called after patch.txt exists), FIND capped at 6 calls with an explicit loop-breaker, EDIT by ~10 with a literal-replace recipe and a mandatory py_compile, SAVE+SUBMIT by ~25 with the git-diff recipe and re-save after every edit, plus rules against throwaway scripts and a near-35 submit-immediately stop. Rewrote task.md to mirror the same three phases, deadlines, and the single-send_message requirement."
+  }
+]

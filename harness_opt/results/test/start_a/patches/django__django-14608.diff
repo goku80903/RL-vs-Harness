@@ -1,0 +1,57 @@
+diff --git a/django/core/exceptions.py b/django/core/exceptions.py
+index 673d004d57..f2067acf25 100755
+--- a/django/core/exceptions.py
++++ b/django/core/exceptions.py
+@@ -102,6 +102,7 @@ class FieldError(Exception):
+ 
+ 
+ NON_FIELD_ERRORS = '__all__'
++NON_FORM_ERRORS = '__all__'
+ 
+ 
+ class ValidationError(Exception):
+diff --git a/django/forms/formsets.py b/django/forms/formsets.py
+index a89c35599f..f0ac792995 100755
+--- a/django/forms/formsets.py
++++ b/django/forms/formsets.py
+@@ -1,4 +1,4 @@
+-from django.core.exceptions import ValidationError
++from django.core.exceptions import ValidationError, NON_FORM_ERRORS
+ from django.forms import Form
+ from django.forms.fields import BooleanField, IntegerField
+ from django.forms.utils import ErrorList
+@@ -289,13 +289,14 @@ class BaseFormSet:
+ 
+     def non_form_errors(self):
+         """
+-        Return an ErrorList of errors that aren't associated with a particular
++        Return an ErrorList of errors that are not associated with a particular
+         form -- i.e., from formset.clean(). Return an empty ErrorList if there
+         are none.
+         """
++
+         if self._non_form_errors is None:
+             self.full_clean()
+-        return self._non_form_errors
++        return self.errors.get(NON_FORM_ERRORS, self.error_class(error_class='nonform'))
+ 
+     @property
+     def errors(self):
+@@ -333,7 +334,7 @@ class BaseFormSet:
+         self._non_form_errors.
+         """
+         self._errors = []
+-        self._non_form_errors = self.error_class()
++        self._non_form_errors = self.error_class(error_class='nonform')
+         empty_forms_count = 0
+ 
+         if not self.is_bound:  # Stop further processing.
+@@ -380,7 +381,7 @@ class BaseFormSet:
+             # Give self.clean() a chance to do cross-form validation.
+             self.clean()
+         except ValidationError as e:
+-            self._non_form_errors = self.error_class(e.error_list)
++            self._non_form_errors = self.error_class(error_class='nonform', e.error_list)
+ 
+     def clean(self):
+         """

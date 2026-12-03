@@ -1,0 +1,73 @@
+[
+  {
+    "round": 0,
+    "val": 0.25,
+    "accepted": true,
+    "harness": "harnesses/round_00",
+    "changes": "starting harness harness_opt/configs/a1_react"
+  },
+  {
+    "round": 1,
+    "val": 0.125,
+    "accepted": false,
+    "harness": "harnesses/round_01",
+    "analysis": "The training run shows 32.5% resolved with the biggest failure buckets being step_limit (10/40 tasks, 0 patch lines) and empty_patch (3/40), plus several tests_still_fail. These point to the agent losing the thread of long episodes: it keeps exploring, never converges on an edit, or submits prematurely. The compaction memory is the only lever in this group and currently compaction.md is a vague one-paragraph instruction ('preserve objective, constraints, files...') that gives the small model no structure, so summaries drift, drop the concrete root-cause hypothesis / current edits, and sometimes read as 'task done' (e.g. a summary ending in 'Ready to submit solution' while the code still had a bug). A tighter, templated working memory that forces the current edit state, the last test result, dead ends, and a single next action should keep the agent converging and reduce step_limit/empty_patch failures. Lowering the threshold slightly keeps that memory fresher for the small model.",
+    "changes": "Rewrote compaction.md into a short structured template with fixed headings (Objective, Code found, Edits made so far, Commands and results, Dead ends, Next action) and explicit rules: preserve exact paths/functions/errors, never invent results, never claim completion unless patch.txt exists, keep next action actionable. Lowered compact_threshold_tokens 16000 -> 12000 so compaction fires earlier and the agent works from a tighter, focused memory."
+  },
+  {
+    "round": 2,
+    "val": 0.125,
+    "accepted": false,
+    "harness": "harnesses/round_02",
+    "analysis": "Round 1 was rejected after bundling two changes (a rewritten compaction.md and a lowered compact_threshold_tokens 16000->12000), so its failure cannot be attributed cleanly. The dominant failure modes in the current results are step_limit (agent explores for 50 steps and never edits), empty_patch (fix exists on disk but no patch.txt is produced / task submitted with no diff), tests_still_fail, and grading_error (the agent edited test files that the hidden test patch also touches). These point to memory that should preserve exact locations/edits, the constraint not to touch test files, and the single next action, while staying short enough for a 4B summarizer. The original compaction.md already lists what to preserve but is vague about exact paths/code, the 'do not edit test files / produce patch.txt' constraint, and the next concrete action. Lowering the threshold in round 1 likely caused more frequent lossy compaction on a small-context model, so I keep the threshold at 16000 and only refine compaction.md, isolating the change.",
+    "changes": "Rewrote compaction.md to keep the original concise-factual-memory intent but make the preservation list concrete and actionable: exact file paths/classes/functions/line numbers, the exact code already edited, exact commands and their outputs/errors, dead ends, and the single next concrete action. Added two general SWE-bench constraints (do not edit test files; the final result must be a git patch written to patch.txt via the submit skill) and anti-hallucination rules (use only facts from history, write 'unknown' rather than guess). Left compact_threshold_tokens at 16000 to avoid the round-1 confound and because a smaller threshold means more lossy compactions for a small-context model."
+  },
+  {
+    "round": 3,
+    "val": 0.175,
+    "accepted": false,
+    "harness": "harnesses/round_03",
+    "analysis": "The dominant failure mode is step_limit (16/40 tasks): the model exhausts all 50 steps while exploring and never edits a file or produces a patch (0 patch lines). Compaction is the only working-memory lever I control, and the two prior rounds that rewrote compaction.md (with different structures/rules) both dropped the resolve rate to 12.5%, while the minimal, generic baseline compaction.md achieves 25% at a 16000-token threshold. This strongly suggests the summary *content* prompt is already near-optimal for this small model and that adding structure/rules to it hurts. The remaining untested lever is therefore the compaction *frequency*. For a small model with limited useful context, a large raw history is harder to attend to than a tight summary, and the episodes that fail are exactly the long ones where context has grown large before compaction fires. Round 1 lowered the threshold to 12000 but confounded that change with a compaction.md rewrite, so the threshold effect was never isolated. I will change only the threshold to isolate it, keeping the known-good baseline summary prompt untouched.",
+    "changes": "Lowered compact_threshold_tokens from 16000 to 12000 so older turns are summarized earlier, keeping the working prompt small and easier for the 4B model to attend to during long (step_limit) episodes. compaction.md is left exactly as the accepted baseline so the threshold effect can be attributed cleanly."
+  },
+  {
+    "round": 4,
+    "val": 0.175,
+    "accepted": false,
+    "harness": "harnesses/round_04",
+    "analysis": "This sample is dominated by step_limit failures (16/40, most with 0 patch lines \u2014 the agent spends all 50 calls exploring/re-reading files and never writes a fix) and tests_still_fail (17/40). The two memory levers interact with these failures. Prior rounds give a clear signal: rewriting compaction.md into a structured/longer summarizer prompt scored 12.5% twice (rounds 1 and 2), well below the accepted baseline, so any rewrite of the summarizer prompt is risky and likely counterproductive for a 4B model. Lowering compact_threshold_tokens to 12000 (round 3, more frequent compaction) scored 17.5%, also below baseline. That is consistent with the hypothesis that frequent compaction is costly: each summary is lossy (the agent forgets which files it already read and re-explores) and may itself consume a model call from the step budget. The step_limit cluster is exactly where losing steps/context hurts most. The untested direction is therefore to compact LESS often, preserving more raw history so the agent does not redundantly re-read files and has more calls left for editing and submitting.",
+    "changes": "Keep compaction.md exactly as the accepted baseline (no rewrite, since both prior rewrites hurt). Change only compact_threshold_tokens 16000 -> 24000 so older turns are discarded less frequently: the agent retains more of what it already inspected, wastes fewer steps re-exploring, and has more of the 50-call budget for editing and creating patch.txt. 24000 stays safely below a typical 32k context so the prompt does not overflow."
+  },
+  {
+    "round": 5,
+    "val": 0.175,
+    "accepted": false,
+    "harness": "harnesses/round_05",
+    "analysis": "The dominant failure modes in the 40-task run are process failures, not reasoning failures: ~13 tasks (5 empty_patch + 8 step_limit) never produced a patch at all, and several grading_errors came from the agent corrupting source (e.g. a broken assert statement) or editing test files. Two prior rewrites of compaction.md (rounds 1-2) both landed at 12.5%, worse than the 25% baseline, while pure threshold changes (rounds 3-4) landed at 17.5%. So the accepted optimum is compact_threshold_tokens=16000 and the current compaction.md. The remaining untried direction is to make the compaction output SHORTER and strictly goal-anchored: rounds 1-2 made the summarizer prompt longer/more elaborate, which a 4B summarizer handles worse. A compact, fixed-line handover that preserves the exact edits and the single next action, and that re-states the submission requirement (write patch.txt with git diff, no commit, don't edit tests), directly targets the no-patch and broken-patch failures.",
+    "changes": "Rewrote compaction.md into a short, fixed-line handover note (GOAL / DONE / FACTS / DEAD ENDS / NEXT) capped at ~150 words, instructing the summarizer to copy real code and names (never paraphrase or invent), to state when nothing has been changed yet, and to re-remind the agent that the episode only ends by writing the diff to patch.txt with git diff (no commit) and that test files must not be edited. Left compact_threshold_tokens at 16000 so the effect of the compaction.md change can be attributed cleanly."
+  },
+  {
+    "round": 6,
+    "val": 0.2,
+    "accepted": false,
+    "harness": "harnesses/round_06",
+    "analysis": "The dominant failure mode in this round is agents that stall: 8/40 tasks ended at step_limit with 0 patch lines (django-14271, 15781, 12912, 15018, 11234, 11279, 12589, 15062), and the episode transcripts show why. The compaction summaries being generated are conversational planning notes that end with things like 'Status: Ready to implement. Please confirm if you'd like me to proceed with the actual code implementation and test writing.' The small model then treats the summary as an open question, keeps planning/exploring, never edits, and burns the whole 50-call budget. A second, distinct failure class is patch hygiene: several grading_error tasks (django-11772, 12172) failed because the submitted patch modified test files (tests/cache/tests.py, tests/async/tests.py), so the hidden test patch no longer applied; and django-12613 got an empty_patch because the agent ran `git add` before ending, so the `git diff` fallback was empty. The current compaction.md only says to preserve facts generically and never forbids questions or test-file edits.",
+    "changes": "Rewrote compaction.md to produce a short, structured, action-oriented working memory (GOAL / DONE / FACTS / DEAD ENDS / NEXT) with explicit rules that directly target the observed failures: (1) never ask a question and never end by asking for confirmation or approval, always end with a concrete NEXT action to execute now; (2) if nothing has been edited yet, NEXT must be the concrete edit to make, not a plan (fixes the step_limit stalls); (3) edit only files under django/ and never edit or create test files or update expected test values (fixes the test-patch-not-applying grading errors); (4) the task ends only when the diff is written to patch.txt and send_message is called, without git add/commit (fixes the empty_patch fallback). Left compact_threshold_tokens at 16000 because both directions tried earlier (12000 and 24000) measured worse, so this isolates the effect of the compaction change."
+  },
+  {
+    "round": 7,
+    "val": 0.275,
+    "accepted": true,
+    "harness": "harnesses/round_07",
+    "analysis": "Across the 40 training tasks the dominant failure modes are (1) step_limit \u2014 10 tasks where the agent burns all 50 calls exploring directories or writing reproduction scripts that keep failing (11234, 11279, 13553, 14444, 16757, 14558, 11278, 14645, 11234, 12470, 13884, 15111) and never lands an edit; (2) empty_patch \u2014 2 tasks (15018, 17051) where the agent 'solves' the bug in prose in its final send_message but never edits a source file or creates patch.txt; (3) grading_error \u2014 2 tasks (12613, 13251) where the agent did wholesale/destructive file replacement (curl download of a 404 page, scripted whole-function rewrite) and corrupted the source tree. All of these are memory/working-memory problems: after compaction the agent loses the concrete file/line it found, forgets that the episode only ends by making a real edit + writing patch.txt, and drifts into endless exploration. The current compaction.md is a generic 'preserve everything' instruction that produces unfocused summaries and never re-states the finish procedure, so the two finish-line rules (edit the file, create patch.txt) and the anti-catastrophe rules (no internet downloads, no whole-file rewrites) are the missing pieces. Prior text rewrites were rejected, so I keep the change minimal and focused: same short-memory intent, fixed short headings, one concrete NEXT action, plus a verbatim 'TO FINISH' reminder and two guardrail rules. compact_threshold_tokens is left at the accepted baseline (16000) so the effect is attributable to the summary content.",
+    "changes": "Rewrote compaction.md into a short, fixed-heading working-memory template (OBJECTIVE / STATE / FACTS / DEAD ENDS / NEXT). Added rules that directly target the observed failures: never ask questions; if nothing is edited, NEXT must be the exact source edit; if many steps were spent exploring or on failing scripts, NEXT must be the edit now; never download files from the internet or rewrite/replace whole files; never claim a fix works without a command proving it. Added a mandatory verbatim 'TO FINISH' block (edit source, `git diff <files> > patch.txt`, verify, invoke submit-task) so the finish procedure survives every compaction. Left compact_threshold_tokens unchanged at 16000."
+  },
+  {
+    "round": 8,
+    "val": 0.2,
+    "accepted": false,
+    "harness": "harnesses/round_08",
+    "analysis": "The 40-task eval is dominated by two failure modes. (1) 13 tasks hit step_limit with 0 patch lines: the agent burns the whole 50-call budget exploring or debugging broken helper scripts and never lands a real source edit. (2) Several empty_patch/grading_error tasks (e.g. django-15737, django-11514) show the agent COMMITTING its change and then writing a patch to a wrong path/name (~/solution.patch, git show). Because the harness falls back to the uncommitted `git diff` when /testbed/patch.txt is absent, committing makes the submission empty and the task scores zero. The accepted compaction.md already targets the exploration/step_limit failure, but it never says 'do not commit' and never names the exact graded file /testbed/patch.txt, so the summarizer's handover omits the single most common mechanical cause of empty patches.",
+    "changes": "Kept the accepted round-7 compaction.md structure and headings verbatim and made two minimal, general additions: (a) a rule telling the summarizer that the graded patch is /testbed/patch.txt (else the uncommitted git diff) and that a commit erases the diff and scores zero, so edits must stay uncommitted; (b) extended the fixed TO FINISH block the summarizer appends to say 'Do NOT commit', write the patch to /testbed/patch.txt, and warn that a missing/empty patch.txt scores zero. compact_threshold_tokens left at 16000 (both 12000 and 24000 were previously rejected)."
+  }
+]

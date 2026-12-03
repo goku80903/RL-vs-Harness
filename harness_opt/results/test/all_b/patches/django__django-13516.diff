@@ -1,0 +1,30 @@
+diff --git a/django/core/management/commands/migrate.py b/django/core/management/commands/migrate.py
+index a65500d76a..d659ce8f55 100644
+--- a/django/core/management/commands/migrate.py
++++ b/django/core/management/commands/migrate.py
+@@ -283,6 +283,7 @@ class Command(BaseCommand):
+                     self.stdout.write(self.style.SUCCESS(" FAKED" + elapsed))
+                 else:
+                     self.stdout.write(self.style.SUCCESS(" OK" + elapsed))
++                self.stdout.flush()
+             elif action == "unapply_start":
+                 if compute_time:
+                     self.start = time.monotonic()
+@@ -294,6 +295,7 @@ class Command(BaseCommand):
+                     self.stdout.write(self.style.SUCCESS(" FAKED" + elapsed))
+                 else:
+                     self.stdout.write(self.style.SUCCESS(" OK" + elapsed))
++                self.stdout.flush()
+             elif action == "render_start":
+                 if compute_time:
+                     self.start = time.monotonic()
+@@ -302,8 +304,7 @@ class Command(BaseCommand):
+             elif action == "render_success":
+                 elapsed = " (%.3fs)" % (time.monotonic() - self.start) if compute_time else ""
+                 self.stdout.write(self.style.SUCCESS(" DONE" + elapsed))
+-
+-    def sync_apps(self, connection, app_labels):
++                self.stdout.flush()
+         """Run the old syncdb-style operation on a list of app_labels."""
+         with connection.cursor() as cursor:
+             tables = connection.introspection.table_names(cursor)

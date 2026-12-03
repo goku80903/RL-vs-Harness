@@ -1,0 +1,43 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-17065,resolved,1,2,2,0,10,20,23,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-17065.json
+django__django-16517,tests_still_fail,0,0,2,0,35,20,135,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16517.json
+django__django-16254,step_limit,0,0,3,0,50,0,114,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16254.json
+django__django-16920,step_limit,0,0,3,0,50,0,83,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16920.json
+django__django-15737,resolved,1,1,1,0,13,13,23,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-15737.json
+django__django-15442,patch_did_not_apply,0,0,2,0,50,12,183,"Candidate patch did not apply:
+error: corrupt patch at line 13",artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-15442.json
+django__django-14014,resolved,1,1,1,0,34,13,51,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-14014.json
+django__django-12407,tests_still_fail,0,0,2,22,27,19,53,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-12407.json
+django__django-13032,tests_still_fail,0,0,1,0,23,17,133,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-13032.json
+django__django-10997,tests_still_fail,0,0,3,3,41,30,71,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-10997.json
+django__django-12951,step_limit,0,0,1,0,50,0,194,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-12951.json
+django__django-15202,tests_still_fail,0,0,2,0,21,22,57,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-15202.json
+django__django-16143,tests_still_fail,0,0,2,0,50,54,155,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16143.json
+django__django-15925,step_limit,0,0,1,0,50,0,81,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-15925.json
+django__django-16757,tests_still_fail,0,0,2,112,50,38,114,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16757.json
+django__django-13884,tests_still_fail,0,0,1,0,25,13,108,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-13884.json
+django__django-15018,step_limit,0,0,1,0,50,0,214,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-15018.json
+django__django-11605,step_limit,0,0,1,0,50,0,83,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-11605.json
+django__django-14681,step_limit,0,0,1,0,50,0,89,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-14681.json
+django__django-16865,tests_still_fail,0,0,1,0,20,27,50,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16865.json
+django__django-16046,tests_still_fail,0,0,1,0,11,13,40,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16046.json
+django__django-11618,tests_still_fail,0,0,1,26,21,24,48,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-11618.json
+django__django-11185,tests_still_fail,0,0,1,0,47,29,163,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-11185.json
+django__django-15576,tests_still_fail,0,0,1,0,45,13,99,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-15576.json
+django__django-13743,tests_still_fail,0,0,1,0,10,13,33,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-13743.json
+django__django-14241,tests_still_fail,0,0,1,3,28,13,88,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-14241.json
+django__django-10730,resolved,1,1,1,0,11,14,29,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-10730.json
+django__django-11707,resolved,1,3,3,0,15,16,39,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-11707.json
+django__django-14016,broke_existing_tests,0,2,2,6,28,31,83,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-14016.json
+django__django-16657,broke_existing_tests,0,1,1,1,50,15,115,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16657.json
+django__django-11155,tests_still_fail,0,0,1,11,12,31,38,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-11155.json
+django__django-13556,tests_still_fail,0,0,1,0,17,13,37,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-13556.json
+django__django-12237,resolved,1,1,1,0,11,13,67,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-12237.json
+django__django-16910,step_limit,0,0,2,0,50,0,93,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16910.json
+django__django-15481,tests_still_fail,0,2,3,0,14,13,32,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-15481.json
+django__django-12734,step_limit,0,0,2,0,50,0,89,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-12734.json
+django__django-12855,tests_still_fail,0,0,1,0,24,25,45,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-12855.json
+django__django-14602,patch_did_not_apply,0,0,1,0,50,41,135,"Candidate patch did not apply:
+error: corrupt patch at line 28",artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-14602.json
+django__django-16802,resolved,1,1,1,0,13,16,27,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16802.json
+django__django-16398,tests_still_fail,0,0,1,0,14,26,58,,artifacts/harness_opt/run2/all/round_03/train/trajectories/django__django-16398.json

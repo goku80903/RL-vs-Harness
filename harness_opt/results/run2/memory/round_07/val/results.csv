@@ -1,0 +1,78 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13992,step_limit,0,0,1,0,50,0,80,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-13992.json
+django__django-16902,step_limit,0,0,1,0,50,0,125,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-16902.json
+django__django-14266,tests_still_fail,0,0,1,0,31,52,108,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14266.json
+django__django-11194,tests_still_fail,0,0,1,0,26,21,57,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-11194.json
+django__django-12961,step_limit,0,0,1,0,50,0,108,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-12961.json
+django__django-14805,tests_still_fail,0,0,1,3,50,43,156,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14805.json
+django__django-14584,tests_still_fail,0,0,1,0,33,13,59,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14584.json
+django__django-14043,grading_error,0,0,1,0,50,156,214,"Test command produced no results (exit 1):
+try.py"", line 114, in populate
+    app_config.import_models()
+  File ""/testbed/django/apps/config.py"", line 301, in import_models
+    self.models_module = import_module(models_module_name)
+  File ""/opt/miniconda3/envs/testbed/lib/python3.8/importlib/__init__.py"", line 127, in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+  File ""<frozen importlib._bootstrap>"", line 1014, in _gcd_import
+  File ""<frozen importlib._bootstrap",artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14043.json
+django__django-13354,resolved,1,1,1,0,50,22,133,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-13354.json
+django__django-14518,tests_still_fail,0,0,2,0,50,67,199,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14518.json
+django__django-13714,tests_still_fail,0,0,1,0,38,20,101,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-13714.json
+django__django-15414,resolved,1,1,1,0,16,12,36,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-15414.json
+django__django-12627,tests_still_fail,0,0,1,1,50,13,129,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-12627.json
+django__django-14733,resolved,1,1,1,0,25,41,50,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14733.json
+django__django-11894,tests_still_fail,0,0,2,0,30,19,93,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-11894.json
+django__django-13233,resolved,1,1,1,0,50,15,147,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-13233.json
+django__django-16707,resolved,1,1,1,0,50,13,211,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-16707.json
+django__django-11583,grading_error,0,0,2,0,50,26,101,"Test command produced no results (exit 1):
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 23, in <module>
+    from django.test import TestCase, TransactionTestCase
+  File ""/testbed/django/test/__init__.py"", line 3, in <module>
+    from django.test.client import Client, RequestFactory
+  File ""/testbed/django/test/client.py"", line 14, in <module>
+    from django.core.handlers.base import BaseHandler
+  File ""/testbed/django/core/handlers/base.py"", line 8, in <module>
+    from",artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-11583.json
+django__django-15738,step_limit,0,0,2,0,50,0,114,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-15738.json
+django__django-12933,resolved,1,1,1,0,16,22,33,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-12933.json
+django__django-15052,resolved,1,1,1,0,18,13,67,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-15052.json
+django__django-15586,resolved,1,2,2,0,50,28,102,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-15586.json
+django__django-11983,tests_still_fail,0,0,2,1,50,16,180,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-11983.json
+django__django-13426,step_limit,0,0,1,0,50,0,117,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-13426.json
+django__django-11584,tests_still_fail,0,0,1,0,50,24,546,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-11584.json
+django__django-11356,tests_still_fail,0,0,1,0,33,20,69,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-11356.json
+django__django-13537,resolved,1,1,1,0,39,21,80,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-13537.json
+django__django-14508,tests_still_fail,0,0,7,0,50,39,130,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14508.json
+django__django-15320,tests_still_fail,0,0,1,0,41,12,81,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-15320.json
+django__django-16311,step_limit,0,0,1,0,50,0,221,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-16311.json
+django__django-13693,tests_still_fail,0,0,2,2,30,26,125,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-13693.json
+django__django-14336,tests_still_fail,0,0,1,0,50,13,78,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14336.json
+django__django-13431,step_limit,0,0,1,0,50,0,90,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-13431.json
+django__django-15678,grading_error,0,0,1,0,50,24,92,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+
+Traceback (most recent call last):
+  File ""/testbed/./tests/runtests.py"", line 763, in <module>
+    failures = django_tests(
+  File ""/testbed/./tests/runtests.py"", line 388, in django_tests
+    test_labels, state = setup_run_tests(*process_setup_args)
+  File ""/testbed/./tests/runtests.py"", line 290, in setup_run_tests
+    test_modules, state = setup_collect_tests(
+  File ""/testbed/./tests/runtests.p",artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-15678.json
+django__django-15902,grading_error,0,0,1,0,50,27,107,"Test command produced no results (exit 1):
+dlers import base
+  File ""/testbed/django/core/handlers/base.py"", line 11, in <module>
+    from django.urls import get_resolver, set_urlconf
+  File ""/testbed/django/urls/__init__.py"", line 1, in <module>
+    from .base import (
+  File ""/testbed/django/urls/base.py"", line 8, in <module>
+    from .exceptions import NoReverseMatch, Resolver404
+  File ""/testbed/django/urls/exceptions.py"", line 1, in <module>
+    from django.http import Http404
+  File ""/test",artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-15902.json
+django__django-12504,step_limit,0,0,1,0,50,0,75,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-12504.json
+django__django-15213,step_limit,0,0,3,0,50,0,90,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-15213.json
+django__django-16824,resolved,1,1,1,0,17,13,29,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-16824.json
+django__django-14368,resolved,1,2,2,0,15,12,53,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14368.json
+django__django-14969,tests_still_fail,0,0,2,0,50,34,72,,artifacts/harness_opt/run2/memory/round_07/val/trajectories/django__django-14969.json

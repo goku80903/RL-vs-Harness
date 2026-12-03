@@ -1,0 +1,24 @@
+diff --git a/django/views/generic/base.py b/django/views/generic/base.py
+index ea5baca08d..bc01641d07 100644
+--- a/django/views/generic/base.py
++++ b/django/views/generic/base.py
+@@ -159,8 +159,17 @@ class TemplateView(TemplateResponseMixin, ContextMixin, View):
+     def get(self, request, *args, **kwargs):
+         # RemovedInDjango40Warning: when the deprecation ends, replace with:
+         #   context = self.get_context_data()
+-        context_kwargs = _wrap_url_kwargs_with_deprecation_warning(kwargs)
+-        context = self.get_context_data(**context_kwargs)
++        # Resolve SimpleLazyObjects before passing to get_context_data 
++        # so users can use them directly without calling str()
++        url_kwargs = _wrap_url_kwargs_with_deprecation_warning(kwargs)
++        # Resolve the lazy values while keeping them wrapped if accessed later
++        resolved_url_kwargs = {}
++        for key, value in url_kwargs.items():
++            if hasattr(value, '_w__lazy'):
++                resolved_url_kwargs[key] = value._w__lazy()
++            else:
++                resolved_url_kwargs[key] = value
++        context = self.get_context_data(**resolved_url_kwargs)
+         return self.render_to_response(context)
+ 
+ 

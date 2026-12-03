@@ -1,0 +1,42 @@
+[project]
+name = "rl-vs-harness"
+version = "0.1.0"
+description = "GRPO training vs. harness optimization for Qwen3.5-4B on SWE-bench"
+requires-python = ">=3.11"
+dependencies = [
+    # scottyrl (RL). tinker pinned to the 0.24 wire format scottyrl was written against.
+    "tinker==0.24.0",
+    "transformers",
+    "jinja2>=3.1.6",
+    "wandb",
+    "huggingface_hub",
+    "httpx>=0.28.0",
+    "pyyaml>=6.0",
+    # harness (SWE-bench agent + sandbox + grading)
+    "openai>=2.52.0",
+    "python-dotenv>=1.2.2",
+    "tqdm>=4.70.0",
+    "fireworks-training-cookbook==2026.11.13.1",
+    "sail==0.20.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+swebench-agent = "harness.cli:run_swebench_agent"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["scottyrl*", "harness*"]
+
+[tool.setuptools.package-data]
+scottyrl = ["chat_templates/*.jinja"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["sail: boots a real Sail Sailbox (slow, billable)"]
+addopts = "-m 'not sail'"

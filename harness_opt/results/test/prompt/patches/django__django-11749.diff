@@ -1,0 +1,28 @@
+diff --git a/django/core/management/__init__.py b/django/core/management/__init__.py
+index 5f2e64761e..7feaf277c8 100644
+--- a/django/core/management/__init__.py
++++ b/django/core/management/__init__.py
+@@ -2,7 +2,7 @@ import functools
+ import os
+ import pkgutil
+ import sys
+-from argparse import _SubParsersAction
++from argparse import _MutuallyExclusiveGroup, _SubParsersAction
+ from collections import defaultdict
+ from difflib import get_close_matches
+ from importlib import import_module
+@@ -136,6 +136,14 @@ def call_command(command_name, *args, **options):
+         '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
+         for opt in parser_actions if opt.required and opt.dest in options
+     ]
++
++    # Also handle required mutually exclusive groups
++    for group in parser._mutually_exclusive_groups:
++        if group.required:
++            for opt in group._group_actions:
++                if opt.dest in arg_options and opt.dest in options:
++                    g_opts = [o.option_strings for o in g._group_actions]
++                    parse_args.append("{}={}".format(min(g_opts), arg_options[opt.dest]))
+     defaults = parser.parse_args(args=parse_args)
+     defaults = dict(defaults._get_kwargs(), **arg_options)
+     # Raise an error if any unknown options were passed.

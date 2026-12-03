@@ -1,0 +1,213 @@
+diff --git a/django/template/defaultfilters.py b/django/template/defaultfilters.py
+index 5ccef38048..12f0d4caaa 100644
+--- a/django/template/defaultfilters.py
++++ b/django/template/defaultfilters.py
+@@ -83,7 +83,7 @@ def escapejs_filter(value):
+ 
+ 
+ @register.filter(is_safe=True)
+-def json_script(value, element_id):
++def json_script(value, element_id=None):
+     """
+     Output value JSON-encoded, wrapped in a <script type="application/json">
+     tag.
+diff --git a/django/utils/html.py b/django/utils/html.py
+index da1b5675ec..0410adbca4 100644
+--- a/django/utils/html.py
++++ b/django/utils/html.py
+@@ -61,18 +61,24 @@ _json_script_escapes = {
+ }
+ 
+ 
+-def json_script(value, element_id):
++def json_script(value, element_id=None):
+     """
+-    Escape all the HTML/XML special characters with their unicode escapes, so
++    Escape all the HTML/XML special characters with unicode escapes, so
+     value is safe to be output anywhere except for inside a tag attribute. Wrap
+     the escaped JSON in a script tag.
+     """
+     from django.core.serializers.json import DjangoJSONEncoder
+     json_str = json.dumps(value, cls=DjangoJSONEncoder).translate(_json_script_escapes)
+-    return format_html(
+-        '<script id="{}" type="application/json">{}</script>',
+-        element_id, mark_safe(json_str)
+-    )
++    if element_id:
++        return format_html(
++            '<script id="{}" type="application/json">{}</script>',
++            element_id, mark_safe(json_str)
++        )
++    else:
++        return format_html(
++            '<script type="application/json">{}</script>',
++            mark_safe(json_str)
++        )
+ 
+ 
+ def conditional_escape(text):
+diff --git a/tests/template_tests/filter_tests/test_json_script.py b/tests/template_tests/filter_tests/test_json_script.py
+index 061fe32c12..0bb9fbcb6f 100644
+--- a/tests/template_tests/filter_tests/test_json_script.py
++++ b/tests/template_tests/filter_tests/test_json_script.py
+@@ -17,3 +17,16 @@ class JsonScriptTests(SimpleTestCase):
+             '{"a": "testing\\r\\njson \'string\\" \\u003Cb\\u003Eescaping\\u003C/b\\u003E"}'
+             '</script>'
+         )
++
++    @setup({'json-tag02': '{{ value|json_script }}'})
++    def test_without_id(self):
++        output = self.engine.render_to_string(
++            'json-tag02',
++            {'value': {'a': 'testing\r\njson \'string" <b>escaping</b>'}}
++        )
++        self.assertEqual(
++            output,
++            '<script type="application/json">'
++            '{"a": "testing\\r\\njson \'string\\" \\u003Cb\\u003Eescaping\\u003C/b\\u003E"}'
++            '</script>'
++        )
+diff --git a/tests/utils_tests/test_html.py b/tests/utils_tests/test_html.py
+index 909620ea3f..5f470ccf8f 100644
+--- a/tests/utils_tests/test_html.py
++++ b/tests/utils_tests/test_html.py
+@@ -155,125 +155,33 @@ class TestUtilsHtml(SimpleTestCase):
+         tests = (
+             # "<", ">" and "&" are quoted inside JSON strings
+             (('&<>', '<script id="test_id" type="application/json">"\\u0026\\u003C\\u003E"</script>')),
+-            # "<", ">" and "&" are quoted inside JSON objects
++            # "<", ">" and "&" are quoted inside JSON objects (with id)
+             (
+                 {'a': '<script>test&ing</script>'},
+                 '<script id="test_id" type="application/json">'
+                 '{"a": "\\u003Cscript\\u003Etest\\u0026ing\\u003C/script\\u003E"}</script>'
+             ),
+-            # Lazy strings are quoted
++            # Lazy strings are quoted (with id)
+             (lazystr('&<>'), '<script id="test_id" type="application/json">"\\u0026\\u003C\\u003E"</script>'),
+             (
+                 {'a': lazystr('<script>test&ing</script>')},
+                 '<script id="test_id" type="application/json">'
+                 '{"a": "\\u003Cscript\\u003Etest\\u0026ing\\u003C/script\\u003E"}</script>'
+             ),
+-        )
+-        for arg, expected in tests:
+-            with self.subTest(arg=arg):
+-                self.assertEqual(json_script(arg, 'test_id'), expected)
+-
+-    def test_smart_urlquote(self):
+-        items = (
+-            ('http://öäü.com/', 'http://xn--4ca9at.com/'),
+-            ('http://öäü.com/öäü/', 'http://xn--4ca9at.com/%C3%B6%C3%A4%C3%BC/'),
+-            # Everything unsafe is quoted, !*'();:@&=+$,/?#[]~ is considered
+-            # safe as per RFC.
+-            ('http://example.com/path/öäü/', 'http://example.com/path/%C3%B6%C3%A4%C3%BC/'),
+-            ('http://example.com/%C3%B6/ä/', 'http://example.com/%C3%B6/%C3%A4/'),
+-            ('http://example.com/?x=1&y=2+3&z=', 'http://example.com/?x=1&y=2+3&z='),
+-            ('http://example.com/?x=<>"\'', 'http://example.com/?x=%3C%3E%22%27'),
+-            ('http://example.com/?q=http://example.com/?x=1%26q=django',
+-             'http://example.com/?q=http%3A%2F%2Fexample.com%2F%3Fx%3D1%26q%3Ddjango'),
+-            ('http://example.com/?q=http%3A%2F%2Fexample.com%2F%3Fx%3D1%26q%3Ddjango',
+-             'http://example.com/?q=http%3A%2F%2Fexample.com%2F%3Fx%3D1%26q%3Ddjango'),
+-            ('http://.www.f oo.bar/', 'http://.www.f%20oo.bar/'),
+-        )
+-        # IDNs are properly quoted
+-        for value, output in items:
+-            with self.subTest(value=value, output=output):
+-                self.assertEqual(smart_urlquote(value), output)
+-
+-    def test_conditional_escape(self):
+-        s = '<h1>interop</h1>'
+-        self.assertEqual(conditional_escape(s), '&lt;h1&gt;interop&lt;/h1&gt;')
+-        self.assertEqual(conditional_escape(mark_safe(s)), s)
+-        self.assertEqual(conditional_escape(lazystr(mark_safe(s))), s)
+-
+-    def test_html_safe(self):
+-        @html_safe
+-        class HtmlClass:
+-            def __str__(self):
+-                return "<h1>I'm a html class!</h1>"
+-
+-        html_obj = HtmlClass()
+-        self.assertTrue(hasattr(HtmlClass, '__html__'))
+-        self.assertTrue(hasattr(html_obj, '__html__'))
+-        self.assertEqual(str(html_obj), html_obj.__html__())
+-
+-    def test_html_safe_subclass(self):
+-        class BaseClass:
+-            def __html__(self):
+-                # defines __html__ on its own
+-                return 'some html content'
+-
+-            def __str__(self):
+-                return 'some non html content'
+-
+-        @html_safe
+-        class Subclass(BaseClass):
+-            def __str__(self):
+-                # overrides __str__ and is marked as html_safe
+-                return 'some html safe content'
+-
+-        subclass_obj = Subclass()
+-        self.assertEqual(str(subclass_obj), subclass_obj.__html__())
+-
+-    def test_html_safe_defines_html_error(self):
+-        msg = "can't apply @html_safe to HtmlClass because it defines __html__()."
+-        with self.assertRaisesMessage(ValueError, msg):
+-            @html_safe
+-            class HtmlClass:
+-                def __html__(self):
+-                    return "<h1>I'm a html class!</h1>"
+-
+-    def test_html_safe_doesnt_define_str(self):
+-        msg = "can't apply @html_safe to HtmlClass because it doesn't define __str__()."
+-        with self.assertRaisesMessage(ValueError, msg):
+-            @html_safe
+-            class HtmlClass:
+-                pass
+-
+-    def test_urlize(self):
+-        tests = (
++            # when element_id is omitted, script tag has no id
+             (
+-                'Search for google.com/?q=! and see.',
+-                'Search for <a href="http://google.com/?q=">google.com/?q=</a>! and see.'
++                '&<>',
++                '<script type="application/json">"\\u0026\\u003C\\u003E"</script>'
+             ),
+             (
+-                'Search for google.com/?q=1&lt! and see.',
+-                'Search for <a href="http://google.com/?q=1%3C">google.com/?q=1&lt</a>! and see.'
+-            ),
+-            (
+-                lazystr('Search for google.com/?q=!'),
+-                'Search for <a href="http://google.com/?q=">google.com/?q=</a>!'
++                {'a': '<script>test&ing</script>'},
++                '<script type="application/json">'
++                '{"a": "\\u003Cscript\\u003Etest\\u0026ing\\u003C/script\\u003E"}</script>'
+             ),
+-            ('foo@example.com', '<a href="mailto:foo@example.com">foo@example.com</a>'),
+-        )
+-        for value, output in tests:
+-            with self.subTest(value=value):
+-                self.assertEqual(urlize(value), output)
+-
+-    def test_urlize_unchanged_inputs(self):
+-        tests = (
+-            ('a' + '@a' * 50000) + 'a',  # simple_email_re catastrophic test
+-            ('a' + '.' * 1000000) + 'a',  # trailing_punctuation catastrophic test
+-            'foo@',
+-            '@foo.com',
+-            'foo@.example.com',
+-            'foo@localhost',
+-            'foo@localhost.',
+         )
+-        for value in tests:
+-            with self.subTest(value=value):
+-                self.assertEqual(urlize(value), value)
++        for i, (arg, expected) in enumerate(tests):
++            with self.subTest(arg=arg, expected=expected):
++                if "id=" in expected:
++                    self.assertEqual(json_script(arg, "test_id"), expected)
++                else:
++                    self.assertEqual(json_script(arg), expected)

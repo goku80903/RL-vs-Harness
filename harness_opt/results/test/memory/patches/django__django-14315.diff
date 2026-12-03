@@ -1,0 +1,33 @@
+diff --git a/django/db/backends/postgresql/client.py b/django/db/backends/postgresql/client.py
+index 3effab65a8..4c65e42742 100644
+--- a/django/db/backends/postgresql/client.py
++++ b/django/db/backends/postgresql/client.py
+@@ -36,20 +36,26 @@ class DatabaseClient(BaseDatabaseClient):
+             args += [dbname]
+         args.extend(parameters)
+ 
+-        env = {}
++        env = None
+         if passwd:
+-            env['PGPASSWORD'] = str(passwd)
++            env = {'PGPASSWORD': str(passwd)}
+         if service:
++            env = env if env is None else env.copy()
+             env['PGSERVICE'] = str(service)
+         if sslmode:
++            env = env if env is None else env.copy()
+             env['PGSSLMODE'] = str(sslmode)
+         if sslrootcert:
++            env = env if env is None else env.copy()
+             env['PGSSLROOTCERT'] = str(sslrootcert)
+         if sslcert:
++            env = env if env is None else env.copy()
+             env['PGSSLCERT'] = str(sslcert)
+         if sslkey:
++            env = env if env is None else env.copy()
+             env['PGSSLKEY'] = str(sslkey)
+         if passfile:
++            env = env if env is None else env.copy()
+             env['PGPASSFILE'] = str(passfile)
+         return args, env
+ 

@@ -1,0 +1,31 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-14645,tests_still_fail,0,0,1,0,50,13,112,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-14645.json
+django__django-16920,step_limit,0,0,3,0,50,0,64,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-16920.json
+django__django-11525,tests_still_fail,0,1,7,2,50,66,65,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-11525.json
+django__django-10730,tests_still_fail,0,0,1,0,50,13,104,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-10730.json
+django__django-16517,broke_existing_tests,0,2,2,1,44,22,62,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-16517.json
+django__django-12700,tests_still_fail,0,0,1,59,50,30,169,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-12700.json
+django__django-14014,step_limit,0,0,1,0,50,0,65,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-14014.json
+django__django-12306,resolved,1,1,1,0,36,13,98,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-12306.json
+django__django-13115,tests_still_fail,0,0,2,0,18,15,26,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-13115.json
+django__django-12951,resolved,1,1,1,0,50,15,125,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-12951.json
+django__django-16865,tests_still_fail,0,0,1,0,50,33,125,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-16865.json
+django__django-15062,step_limit,0,0,2,0,50,0,124,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-15062.json
+django__django-14368,grading_error,0,0,2,0,50,14,129,"Test command produced no results (exit 1):
+in <module>
+    from django.core.handlers import base
+  File ""/testbed/django/core/handlers/base.py"", line 11, in <module>
+    from django.urls import get_resolver, set_urlconf
+  File ""/testbed/django/urls/__init__.py"", line 1, in <module>
+    from .base import (
+  File ""/testbed/django/urls/base.py"", line 8, in <module>
+    from .exceptions import NoReverseMatch, Resolver404
+  File ""/testbed/django/urls/exceptions.py"", line 1, in <module>
+    from djan",artifacts/harness_opt/run1/round_07/train/trajectories/django__django-14368.json
+django__django-16143,empty_patch,0,0,2,0,5,0,9,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-16143.json
+django__django-11169,tests_still_fail,0,0,1,1,40,39,96,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-11169.json
+django__django-14447,resolved,1,2,2,0,27,32,136,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-14447.json
+django__django-14664,tests_still_fail,0,0,1,0,50,27,73,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-14664.json
+django__django-8630,tests_still_fail,0,104,108,0,50,12,78,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-8630.json
+django__django-11234,step_limit,0,0,1,0,50,0,64,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-11234.json
+django__django-12441,broke_existing_tests,0,1,1,7,18,13,77,,artifacts/harness_opt/run1/round_07/train/trajectories/django__django-12441.json

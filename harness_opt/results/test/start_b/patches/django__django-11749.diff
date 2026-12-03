@@ -1,0 +1,44 @@
+diff --git a/django/core/management/__init__.py b/django/core/management/__init__.py
+index 5f2e64761e..c7e2ac5603 100644
+--- a/django/core/management/__init__.py
++++ b/django/core/management/__init__.py
+@@ -72,6 +72,24 @@ def get_commands():
+ 
+     return commands
+ 
++def _is_required_option(opt, options, parser):
++    """Check if option should be passed to parse_args based on required groups."""
++    if opt.dest not in options:
++        return False
++    if opt.dest == 'help':
++        return False
++    if getattr(opt, 'required', False):
++        return True
++    # Check mutually exclusive groups
++    for group in parser._mutually_exclusive_groups:
++        if hasattr(group, '_actions'):
++            for action in group._actions:
++                if (action.dest != 'help' and
++                    action.dest == opt.dest and
++                    getattr(group, 'required', False)):
++                    return True
++    return False
++
+ 
+ def call_command(command_name, *args, **options):
+     """
+@@ -131,10 +149,12 @@ def call_command(command_name, *args, **options):
+ 
+     parser_actions = list(get_actions(parser))
+     # Any required arguments which are passed in via **options must be passed
+-    # to parse_args().
++    # to parse_args().  This includes options belonging to a required mutually
++    # exclusive group, in which case the group has the 'required' attribute
++    # instead of the individual option.
+     parse_args += [
+         '{}={}'.format(min(opt.option_strings), arg_options[opt.dest])
+-        for opt in parser_actions if opt.required and opt.dest in options
++        for opt in parser_actions if _is_required_option(opt, options, parser) and opt.dest in arg_options
+     ]
+     defaults = parser.parse_args(args=parse_args)
+     defaults = dict(defaults._get_kwargs(), **arg_options)

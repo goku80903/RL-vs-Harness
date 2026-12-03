@@ -1,0 +1,47 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13992,step_limit,0,0,1,0,50,0,52,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-13992.json
+django__django-16902,tests_still_fail,0,0,1,0,50,19,58,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-16902.json
+django__django-14266,tests_still_fail,0,0,1,0,50,24,97,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-14266.json
+django__django-11194,tests_still_fail,0,0,1,0,20,27,37,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-11194.json
+django__django-12961,step_limit,0,0,1,0,50,0,52,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-12961.json
+django__django-14805,tests_still_fail,0,0,1,0,50,22,74,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-14805.json
+django__django-14584,grading_error,0,0,1,0,50,22,51,"Test command produced no results (exit 1):
+frozen importlib._bootstrap>"", line 991, in _find_and_load
+  File ""<frozen importlib._bootstrap>"", line 975, in _find_and_load_unlocked
+  File ""<frozen importlib._bootstrap>"", line 671, in _load_unlocked
+  File ""<frozen importlib._bootstrap_external>"", line 843, in exec_module
+  File ""<frozen importlib._bootstrap>"", line 219, in _call_with_frames_removed
+  File ""/testbed/django/contrib/auth/models.py"", line 3, in <module>
+    from django.contrib.auth.ba",artifacts/harness_opt/run1/round_07/val/trajectories/django__django-14584.json
+django__django-14043,tests_still_fail,0,0,1,3,31,77,65,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-14043.json
+django__django-13354,step_limit,0,0,1,0,50,0,74,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-13354.json
+django__django-14518,grading_error,0,0,2,0,50,444,103,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 646, in <module>
+    failures = django_tests(
+  File ""./tests/runtests.py"", line 364, in django_tests
+    test_labels, state = setup_run_tests(verbosity, start_at, start_after, test_labels)
+  File ""./tests/runtests.py"", line 287, in setup_run_tests
+    test_modules, state = setup_collect_tests(start_at, start_after, test_labels=te",artifacts/harness_opt/run1/round_07/val/trajectories/django__django-14518.json
+django__django-13714,step_limit,0,0,1,0,50,0,50,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-13714.json
+django__django-15414,resolved,1,1,1,0,32,12,37,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-15414.json
+django__django-12627,tests_still_fail,0,0,1,1,41,16,65,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-12627.json
+django__django-14733,resolved,1,1,1,0,50,45,54,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-14733.json
+django__django-11894,tests_still_fail,0,0,2,0,24,13,37,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-11894.json
+django__django-13233,step_limit,0,0,1,0,50,0,63,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-13233.json
+django__django-16707,resolved,1,1,1,0,50,13,63,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-16707.json
+django__django-11583,resolved,1,2,2,0,42,16,46,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-11583.json
+django__django-15738,step_limit,0,0,2,0,50,0,50,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-15738.json
+django__django-12933,resolved,1,1,1,0,50,25,59,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-12933.json
+django__django-15052,resolved,1,1,1,0,18,13,19,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-15052.json
+django__django-15586,resolved,1,2,2,0,36,12,35,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-15586.json
+django__django-11983,step_limit,0,0,2,0,50,0,79,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-11983.json
+django__django-13426,tests_still_fail,0,0,1,0,50,13,59,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-13426.json
+django__django-11584,tests_still_fail,0,0,1,0,36,14,42,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-11584.json
+django__django-11356,tests_still_fail,0,0,1,0,30,20,37,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-11356.json
+django__django-13537,tests_still_fail,0,0,1,0,33,16,35,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-13537.json
+django__django-14508,step_limit,0,0,7,0,50,0,55,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-14508.json
+django__django-15320,tests_still_fail,0,0,1,0,50,12,63,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-15320.json
+django__django-16311,step_limit,0,0,1,0,50,0,127,,artifacts/harness_opt/run1/round_07/val/trajectories/django__django-16311.json

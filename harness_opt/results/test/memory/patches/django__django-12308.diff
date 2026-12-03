@@ -1,0 +1,22 @@
+diff --git a/django/contrib/admin/utils.py b/django/contrib/admin/utils.py
+index e4ddc8f017..7c04c28c0a 100755
+--- a/django/contrib/admin/utils.py
++++ b/django/contrib/admin/utils.py
+@@ -1,5 +1,6 @@
+ import datetime
+ import decimal
++import json
+ from collections import defaultdict
+ 
+ from django.core.exceptions import FieldDoesNotExist
+@@ -386,6 +387,10 @@ def display_for_field(value, field, empty_value_display):
+     # general null test.
+     elif isinstance(field, models.BooleanField):
+         return _boolean_icon(value)
++    # JSONField needs special-case null-handling, so it comes before the
++    # general null test.
++    elif isinstance(field, models.JSONField):
++        return json.dumps(value, cls=field.encoder)
+     elif value is None:
+         return empty_value_display
+     elif isinstance(field, models.DateTimeField):

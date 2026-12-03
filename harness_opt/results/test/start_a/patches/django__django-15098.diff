@@ -1,0 +1,18 @@
+diff --git a/django/utils/translation/trans_real.py b/django/utils/translation/trans_real.py
+index 7dcc77b46c..13ce5d6b66 100644
+--- a/django/utils/translation/trans_real.py
++++ b/django/utils/translation/trans_real.py
+@@ -490,9 +490,10 @@ def get_supported_language_variant(lang_code, strict=False):
+         for code in possible_lang_codes:
+             if code in supported_lang_codes and check_for_language(code):
+                 return code
+-        if not strict:
+-            # if fr-fr is not supported, try fr-ca.
+-            for supported_code in supported_lang_codes:
++        if not strict and generic_lang_code:
++            # if fr-fr is not supported, try special variants like fr-ca or fr-latn-ca first.
++            # Do this in reverse order to get more specific variants first.
++            for supported_code in reversed(supported_lang_codes):
+                 if supported_code.startswith(generic_lang_code + '-'):
+                     return supported_code
+     raise LookupError(lang_code)

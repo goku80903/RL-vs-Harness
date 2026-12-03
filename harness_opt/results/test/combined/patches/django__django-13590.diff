@@ -1,0 +1,22 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 4648daf395..0b3885571e 100755
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1077,8 +1077,15 @@ class Query(BaseExpression):
+         elif isinstance(value, (list, tuple)):
+             # The items of the iterable may be expressions and therefore need
+             # to be resolved independently.
+-            return type(value)(
+-                self.resolve_lookup_value(sub_value, can_reuse, allow_joins)
++        resolved = tuple(
++            self.resolve_lookup_value(sub_value, can_reuse, allow_joins)
++            for sub_value in value
++        )
++        # Expand tuple into arguments to handle named tuples
++        if isinstance(value, tuple) and hasattr(value, "_fields"):
++            return type(value)(*resolved)
++        else:
++            return type(value)(resolved)
+                 for sub_value in value
+             )
+         return value

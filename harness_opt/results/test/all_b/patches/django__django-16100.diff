@@ -1,0 +1,23 @@
+diff --git a/django/contrib/admin/options.py b/django/contrib/admin/options.py
+index 5f07a4208a..7d93cebcc7 100644
+--- a/django/contrib/admin/options.py
++++ b/django/contrib/admin/options.py
+@@ -2010,7 +2010,7 @@ class ModelAdmin(BaseModelAdmin):
+                 request.POST, request.FILES, queryset=modified_objects
+             )
+             if formset.is_valid():
+-                changecount = 0
++                with transaction.atomic(using=router.db_for_write(self.model)):
+                 for form in formset.forms:
+                     if form.has_changed():
+                         obj = self.save_form(request, form, change=True)
+@@ -2019,7 +2019,8 @@ class ModelAdmin(BaseModelAdmin):
+                         change_msg = self.construct_change_message(request, form, None)
+                         self.log_change(request, obj, change_msg)
+                         changecount += 1
+-
++                )
++# End of transaction block
+                 if changecount:
+                     msg = ngettext(
+                         "%(count)s %(name)s was changed successfully.",

@@ -1,0 +1,33 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-11707,step_limit,0,0,3,0,30,0,119,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-11707.json
+django__django-13693,grading_error,0,0,2,0,30,40,130,"Test patch did not apply:
+Checking patch tests/utils_tests/test_autoreload.py...
+error: while searching for:
+        with tempfile.TemporaryDirectory() as tmpdir:
+            exe_path = Path(tmpdir) / 'django-admin.exe'
+            exe_path.touch()
+            with mock.patch('sys.argv', [exe_path.with_suffix(''), 'runserver']):
+                self.assertEqual(
+                    autoreload.get_child_arguments(),
+                    [exe_path, 'runserver']
+                )
+
+    @mock.patch('s",artifacts/harness_opt/run1/round_02/train/trajectories/django__django-13693.json
+django__django-16053,step_limit,0,0,6,0,30,0,28,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-16053.json
+django__django-13684,tests_still_fail,0,0,1,0,30,35,133,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-13684.json
+django__django-11916,step_limit,0,0,2,0,30,0,78,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-11916.json
+django__django-16046,resolved,1,1,1,0,30,13,43,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-16046.json
+django__django-14014,resolved,1,1,1,0,30,13,40,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-14014.json
+django__django-16002,resolved,1,2,2,0,30,29,119,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-16002.json
+django__django-12748,step_limit,0,0,2,0,30,0,34,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-12748.json
+django__django-16597,step_limit,0,0,1,0,30,0,79,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-16597.json
+django__django-16491,step_limit,0,0,1,0,30,0,79,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-16491.json
+django__django-13556,tests_still_fail,0,0,1,0,30,13,89,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-13556.json
+django__django-15018,step_limit,0,0,1,0,30,0,142,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-15018.json
+django__django-11605,step_limit,0,0,1,0,30,0,110,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-11605.json
+django__django-16517,step_limit,0,0,2,0,30,0,117,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-16517.json
+django__django-14399,tests_still_fail,0,0,1,0,30,31,146,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-14399.json
+django__django-13822,step_limit,0,0,4,0,30,0,125,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-13822.json
+django__django-16260,step_limit,0,0,1,0,30,0,119,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-16260.json
+django__django-13115,step_limit,0,0,2,0,30,0,124,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-13115.json
+django__django-12589,step_limit,0,0,1,0,30,0,143,,artifacts/harness_opt/run1/round_02/train/trajectories/django__django-12589.json

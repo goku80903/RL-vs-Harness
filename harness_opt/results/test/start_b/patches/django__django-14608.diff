@@ -1,0 +1,43 @@
+diff --git a/django/core/exceptions.py b/django/core/exceptions.py
+index 673d004d57..f2067acf25 100755
+--- a/django/core/exceptions.py
++++ b/django/core/exceptions.py
+@@ -102,6 +102,7 @@ class FieldError(Exception):
+ 
+ 
+ NON_FIELD_ERRORS = '__all__'
++NON_FORM_ERRORS = '__all__'
+ 
+ 
+ class ValidationError(Exception):
+diff --git a/django/forms/formsets.py b/django/forms/formsets.py
+index a89c35599f..3f0441d200 100755
+--- a/django/forms/formsets.py
++++ b/django/forms/formsets.py
+@@ -295,7 +295,7 @@ class BaseFormSet:
+         """
+         if self._non_form_errors is None:
+             self.full_clean()
+-        return self._non_form_errors
++        return self.error_class(self._non_form_errors, error_class="nonform")
+ 
+     @property
+     def errors(self):
+@@ -333,7 +333,7 @@ class BaseFormSet:
+         self._non_form_errors.
+         """
+         self._errors = []
+-        self._non_form_errors = self.error_class()
++        self._non_form_errors = self.error_class(error_class="nonform")
+         empty_forms_count = 0
+ 
+         if not self.is_bound:  # Stop further processing.
+@@ -380,7 +380,7 @@ class BaseFormSet:
+             # Give self.clean() a chance to do cross-form validation.
+             self.clean()
+         except ValidationError as e:
+-            self._non_form_errors = self.error_class(e.error_list)
++            self._non_form_errors = self.error_class(e.error_list, error_class="nonform")
+ 
+     def clean(self):
+         """

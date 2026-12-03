@@ -1,0 +1,48 @@
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+index abc6f79a15..5de4ac240e 100644
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -71,6 +71,43 @@ class CommandParser(ArgumentParser):
+         else:
+             raise CommandError("Error: %s" % message)
+ 
++    def add_subparsers(self, *args, **kwargs):
++        """Subclasses can override to add their own subparsers, if they need to.
++        Monkey-patch the _SubParsersAction to pass missing_args_message
++        and called_from_command_line attributes to subparsers.
++        """
++        subparser = super().add_subparsers(*args, **kwargs)
++        
++        # Monkey-patch the _SubParsersAction to pass missing_args_message
++        # and called_from_command_line attributes to subparsers
++        _original_add_parser = argparse._SubParsersAction.add_parser
++        
++        def _commandparser_add_parser(self, *args, **kwargs):
++            # Save the CommandParser instance attached to this _SubParsersAction
++            self._commandparser_self = self._parser
++            
++            # Copy missing_args_message and called_from_command_line to kwargs
++            if "missing_args_message" not in kwargs:
++                kwargs.setdefault("missing_args_message", self._parser.missing_args_message)
++            if "called_from_command_line" not in kwargs:
++                kwargs.setdefault("called_from_command_line", self._parser.called_from_command_line)
++            
++            # Use CommandParser as the base class for subparsers instead of ArgumentParser
++            original_parser_class = self._parser_class
++            if self._parser_class is not None and self._parser_class is not ArgumentParser:
++                _parser_class = self._parser_class
++            else:
++                _parser_class = CommandParser
++            
++            # Create the subparser and attach any other kwargs passed to original_add_parser
++            subparser = _parser_class(*args, **kwargs)
++            subparser._commandparser_self = self._parser
++            return subparser
++        
++        argparse._SubParsersAction.add_parser = _commandparser_add_parser
++        
++        # Restore after subparsers created
++        return subparser
+ 
+ def handle_default_options(options):
+     """

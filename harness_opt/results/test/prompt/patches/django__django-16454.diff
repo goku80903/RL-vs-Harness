@@ -1,0 +1,26 @@
+diff --git a/django/core/management/base.py b/django/core/management/base.py
+index abc6f79a15..3a6411dd55 100644
+--- a/django/core/management/base.py
++++ b/django/core/management/base.py
+@@ -72,6 +72,21 @@ class CommandParser(ArgumentParser):
+             raise CommandError("Error: %s" % message)
+ 
+ 
++
++    def add_subparsers(self, *args, **kwargs):
++        from argparse import _SubParsersAction
++
++        class CommandSubParsersAction(_SubParsersAction):
++            def add_parser(self, name, *args, **kwargs):
++                parser = super().add_parser(name, *args, **kwargs)
++                if hasattr(self, 'missing_args_message') and hasattr(parser, 'missing_args_message'):
++                    parser.missing_args_message = self.missing_args_message
++                if hasattr(self, 'called_from_command_line') and hasattr(parser, 'called_from_command_line'):
++                    parser.called_from_command_line = self.called_from_command_line
++                return parser
++
++        kwargs['_action_class'] = CommandSubParsersAction
++        return super().add_subparsers(*args, **kwargs)
+ def handle_default_options(options):
+     """
+     Include any default options that all commands should accept here

@@ -1,0 +1,13 @@
+diff --git a/django/db/backends/base/schema.py b/django/db/backends/base/schema.py
+index 412fb46f16..ba0adfeded 100644
+--- a/django/db/backends/base/schema.py
++++ b/django/db/backends/base/schema.py
+@@ -251,7 +251,7 @@ class BaseDatabaseSchemaEditor:
+             yield 'NULL'
+         if field.primary_key:
+             yield 'PRIMARY KEY'
+-        elif field.unique:
++        elif field.unique and not field.one_to_one:
+             yield 'UNIQUE'
+         # Optionally add the tablespace if it's an implicitly indexed column.
+         tablespace = field.db_tablespace or model._meta.db_tablespace

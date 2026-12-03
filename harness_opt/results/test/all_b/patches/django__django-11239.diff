@@ -1,0 +1,21 @@
+diff --git a/django/db/backends/postgresql/client.py b/django/db/backends/postgresql/client.py
+index cf4df76882..21d1bbe89a 100644
+--- a/django/db/backends/postgresql/client.py
++++ b/django/db/backends/postgresql/client.py
+@@ -26,6 +26,16 @@ class DatabaseClient(BaseDatabaseClient):
+             args += ['-p', str(port)]
+         args += [dbname]
+ 
++        # Handle SSL certificate/key
++        ssl_params = conn_params.get('OPTIONS', {}).get('ssl', {})
++        if ssl_params:
++            if ssl_params.get('ca'):
++                args += ['--ssl-ca', ssl_params['ca']]
++            if ssl_params.get('cert'):
++                args += ['--ssl-cert', ssl_params['cert']]
++            if ssl_params.get('key'):
++                args += ['--ssl-key', ssl_params['key']]
++
+         sigint_handler = signal.getsignal(signal.SIGINT)
+         subprocess_env = os.environ.copy()
+         if passwd:

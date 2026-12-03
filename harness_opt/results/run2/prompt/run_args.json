@@ -1,0 +1,15 @@
+{
+  "start": "harness_opt/configs/a1_react",
+  "edit": "prompt",
+  "rounds": 8,
+  "n_train": 40,
+  "n_val": 40,
+  "n_examples": 8,
+  "workers": 16,
+  "seed": 0,
+  "out": "artifacts/harness_opt/run2/prompt",
+  "resume": true,
+  "edit_groups": [
+    "prompt"
+  ]
+}

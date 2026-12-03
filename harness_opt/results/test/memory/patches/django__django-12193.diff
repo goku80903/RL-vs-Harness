@@ -1,0 +1,43 @@
+diff --git a/django/contrib/postgres/forms/array.py b/django/contrib/postgres/forms/array.py
+index 2e19cd574a..37ca071216 100644
+--- a/django/contrib/postgres/forms/array.py
++++ b/django/contrib/postgres/forms/array.py
+@@ -147,7 +147,7 @@ class SplitArrayWidget(forms.Widget):
+             if id_:
+                 final_attrs = {**final_attrs, 'id': '%s_%s' % (id_, i)}
+             context['widget']['subwidgets'].append(
+-                self.widget.get_context(name + '_%s' % i, widget_value, final_attrs)['widget']
++                self.widget.get_context(name + '_%s' % i, widget_value, dict(final_attrs))['widget']
+             )
+         return context
+ 
+diff --git a/django/forms/widgets.py b/django/forms/widgets.py
+index 6fe220bea7..3338aa71ad 100644
+--- a/django/forms/widgets.py
++++ b/django/forms/widgets.py
+@@ -524,10 +524,22 @@ class CheckboxInput(Input):
+         if self.check_test(value):
+             if attrs is None:
+                 attrs = {}
++    def get_context(self, name, value, attrs):
++        attrs = attrs.copy() if attrs is not None else {}
++        if self.check_test(value):
++            attrs['checked'] = True
++    def get_context(self, name, value, attrs):
++        attrs = attrs.copy() if attrs is not None else {}
++        if self.check_test(value):
++            attrs['checked'] = True
++    def get_context(self, name, value, attrs):
++        attrs = attrs.copy() if attrs is not None else {}
++        if self.check_test(value):
++            attrs['checked'] = True
++    def get_context(self, name, value, attrs):
++        attrs = attrs.copy() if attrs is not None else {}
++        if self.check_test(value):
+             attrs['checked'] = True
+-        return super().get_context(name, value, attrs)
+-
+-    def value_from_datadict(self, data, files, name):
+         if name not in data:
+             # A missing value means False because HTML form submission does not
+             # send results for unselected checkboxes.

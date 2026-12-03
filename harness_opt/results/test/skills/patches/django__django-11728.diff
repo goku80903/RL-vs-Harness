@@ -1,0 +1,13 @@
+diff --git a/django/contrib/admindocs/utils.py b/django/contrib/admindocs/utils.py
+index 1ce4594501..7e32185dc8 100644
+--- a/django/contrib/admindocs/utils.py
++++ b/django/contrib/admindocs/utils.py
+@@ -146,7 +146,7 @@ if docutils_is_available:
+         create_reference_role(name, urlbase)
+ 
+ # Match the beginning of a named or unnamed group.
+-named_group_matcher = re.compile(r'\(\?P(<\w+>)')
++named_group_matcher = re.compile(r'\(\?P<(\w+)>[^()]*\)')
+ unnamed_group_matcher = re.compile(r'\(')
+ 
+ 

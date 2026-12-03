@@ -1,0 +1,36 @@
+diff --git a/django/db/models/expressions.py b/django/db/models/expressions.py
+index 280cb967b4..6dff8eb098 100644
+--- a/django/db/models/expressions.py
++++ b/django/db/models/expressions.py
+@@ -1695,11 +1695,16 @@ class OrderBy(Expression):
+ 
+ 
+ class Window(SQLiteNumericMixin, Expression):
+-    template = "%(expression)s OVER (%(window)s)"
+     # Although the main expression may either be an aggregate or an
+     # expression with an aggregate function, the GROUP BY that will
+     # be introduced in the query as a result is not desired.
+-    contains_aggregate = False
++    @cached_property
++    def contains_aggregate(self):
++        return any(
++            expr and expr.contains_aggregate for expr in self.get_source_expressions()
++        )
++
++    template = "%(expression)s OVER (%(window)s)"
+     contains_over_clause = True
+ 
+     def __init__(
+diff --git a/tests/expressions_window/tests.py b/tests/expressions_window/tests.py
+index 3a02a36707..bc99e710b1 100644
+--- a/tests/expressions_window/tests.py
++++ b/tests/expressions_window/tests.py
+@@ -1640,7 +1640,7 @@ class NonQueryWindowTests(SimpleTestCase):
+     def test_empty_group_by_cols(self):
+         window = Window(expression=Sum("pk"))
+         self.assertEqual(window.get_group_by_cols(), [])
+-        self.assertFalse(window.contains_aggregate)
++        self.assertTrue(window.contains_aggregate)
+ 
+     def test_frame_empty_group_by_cols(self):
+         frame = WindowFrame()

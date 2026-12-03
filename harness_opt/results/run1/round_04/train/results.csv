@@ -1,0 +1,32 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-12225,tests_still_fail,0,0,1,0,47,13,104,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-12225.json
+django__django-12912,step_limit,0,0,1,0,50,0,114,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-12912.json
+django__django-11234,step_limit,0,0,1,0,50,0,131,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-11234.json
+django__django-16254,tests_still_fail,0,0,3,0,49,15,104,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-16254.json
+django__django-16858,empty_patch,0,0,1,0,2,0,58,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-16858.json
+django__django-15902,step_limit,0,0,1,0,50,0,133,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-15902.json
+django__django-16597,tests_still_fail,0,0,1,0,32,13,38,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-16597.json
+django__django-11428,resolved,1,2,2,0,10,13,71,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-11428.json
+django__django-11155,resolved,1,1,1,0,34,28,87,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-11155.json
+django__django-11916,step_limit,0,0,2,0,50,0,49,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-11916.json
+django__django-12613,tests_still_fail,0,1,2,3,50,13,108,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-12613.json
+django__django-16600,tests_still_fail,0,0,1,0,50,19,115,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-16600.json
+django__django-16260,empty_patch,0,0,1,0,2,0,5,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-16260.json
+django__django-11810,resolved,1,1,1,0,50,19,109,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-11810.json
+django__django-14411,grading_error,0,0,1,0,50,24,101,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+Importing application auth_tests
+
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 596, in <module>
+    failures = django_tests(
+  File ""./tests/runtests.py"", line 332, in django_tests
+    failures = test_runner.run_tests(test_labels or get_installed())
+  File ""/testbed/django/test/runner.py"", line 758, in run_tests
+    suite = self.build_suite(test_labels, extra_tests)
+  File ""/",artifacts/harness_opt/run1/round_04/train/trajectories/django__django-14411.json
+django__django-11605,step_limit,0,0,1,0,50,0,63,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-11605.json
+django__django-14336,tests_still_fail,0,0,1,0,43,13,100,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-14336.json
+django__django-11797,tests_still_fail,0,0,1,0,50,13,60,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-11797.json
+django__django-11185,step_limit,0,0,1,0,50,0,89,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-11185.json
+django__django-11096,empty_patch,0,0,1,0,2,0,50,,artifacts/harness_opt/run1/round_04/train/trajectories/django__django-11096.json

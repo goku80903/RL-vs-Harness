@@ -1,0 +1,88 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13992,step_limit,0,0,1,0,50,0,119,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-13992.json
+django__django-16902,tests_still_fail,0,0,1,2,50,13,136,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-16902.json
+django__django-14266,tests_still_fail,0,0,1,10,50,13,170,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14266.json
+django__django-11194,resolved,1,1,1,0,42,13,78,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-11194.json
+django__django-12961,step_limit,0,0,1,0,50,0,90,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-12961.json
+django__django-14805,tests_still_fail,0,0,1,0,50,14,115,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14805.json
+django__django-14584,tests_still_fail,0,0,1,0,37,18,82,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14584.json
+django__django-14043,tests_still_fail,0,0,1,0,50,80,147,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14043.json
+django__django-13354,step_limit,0,0,1,0,50,0,100,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-13354.json
+django__django-14518,step_limit,0,0,2,0,50,0,100,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14518.json
+django__django-13714,step_limit,0,0,1,0,50,0,137,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-13714.json
+django__django-15414,resolved,1,1,1,0,49,12,83,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-15414.json
+django__django-12627,grading_error,0,0,1,0,50,49,87,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 573, in <module>
+    options.start_at, options.start_after, options.pdb, options.buffer,
+  File ""./tests/runtests.py"", line 287, in django_tests
+    state = setup(verbosity, test_labels, parallel, start_at, start_after)
+  File ""./tests/runtests.py"", line 140, in setup
+    'INSTALLED_APPS': settings.INSTALLED_APPS,
+  File ""/testbed",artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-12627.json
+django__django-14733,resolved,1,1,1,0,31,40,48,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14733.json
+django__django-11894,tests_still_fail,0,0,2,0,50,20,98,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-11894.json
+django__django-13233,step_limit,0,0,1,0,50,0,82,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-13233.json
+django__django-16707,grading_error,0,0,1,0,50,18,112,"Test command produced no results (exit 1):
+django/db/models/aggregates.py"", line 5, in <module>
+    from django.db.models.expressions import Case, Func, Star, Value, When
+  File ""/testbed/django/db/models/expressions.py"", line 12, in <module>
+    from django.db.models import fields
+  File ""/testbed/django/db/models/fields/__init__.py"", line 11, in <module>
+    from django import forms
+  File ""/testbed/django/forms/__init__.py"", line 6, in <module>
+    from django.forms.boundfield import *  # NOQ",artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-16707.json
+django__django-11583,resolved,1,2,2,0,30,22,41,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-11583.json
+django__django-15738,step_limit,0,0,2,0,50,0,68,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-15738.json
+django__django-12933,resolved,1,1,1,0,26,21,33,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-12933.json
+django__django-15052,resolved,1,1,1,0,27,13,33,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-15052.json
+django__django-15586,resolved,1,2,2,0,50,12,62,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-15586.json
+django__django-11983,step_limit,0,0,2,0,50,0,183,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-11983.json
+django__django-13426,grading_error,0,0,1,0,50,1273,90,"Test command produced no results (exit 1):
+bed/django/db/backends/base/creation.py"", line 70, in create_test_db
+    run_syncdb=True,
+  File ""/testbed/django/core/management/__init__.py"", line 168, in call_command
+    return command.execute(*args, **defaults)
+  File ""/testbed/django/core/management/base.py"", line 394, in execute
+    output = self.handle(*args, **options)
+  File ""/testbed/django/core/management/base.py"", line 89, in wrapped
+    res = handle_func(*args, **kwargs)
+  File ""/testbed/d",artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-13426.json
+django__django-11584,tests_still_fail,0,0,1,0,23,16,45,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-11584.json
+django__django-11356,tests_still_fail,0,0,1,0,32,23,56,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-11356.json
+django__django-13537,tests_still_fail,0,0,1,0,40,18,53,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-13537.json
+django__django-14508,grading_error,0,0,7,0,50,43,126,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+Importing application check_framework
+Importing application invalid_models_tests
+Importing application model_inheritance
+Importing application defer
+
+Traceback (most recent call last):
+  File ""./tests/runtests.py"", line 646, in <module>
+    failures = django_tests(
+  File ""./tests/runtests.py"", line 364, in django_tests
+    test_labels, state = setup_run_tests(verbosity, start_at, start_after, test_l",artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14508.json
+django__django-15320,tests_still_fail,0,0,1,0,50,12,94,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-15320.json
+django__django-16311,tests_still_fail,0,0,1,0,50,9,429,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-16311.json
+django__django-13693,resolved,1,2,2,0,19,18,27,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-13693.json
+django__django-14336,tests_still_fail,0,0,1,0,21,13,26,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14336.json
+django__django-13431,step_limit,0,0,1,0,50,0,104,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-13431.json
+django__django-15678,tests_still_fail,0,0,1,0,50,28,136,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-15678.json
+django__django-15902,resolved,1,1,1,0,50,13,110,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-15902.json
+django__django-12504,step_limit,0,0,1,0,50,0,82,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-12504.json
+django__django-15213,step_limit,0,0,3,0,50,0,98,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-15213.json
+django__django-16824,resolved,1,1,1,0,30,13,52,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-16824.json
+django__django-14368,tests_still_fail,0,0,2,0,50,13,118,,artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14368.json
+django__django-14969,grading_error,0,0,2,0,50,62,86,"Test command produced no results (exit 1):
+Testing against Django installed in '/testbed/django'
+
+Traceback (most recent call last):
+  File ""/testbed/./tests/runtests.py"", line 657, in <module>
+    failures = django_tests(
+  File ""/testbed/./tests/runtests.py"", line 348, in django_tests
+    test_labels, state = setup_run_tests(verbosity, start_at, start_after, test_labels)
+  File ""/testbed/./tests/runtests.py"", line 278, in setup_run_tests
+    test_modules, state = setup_collect_tests(start_at, ",artifacts/harness_opt/run2/skills/round_08/val/trajectories/django__django-14969.json

@@ -1,0 +1,57 @@
+diff --git a/django/db/backends/postgresql/client.py b/django/db/backends/postgresql/client.py
+index 3effab65a8..05a92fef00 100644
+--- a/django/db/backends/postgresql/client.py
++++ b/django/db/backends/postgresql/client.py
+@@ -1,4 +1,5 @@
+ import signal
++import os
+ 
+ from django.db.backends.base.client import BaseDatabaseClient
+ 
+@@ -36,7 +37,7 @@ class DatabaseClient(BaseDatabaseClient):
+             args += [dbname]
+         args.extend(parameters)
+ 
+-        env = {}
++        env = os.environ
+         if passwd:
+             env['PGPASSWORD'] = str(passwd)
+         if service:
+diff --git a/tests/dbshell/test_postgresql.py b/tests/dbshell/test_postgresql.py
+index a96acac6f1..d31a87b849 100644
+--- a/tests/dbshell/test_postgresql.py
++++ b/tests/dbshell/test_postgresql.py
+@@ -137,6 +137,33 @@ class PostgreSqlDbshellCommandTestCase(SimpleTestCase):
+             (['psql', 'dbname', '--help'], {}),
+         )
+ 
++    def test_os_environ_in_runshell(self):
++        # Regression test for https://github.com/django/django/pull/14315
++        # runshell should respect os.environ values
++        original_environ = os.environ.get('PGPASSWORD')
++        try:
++            os.environ['PGPASSWORD'] = 'test_password'
++            
++            # We need to mock subprocess since psql is not installed
++            args, env = self.settings_to_cmd_args_env({'NAME': 'dbname'}, [])
++            if env:
++                env = {**os.environ, **env}
++            args[0:1] = [sys.executable, '/testbed/tests/dbshell/fake_client.py']
++    
++            # Verify that PGPASSWORD from os.environ is included in the env passed to subprocess
++            with mock.patch('subprocess.run') as mock_run:
++                mock_run.return_value = subprocess.CompletedProcess(args, 0)
++                connection.client.runshell(args)
++            
++            # Check that env contains PGPASSWORD
++            self.assertIn('PGPASSWORD', mock_run.call_args[1]['env'])
++            self.assertEqual(mock_run.call_args[1]['env']['PGPASSWORD'], 'test_password')
++        finally:
++            if original_environ is None:
++                os.environ.pop('PGPASSWORD', None)
++            else:
++                os.environ['PGPASSWORD'] = original_environ
++
+     @skipUnless(connection.vendor == 'postgresql', 'Requires a PostgreSQL connection')
+     def test_sigint_handler(self):
+         """SIGINT is ignored in Python and passed to psql to abort queries."""

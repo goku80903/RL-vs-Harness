@@ -1,0 +1,21 @@
+diff --git a/django/db/backends/postgresql/client.py b/django/db/backends/postgresql/client.py
+index 4c9bd63546..98cd8ec1d4 100755
+--- a/django/db/backends/postgresql/client.py
++++ b/django/db/backends/postgresql/client.py
+@@ -34,7 +34,15 @@ class DatabaseClient(BaseDatabaseClient):
+             args += ["-p", str(port)]
+         if dbname:
+             args += [dbname]
+-        args.extend(parameters)
++        # psql expects options before the database name.
++        # restructure args to put -- and following parameters before dbname.
++        if "--" in parameters:
++            idx = parameters.index("--")
++            pre_separator = parameters[:idx]
++            post_separator = parameters[idx + 1:]
++            args = args[:len(args) - 2] + pre_separator + post_separator + args[len(args) - 2:]
++        else:
++            args.extend(parameters)
+ 
+         env = {}
+         if passwd:

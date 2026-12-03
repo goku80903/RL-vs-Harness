@@ -1,0 +1,23 @@
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 247e3680c0..8635b92444 100644
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -27,6 +27,7 @@ from .converters import get_converter
+ from .exceptions import NoReverseMatch, Resolver404
+ from .utils import get_callable
+ 
++from . import base
+ 
+ class ResolverMatch:
+     def __init__(self, func, args, kwargs, url_name=None, app_names=None, namespaces=None, route=None):
+@@ -66,7 +67,9 @@ class ResolverMatch:
+ @functools.lru_cache(maxsize=None)
+ def get_resolver(urlconf=None):
+     if urlconf is None:
+-        urlconf = settings.ROOT_URLCONF
++        urlconf = get_urlconf()
++        if urlconf is None:
++            urlconf = settings.ROOT_URLCONF
+     return URLResolver(RegexPattern(r'^/'), urlconf)
+ 
+ 

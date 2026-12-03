@@ -1,0 +1,13 @@
+diff --git a/django/template/autoreload.py b/django/template/autoreload.py
+index 84c8554165..53b0e1f7f3 100644
+--- a/django/template/autoreload.py
++++ b/django/template/autoreload.py
+@@ -27,6 +27,8 @@ def get_template_directories():
+                 for directory in loader.get_dirs()
+                 if not is_django_path(directory)
+             )
++    # Filter out the cwd itself (can happen if DIRS contains empty string)
++    items.discard(cwd)
+     return items
+ 
+ 

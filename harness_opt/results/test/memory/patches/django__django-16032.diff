@@ -1,0 +1,13 @@
+diff --git a/django/db/models/sql/query.py b/django/db/models/sql/query.py
+index 8419dc0d54..6ca5c76362 100644
+--- a/django/db/models/sql/query.py
++++ b/django/db/models/sql/query.py
+@@ -1115,7 +1115,7 @@ class Query(BaseExpression):
+         if select:
+             self.append_annotation_mask([alias])
+         else:
+-            self.set_annotation_mask(set(self.annotation_select).difference({alias}))
++            self.set_annotation_mask(set(self.annotation_select_mask).difference({alias}))
+         self.annotations[alias] = annotation
+ 
+     def resolve_expression(self, query, *args, **kwargs):

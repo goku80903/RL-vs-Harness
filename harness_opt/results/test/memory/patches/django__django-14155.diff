@@ -1,0 +1,17 @@
+diff --git a/django/urls/resolvers.py b/django/urls/resolvers.py
+index 9b00e24509..497c85fb80 100755
+--- a/django/urls/resolvers.py
++++ b/django/urls/resolvers.py
+@@ -55,6 +55,12 @@ class ResolverMatch:
+         view_path = url_name or self._func_path
+         self.view_name = ':'.join(self.namespaces + [view_path])
+ 
++        # If func is a functools.partial, extract and merge its args/kwargs
++        if isinstance(func, functools.partial):
++            self.func = func.func
++            self.args = args + func.args
++            self.kwargs = {**func.keywords, **kwargs}
++
+     def __getitem__(self, index):
+         return (self.func, self.args, self.kwargs)[index]
+ 

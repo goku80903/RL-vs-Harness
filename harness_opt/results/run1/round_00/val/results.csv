@@ -1,0 +1,83 @@
+instance_id,outcome,resolved,f2p_passed,f2p_total,p2p_broken,steps,patch_lines,seconds,error,trajectory
+django__django-13992,empty_patch,0,0,1,0,1,0,5,,artifacts/harness_opt/run1/round_00/val/trajectories/django__django-13992.json
+django__django-16902,patch_did_not_apply,0,0,1,0,1,101,7,"Candidate patch did not apply:
+/tmp/candidate.diff:14: trailing whitespace.
+        
+/tmp/candidate.diff:16: trailing whitespace.
+        
+error: corrupt patch at line 41",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-16902.json
+django__django-14266,empty_patch,0,0,1,0,1,0,3,,artifacts/harness_opt/run1/round_00/val/trajectories/django__django-14266.json
+django__django-11194,patch_did_not_apply,0,0,1,0,1,8,6,"Candidate patch did not apply:
+error: invalid mode on line 2: 0122333,a/css@5762cc5,1007ootext::django.conf global_settings.py
+@@ -371,6 +371,9 @@ if enable_language_code_on_settings():
+     LANGUAGE_CODE = settings.LANGUAGE_CODE
+ else:
+     @property
++def _feed_language(self):
++    return settings.FEED_FILTER_LANGUAGE if hasattr(settings, 'FEED_FILTER_LANGUAGE') else settings.LANGUAGE_CODE",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-11194.json
+django__django-12961,patch_did_not_apply,0,0,1,0,1,90,104,"Candidate patch did not apply:
+error: corrupt patch at line 79",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-12961.json
+django__django-14805,patch_did_not_apply,0,0,1,0,1,433,148,"Candidate patch did not apply:
+error: corrupt patch at line 30",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-14805.json
+django__django-14584,patch_did_not_apply,0,0,1,0,1,121,85,"Candidate patch did not apply:
+error: corrupt patch at line 21",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-14584.json
+django__django-14043,patch_did_not_apply,0,0,1,0,1,86,51,"Candidate patch did not apply:
+error: corrupt patch at line 35",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-14043.json
+django__django-13354,patch_did_not_apply,0,0,1,0,1,111,92,"Candidate patch did not apply:
+error: corrupt patch at line 112",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-13354.json
+django__django-14518,patch_did_not_apply,0,0,2,0,1,71,46,"Candidate patch did not apply:
+error: corrupt patch at line 34",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-14518.json
+django__django-13714,patch_did_not_apply,0,0,1,0,1,35,58,"Candidate patch did not apply:
+error: corrupt patch at line 36",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-13714.json
+django__django-15414,grading_error,0,0,1,0,1,21,56,"Test command produced no results (exit 1):
+Traceback (most recent call last):
+  File ""/testbed/./tests/runtests.py"", line 26, in <module>
+    from django.test import TestCase, TransactionTestCase
+  File ""/testbed/django/test/__init__.py"", line 3, in <module>
+    from django.test.client import AsyncClient, AsyncRequestFactory, Client, RequestFactory
+  File ""/testbed/django/test/client.py"", line 15, in <module>
+    from django.core.handlers.asgi import ASGIRequest
+  File ""/testbed/django/core/hand",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-15414.json
+django__django-12627,patch_did_not_apply,0,0,1,0,1,18,119,"Candidate patch did not apply:
+error: corrupt patch at line 5",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-12627.json
+django__django-14733,empty_patch,0,0,1,0,1,0,2,,artifacts/harness_opt/run1/round_00/val/trajectories/django__django-14733.json
+django__django-11894,patch_did_not_apply,0,0,2,0,1,92,122,"Candidate patch did not apply:
+error: corrupt patch at line 17",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-11894.json
+django__django-13233,patch_did_not_apply,0,0,1,0,1,16,128,"Candidate patch did not apply:
+error: corrupt patch at line 17",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-13233.json
+django__django-16707,empty_patch,0,0,1,0,1,0,3,,artifacts/harness_opt/run1/round_00/val/trajectories/django__django-16707.json
+django__django-11583,patch_did_not_apply,0,0,2,0,1,28,169,"Candidate patch did not apply:
+error: corrupt patch at line 29",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-11583.json
+django__django-15738,empty_patch,0,0,2,0,1,0,5,,artifacts/harness_opt/run1/round_00/val/trajectories/django__django-15738.json
+django__django-12933,patch_did_not_apply,0,0,1,0,1,31,128,"Candidate patch did not apply:
+/tmp/candidate.diff:27: trailing whitespace.
+    
+error: corrupt patch at line 32",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-12933.json
+django__django-15052,patch_did_not_apply,0,0,1,0,1,14,131,"Candidate patch did not apply:
+error: corrupt patch at line 6",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-15052.json
+django__django-15586,patch_did_not_apply,0,0,2,0,1,21,134,"Candidate patch did not apply:
+error: corrupt patch at line 11",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-15586.json
+django__django-11983,patch_did_not_apply,0,0,2,0,1,13,136,"Candidate patch did not apply:
+error: corrupt patch at line 14",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-11983.json
+django__django-13426,patch_did_not_apply,0,0,1,0,1,22,96,"Candidate patch did not apply:
+Checking patch django/db/models/sql/compiler.py...
+error: while searching for:
+        order_by = self.query.order_by
+        if order_by is not None:
+            order_by_params = order_by.get_elements(order_by_fields, get_order_fields=properties.get))
+            if order_by_params:
+                result.append(' '.join(make_params(order_by_params)))
+            else:
+
+error: patch failed: django/db/models/sql/compiler.py:365
+error: django/db/models/sql/compiler",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-13426.json
+django__django-11584,empty_patch,0,0,1,0,1,0,4,,artifacts/harness_opt/run1/round_00/val/trajectories/django__django-11584.json
+django__django-11356,patch_did_not_apply,0,0,1,0,1,11,88,"Candidate patch did not apply:
+error: patch fragment without header at line 1: @@ -122,6 +122,7 @@",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-11356.json
+django__django-13537,empty_patch,0,0,1,0,1,0,3,,artifacts/harness_opt/run1/round_00/val/trajectories/django__django-13537.json
+django__django-14508,patch_did_not_apply,0,0,7,0,1,26,76,"Candidate patch did not apply:
+error: corrupt patch at line 27",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-14508.json
+django__django-15320,patch_did_not_apply,0,0,1,0,1,10,107,"Candidate patch did not apply:
+error: corrupt patch at line 11",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-15320.json
+django__django-16311,patch_did_not_apply,0,0,1,0,1,30,103,"Candidate patch did not apply:
+error: corrupt patch at line 31",artifacts/harness_opt/run1/round_00/val/trajectories/django__django-16311.json

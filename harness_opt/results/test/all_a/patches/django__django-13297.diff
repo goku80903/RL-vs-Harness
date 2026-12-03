@@ -1,0 +1,14 @@
+diff --git a/django/views/generic/base.py b/django/views/generic/base.py
+index ea5baca08d..12d1df4c70 100644
+--- a/django/views/generic/base.py
++++ b/django/views/generic/base.py
+@@ -27,6 +27,9 @@ class ContextMixin:
+         kwargs.setdefault('view', self)
+         if self.extra_context is not None:
+             kwargs.update(self.extra_context)
++        for key, value in kwargs.items():
++            if hasattr(value, '_setupfunc'):
++                kwargs[key] = value._wrapped
+         return kwargs
+ 
+ 

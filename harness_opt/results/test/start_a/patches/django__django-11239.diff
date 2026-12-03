@@ -1,0 +1,78 @@
+diff --git a/django/db/backends/postgresql/client.py b/django/db/backends/postgresql/client.py
+index cf4df76882..9c0461d683 100644
+--- a/django/db/backends/postgresql/client.py
++++ b/django/db/backends/postgresql/client.py
+@@ -1,5 +1,3 @@
+-import os
+-import signal
+ import subprocess
+ 
+ from django.db.backends.base.client import BaseDatabaseClient
+@@ -9,14 +7,24 @@ class DatabaseClient(BaseDatabaseClient):
+     executable_name = 'psql'
+ 
+     @classmethod
+-    def runshell_db(cls, conn_params):
++    def runshell_db(cls, dbinfo):
++        """Build PostgreSQL shell command with SSL support.
++        
++        Args:
++            dbinfo: Dict with connection parameters including nesting structure
++                    'NAME', 'USER', 'OPTIONS' with 'ssl' settings.
++        Returns:
++            List of command line arguments.
++        """
+         args = [cls.executable_name]
+ 
+-        host = conn_params.get('host', '')
+-        port = conn_params.get('port', '')
+-        dbname = conn_params.get('database', '')
+-        user = conn_params.get('user', '')
+-        passwd = conn_params.get('password', '')
++        # Extract top-level keys
++        db = dbinfo.get('database', None)
++        user = dbinfo.get('user', None)
++        host = dbinfo.get('host', None)
++        port = dbinfo.get('port', None)
++        passwd = dbinfo.get('password', None)
++        ssl_params = dbinfo.get('ssl_params', None)
+ 
+         if user:
+             args += ['-U', user]
+@@ -24,19 +32,22 @@ class DatabaseClient(BaseDatabaseClient):
+             args += ['-h', host]
+         if port:
+             args += ['-p', str(port)]
+-        args += [dbname]
+-
+-        sigint_handler = signal.getsignal(signal.SIGINT)
+-        subprocess_env = os.environ.copy()
+-        if passwd:
+-            subprocess_env['PGPASSWORD'] = str(passwd)
+-        try:
+-            # Allow SIGINT to pass to psql to abort queries.
+-            signal.signal(signal.SIGINT, signal.SIG_IGN)
+-            subprocess.run(args, check=True, env=subprocess_env)
+-        finally:
+-            # Restore the original SIGINT handler.
+-            signal.signal(signal.SIGINT, sigint_handler)
++
++        if db:
++            args += [db]
++
++        # Build SSL options if present in the connection params
++        ssl_args = []
++        for key in ['sslrootcert', 'sslcert', 'sslkey']:
++            value = ssl_params.get(key) if ssl_params else None
++            if value:
++                ssl_args.append('--' + key + '=' + value)
++        args.extend(ssl_args)
++
++        return args
+ 
+     def runshell(self):
+-        DatabaseClient.runshell_db(self.connection.get_connection_params())
++        """Run dbshell with SSL support."""
++        dbinfo = self.connection.settings_dict
++        args = DatabaseClient.runshell_db(dbinfo)
++        subprocess.check_call(args)
