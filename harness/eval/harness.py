@@ -194,9 +194,14 @@ def parse_pytest_report(output: str) -> dict[str, TestStatus]:
 def _write_remote_file(env: Environment, content: str, remote_path: str) -> None:
     """Put a local string on the sandbox filesystem without quoting hazards."""
     encoded = base64.b64encode(content.encode()).decode()
-    result = env.execute(f"echo {encoded} | base64 -d > {remote_path}")
-    if result["returncode"] != 0:
-        raise RuntimeError(f"Could not write {remote_path}: {result['stderr'].strip()}")
+    # Keep each sandbox command below Modal's 64 KiB argument limit.
+    # Multiples of four allow each base64 chunk to decode independently.
+    for offset in range(0, max(1, len(encoded)), 32768):
+        redirect = ">" if offset == 0 else ">>"
+        chunk = encoded[offset:offset + 32768]
+        result = env.execute(f"echo {chunk} | base64 -d {redirect} {remote_path}")
+        if result["returncode"] != 0:
+            raise RuntimeError(f"Could not write {remote_path}: {result['stderr'].strip()}")
 
 def _apply_patch(env: Environment, patch: str, remote_path: str) -> tuple[bool, str]:
     """Apply a unified diff inside the testbed.
